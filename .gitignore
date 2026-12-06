@@ -17,3 +17,4 @@ Thumbs.db
 /tasarim/ses-adaylari/
 # Logo, favicon ve pencere gifinin orijinalleri (oyundaki kopyalar: public/, assets/images/brand, assets/images/room/window-city.jpg)
 /tasarim/marka/
+/dist-itch/

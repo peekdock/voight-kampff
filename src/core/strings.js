@@ -17,7 +17,12 @@ export const LANG = pickLang();
 const data = PACKS[LANG];
 if (typeof document !== 'undefined') document.documentElement.lang = LANG;
 
-export const langHref = (lang) => (lang === 'tr' ? '/tr/' : '/');
+// itch.io sürümü kendi alt klasöründe çalışır: dil aynı sayfada ?lang= ile değişir,
+// site içi sayfalar (hakkında) asıl siteye gider.
+export const ITCH = import.meta.env.MODE === 'itch';
+export const SITE = 'https://voight-kampff.peekdock.com';
+export const langHref = (lang) => (ITCH ? `?lang=${lang}` : lang === 'tr' ? '/tr/' : '/');
+export const siteHref = (path) => (ITCH ? SITE + path : path);
 
 // Dili değiştirir: oyunu o dilin adresinde yeniden açar.
 export function setLang(lang) {

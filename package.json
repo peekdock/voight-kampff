@@ -9,6 +9,7 @@
     "dev": "vite",
     "dev:telefon": "vite --host",
     "build": "vite build",
+    "build:itch": "vite build --mode itch && python tools/itch_paket.py",
     "preview": "vite preview"
   },
   "dependencies": {

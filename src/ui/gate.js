@@ -4,10 +4,10 @@
 // böylece JavaScript çalışmadan da okunur; JS ona dokunmaz, yalnızca [data-start]
 // düğmelerini oyuna bağlar. Statik .gate-hero ile buradaki yapı aynı tutulmalı.
 import { $, h } from './dom.js';
-import { t, LANG, setLang, langHref } from '../core/strings.js';
+import { t, LANG, setLang, langHref, siteHref } from '../core/strings.js';
 
-const EYE = '/brand/eye.png';
-const WORDMARK = '/brand/wordmark.png';
+const EYE = `${import.meta.env.BASE_URL}brand/eye.png`;
+const WORDMARK = `${import.meta.env.BASE_URL}brand/wordmark.png`;
 
 export const gate = {
   el: $('#gate'),
@@ -31,7 +31,7 @@ export const gate = {
         h('p', { lang: 'en', text: t('title.disclaimer') }),
         h('nav', { class: 'links' },
           h('a', { href: '#guide', text: t('title.guideLink'), onclick: (e) => { e.preventDefault(); this.el.querySelector('#guide')?.scrollIntoView({ behavior: 'smooth' }); } }),
-          h('a', { href: t('title.aboutHref'), text: t('title.about') }),
+          h('a', { href: siteHref(t('title.aboutHref')), text: t('title.about') }),
           h('a', { href: langHref(LANG === 'en' ? 'tr' : 'en'), hreflang: LANG === 'en' ? 'tr' : 'en', lang: LANG === 'en' ? 'tr' : 'en', text: t('title.otherLang'),
             onclick: (e) => { e.preventDefault(); setLang(LANG === 'en' ? 'tr' : 'en'); } })),
         h('p', { class: 'credit' }, '© 2026 ', h('a', { href: 'https://peekdock.com/', text: 'peekdock.com' }))),
