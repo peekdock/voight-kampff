@@ -1,5 +1,5 @@
 // Klavye eşlemesi. Eylemler olay sistemine 'input' olarak gider.
-// 1–4: cevap seç · Boşluk: altyazıyı geç · Esc: ayarlar / kapat
+// 1–5: seçim yap · Boşluk: altyazıyı geç · Esc: ayarlar / kapat
 import { bus } from './events.js';
 
 const MAP = { Space: 'skip', Escape: 'escape' };

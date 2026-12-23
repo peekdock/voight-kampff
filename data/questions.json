@@ -1,5 +1,5 @@
 {
-  "comment": "Her soru 4 cevap taşır. score: 2 = empatik, 1 = kaçamak/belirsiz, 0 = soğuk. origin: film = filmdeki sahneden esinlenen (özgün ifadeyle), ozgun = yeni. İlk soru sabit, diğerleri her oyunda karışır.",
+  "comment": "Her soru 4 cevap taşır. score: 2 = empatik, 1 = kaçamak/belirsiz, 0 = soğuk. origin: film = filmdeki sahneden esinlenen (özgün ifadeyle), ozgun = yeni. İlk soru sabit, diğerleri her oyunda karışır. Şıkkı olmayan sorular (q8–q12) yalnızca sorgucu modunda sorulur.",
   "timeLimit": 15,
   "first": "q1",
   "questions": [
@@ -16,6 +16,11 @@
     { "id": "q6", "origin": "ozgun", "theme": "ani", "pair": "cocukluk", "provocation": 0.6,
       "options": [{ "id": "a", "score": 2 }, { "id": "b", "score": 2 }, { "id": "c", "score": 0 }, { "id": "d", "score": 0 }] },
     { "id": "q7", "origin": "film", "theme": "hayvan", "pair": "hayvan-kullanim", "provocation": 0.8,
-      "options": [{ "id": "a", "score": 2 }, { "id": "b", "score": 1 }, { "id": "c", "score": 0 }, { "id": "d", "score": 0 }] }
+      "options": [{ "id": "a", "score": 2 }, { "id": "b", "score": 1 }, { "id": "c", "score": 0 }, { "id": "d", "score": 0 }] },
+    { "id": "q8", "origin": "ozgun", "theme": "hayvan", "pair": "hayvan-aci", "provocation": 0.7 },
+    { "id": "q9", "origin": "ozgun", "theme": "ani", "pair": null, "provocation": 0.75 },
+    { "id": "q10", "origin": "ozgun", "theme": "aile", "pair": "cocukluk", "provocation": 0.5 },
+    { "id": "q11", "origin": "ozgun", "theme": "hayvan", "pair": "hayvan-kullanim", "provocation": 0.6 },
+    { "id": "q12", "origin": "ozgun", "theme": "notr", "pair": null, "provocation": 0.1 }
   ]
 }

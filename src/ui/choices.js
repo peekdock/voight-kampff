@@ -10,17 +10,17 @@ export const choices = {
   shadeEl: $('#shade'),
   cancel: null,
 
-  // Seçimi bekler. Döner: { option | null, rt (sn) }
-  ask(options, limitSec, token, { onTick } = {}) {
+  // Seçimi bekler. limitSec null ise süre yoktur. Döner: { option | null, rt (sn) }
+  ask(options, limitSec, token, { onTick, label } = {}) {
     return new Promise((resolve, reject) => {
       const bar = this.timerEl.firstElementChild;
       const buttons = options.map((o, k) => h('button', {
-        type: 'button', class: 'ch', id: `ch${k}`, onclick: () => done(k),
-      }, h('span', { class: 'num', 'aria-hidden': 'true', text: String(k + 1) }), o.text));
+        type: 'button', class: o.quiet ? 'ch quiet' : 'ch', id: `ch${k}`, onclick: () => done(k),
+      }, h('span', { class: 'num', 'aria-hidden': 'true', text: String(k + 1) }), o.text, o.tag ? h('span', { class: 'tag', text: o.tag }) : null));
       this.el.replaceChildren(...buttons);
-      this.el.setAttribute('aria-label', t('choices.aria'));
+      this.el.setAttribute('aria-label', label ?? t('choices.aria'));
       this.el.classList.add('on');
-      this.timerEl.classList.add('on');
+      if (limitSec) this.timerEl.classList.add('on');
       this.shadeEl.classList.add('on');
       const t0 = performance.now();
       let raf = 0, lastSec = 0, fin = false;
@@ -36,9 +36,9 @@ export const choices = {
         if (e >= limitSec) { done(-1); return; }
         raf = requestAnimationFrame(step);
       };
-      raf = requestAnimationFrame(step);
+      if (limitSec) raf = requestAnimationFrame(step);
       // arka planda rAF durursa süre yine de dolsun
-      const guardTimer = setTimeout(() => done(-1), limitSec * 1000 + 400);
+      const guardTimer = limitSec && setTimeout(() => done(-1), limitSec * 1000 + 400);
 
       const cleanup = () => {
         fin = true;

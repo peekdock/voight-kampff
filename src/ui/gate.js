@@ -2,7 +2,7 @@
 // #gate iki bölümdür: .gate-hero (ilk ekran; JS her açılışta yeniden kurar) ve #guide
 // (nasıl oynanır, sorular, SSS). #guide index.html / tr/index.html içinde statik durur,
 // böylece JavaScript çalışmadan da okunur; JS ona dokunmaz, yalnızca [data-start]
-// düğmelerini oyuna bağlar. Statik .gate-hero ile buradaki yapı aynı tutulmalı.
+// düğmelerini oyuna bağlar (data-start="examine" sorgucu modunu açar). Statik .gate-hero ile buradaki yapı aynı tutulmalı.
 import { $, h } from './dom.js';
 import { t, LANG, setLang, langHref, siteHref } from '../core/strings.js';
 
@@ -11,7 +11,7 @@ const WORDMARK = `${import.meta.env.BASE_URL}brand/wordmark.png`;
 
 export const gate = {
   el: $('#gate'),
-  show({ canContinue = false, onStart, onContinue, onSettings }) {
+  show({ canContinue = false, onStart, onExamine, onContinue, onSettings }) {
     const start = h('button', { type: 'button', class: 'ghost', text: t('title.start'), onclick: () => onStart() });
     let hero = this.el.querySelector('.gate-hero');
     if (!hero) { hero = h('div', { class: 'gate-hero' }); this.el.prepend(hero); }
@@ -24,6 +24,7 @@ export const gate = {
       h('p', { class: 'note', text: t('title.note') }),
       h('div', { class: 'row' },
         start,
+        h('button', { type: 'button', class: 'ghost', text: t('title.examine'), onclick: () => onExamine() }),
         canContinue ? h('button', { type: 'button', class: 'ghost', text: t('title.continue'), onclick: () => onContinue() }) : null,
         h('button', { type: 'button', class: 'ghost quiet', text: t('title.settings'), onclick: () => onSettings() })),
       h('p', { class: 'hint', text: t('title.hint') }),
@@ -37,7 +38,8 @@ export const gate = {
         h('p', { class: 'credit' }, '© 2026 ', h('a', { href: 'https://peekdock.com/', text: 'peekdock.com' }))),
     );
     // rehberin sonundaki "Odaya gir" düğmeleri
-    for (const b of this.el.querySelectorAll('[data-start]')) { b.disabled = false; b.onclick = () => onStart(); }
+    for (const b of this.el.querySelectorAll('[data-start]')) { b.disabled = false; b.onclick = () => (b.dataset.start === 'examine' ? onExamine() : onStart()); }
+    clearTimeout(this.timer);
     this.el.scrollTop = 0;
     this.el.hidden = false;
     this.el.classList.remove('gone');
@@ -45,6 +47,6 @@ export const gate = {
   },
   hide() {
     this.el.classList.add('gone');
-    setTimeout(() => { this.el.hidden = true; }, 1000);
+    this.timer = setTimeout(() => { this.el.hidden = true; }, 1000);
   },
 };

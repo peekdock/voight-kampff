@@ -93,3 +93,20 @@ tarama bandı, ilerleme, sıcaklık), **tamamlandı**, **veri** (cevabın ham sa
 Akış: makine açılınca bekleme → temel ölçümde tarama → her soruda tarama → okuma bitince tamamlandı ve
 ~3 sn veri (ya da hata). Makine yine hüküm vermez; yalnızca ham değer gösterir.
 
+
+## 7. Sorgucu modu
+
+Giriş ekranındaki "Testi sen yap": oyuncu sorar, denek cevaplar. Akış `src/core/examiner.js`, oturum
+`src/test/examination.js`, denekler `data/examiner.json`, metinler `strings → examiner.*`, kâğıtlar `src/ui/casefile.js`.
+
+```
+TITLE → X_FILES (3 dosya) → X_INTRO → X_ASK (7 soru, eldeki 4 karttan; 3 kez üstüne gitme hakkı)
+      → X_DECIDE (tablo + insan/replikant) → X_OPEN (mühürlü kayıt) → LEAVE → dosyalar / yeniden / menü
+```
+
+- Deneğin gerçeği her oyunda yarı yarıya belirlenir. **Sözler iki durumda da aynıdır**, yalnızca beden değişir.
+- İki ipucu: göz bebeğinin gecikmesi (`onset`) ve kızarmanın göz bebeğini izlemesi (`couple`).
+  Dosya notu hangisine güvenileceğini söyler: 07 ikisi de, 12 (ilaçlı) gecikme, 19 (korkmuş) kızarma.
+- Denge ölçümü (denek başına 4000 oyun, 7 okumanın ortalaması): 07 gecikme %99 / kızarma %93;
+  12 gecikme %95 / kızarma %63; 19 gecikme %57 / kızarma %93. Sayıları değiştirince yeniden ölç.
+- Şıkkı olmayan sorular (q8–q12) yalnızca bu modda sorulur. q12 boş sorudur, deneği sakinleştirir.

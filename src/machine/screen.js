@@ -206,14 +206,17 @@ export class CrtScreen {
       [t('screen.rows.pupil'), `${sgn(r.dev.pupil)}%`],
       [t('screen.rows.blush'), `${sgn(r.dev.blush)}%`],
       [t('screen.rows.pulse'), `${sgn(r.dev.pulse, 0)}`],
-      [t('screen.rows.latency'), r.none ? '—' : `${r.rt.toFixed(2)} sn`],
+      [t('screen.rows.latency'), r.none ? '—' : `${r.rt.toFixed(2)} ${t('units.sec')}`],
     ] : [];
+    // sorgucu modunda göz bebeğinin gecikmesi de okunur
+    if (r && o.onset) rows.splice(1, 0, [t('screen.rows.onset'), `${r.onset.toFixed(2)} ${t('units.sec')}`]);
+    const step = rows.length > 4 ? 34 : 42;
     rows.forEach(([k, v], i) => {
       if (this.modeT < i * 0.18) return; // satır satır yazılır
-      const y = 124 + i * 42;
+      const y = (rows.length > 4 ? 116 : 124) + i * step;
       this.text(k, 70, y, { size: 19 });
       this.text(v, W - 70, y, { size: 19, weight: 600, align: 'right' });
-      x.fillStyle = FAINT; x.fillRect(70, y + 20, W - 140, 1);
+      x.fillStyle = FAINT; x.fillRect(70, y + step / 2 - 1, W - 140, 1);
     });
     // duygusal tepki izi (göz bebeği sapmasının son saniyeleri)
     const y0 = H - 104;

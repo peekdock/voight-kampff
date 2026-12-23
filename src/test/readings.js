@@ -32,6 +32,18 @@ export function restSample({ subject, calib, rng }) {
   };
 }
 
+// Ara sıra tek bir kanal açıklanamayan bir değer verir (raw yerinde değişir).
+export function applyAnomaly(raw, rng, rate) {
+  if (!rng.chance(rate)) return null;
+  const anomaly = rng.pick(['pupil', 'blush', 'pulse', 'particles']);
+  const s = rng.chance(0.5) ? 1 : -1;
+  if (anomaly === 'pupil') raw.pupil *= 1 + s * rng.range(0.12, 0.22);
+  if (anomaly === 'blush') raw.blush *= 1 + s * rng.range(0.2, 0.35);
+  if (anomaly === 'pulse') raw.pulse += s * rng.range(10, 16);
+  if (anomaly === 'particles') raw.particles *= 1 + s * rng.range(0.25, 0.4);
+  return anomaly;
+}
+
 // score: 0–2 (null = cevap yok), rt: saniye
 export function answerReading({ subject, q, score, rt, calib, rng, baseline }) {
   const V = subject.vitals;
@@ -53,15 +65,7 @@ export function answerReading({ subject, q, score, rt, calib, rng, baseline }) {
   };
   const onset = none ? rng.range(1.4, 2.0) : rng.range(0.28, 0.6);
 
-  let anomaly = null;
-  if (rng.chance(subject.machine?.anomalyRate ?? 0)) {
-    anomaly = rng.pick(['pupil', 'blush', 'pulse', 'particles']);
-    const s = rng.chance(0.5) ? 1 : -1;
-    if (anomaly === 'pupil') raw.pupil *= 1 + s * rng.range(0.12, 0.22);
-    if (anomaly === 'blush') raw.blush *= 1 + s * rng.range(0.2, 0.35);
-    if (anomaly === 'pulse') raw.pulse += s * rng.range(10, 16);
-    if (anomaly === 'particles') raw.particles *= 1 + s * rng.range(0.25, 0.4);
-  }
+  const anomaly = applyAnomaly(raw, rng, subject.machine?.anomalyRate ?? 0);
 
   return {
     qid: q.id, pair: q.pair ?? null, score, rt, none, raw, onset, anomaly,

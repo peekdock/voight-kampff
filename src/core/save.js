@@ -23,6 +23,7 @@ const defaults = () => ({
   flags: {},      // sonraki bölümlere taşınan sonuçlar
   notes: {},      // { s1: { 'r7': {tag, text} } }
   stats: {},      // denek başına özet
+  examiner: {},   // sorgucu modu: { x1: { played, right } }
 });
 
 function read() {

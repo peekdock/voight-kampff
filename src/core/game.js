@@ -1,4 +1,5 @@
-// Akış yöneticisi. Oyuncu denektir; sorular karşıdaki sorgucudan gelir.
+// Akış yöneticisi. Burada oyuncu denektir; sorular karşıdaki sorgucudan gelir.
+// (Oyuncunun sorduğu sorgucu modu: examiner.js. Makine adımları iki modda ortaktır.)
 // giriş → makine açılır → sessiz temel ölçüm → 7 soru (ilki sabit, diğerleri karışık)
 // → analiz → sorgucunun kararı ve damgalı rapor.
 import { FSM } from './fsm.js';
@@ -17,6 +18,7 @@ import { audio } from '../audio/engine.js';
 import { sfx } from '../audio/sfx.js';
 import { ambience } from '../audio/ambience.js';
 import { music } from '../audio/music.js';
+import { examinerStates } from './examiner.js';
 import player from '../../data/subjects/player.json';
 
 export class Game {
@@ -72,22 +74,87 @@ export class Game {
     this.machine.setPower(true);
   }
 
+  // Deneği oturtur: yeni oturum, makinede onun gözü ve ekranda yeni kimlik.
+  seat(subject, iv) {
+    this.iv = iv;
+    const M = this.machine;
+    M.setSubject(subject);
+    M.crt.screen.id = `${subject.number}-${100 + (iv.rng.next() * 900 | 0)}${'ABCDEFGH'[iv.rng.next() * 8 | 0]}`;
+    M.signals.setBaseline(null);
+    M.signals.particleHistory = [];
+    hud.subject(subject.number);
+    this.cut('wide');
+  }
+
+  // Makineyi açar ve kaydı başlatır; ekranda göz taraması belirir.
+  async startMachine(tk) {
+    this.cut('machine');
+    await sleep(500, tk);
+    this.powerOn();
+    this.machine.recording = true;
+    document.documentElement.classList.add('recording');
+    sfx.play('cassetteIn');
+    ambience.recording(true);
+    await sleep(2200, tk);
+    this.machine.crt.screen.set('scan', { title: t('screen.scanTitle'), progressDur: 40 });
+    this.cut('crt');
+  }
+
+  // Sessiz temel ölçüm.
+  async takeBaseline(tk) {
+    const iv = this.iv, M = this.machine;
+    M.crt.screen.set('scan', { title: t('screen.baselineTitle'), progress: 0, progressDur: 4.4 });
+    M.signals.status = 'sampling';
+    for (let i = 0; i < 6; i++) {
+      if (i % 3 === 0) { M.bellows.inhale(); sfx.play('bellows'); sfx.play('relays', { n: 3 }); }
+      iv.sampleRest();
+      await sleep(700, tk);
+    }
+    iv.finishBaseline();
+    M.crt.screen.set('complete', { title: t('screen.baselineTitle') });
+    M.signals.setBaseline(iv.baseline);
+    M.signals.release();
+    sfx.play('chirp');
+  }
+
+  // Sorgu sonu: makine veriyi toparlar.
+  async analyze(tk) {
+    const M = this.machine;
+    this.cut('machine');
+    sfx.play('analyze');
+    M.crt.screen.set('scan', { title: t('screen.dataTitle'), progress: 0.2, progressDur: 2.6 });
+    M.signals.status = 'sampling';
+    for (let k = 0; k < 18; k++) {
+      M.signals.level = Math.random() * 0.8;
+      if (k % 6 === 0) M.crt.kick(0.3, 0.1);
+      await sleep(130, tk);
+    }
+    M.signals.release();
+    M.crt.screen.set('complete', { title: t('screen.dataTitle') });
+    await sleep(500, tk);
+  }
+
   // ---------- durumlar ----------
   states() {
     const G = this;
+    // giriş ekranından çıkış: ses kullanıcının dokunuşuyla açılır
+    const begin = (state, payload) => {
+      audio.start(save.settings);
+      ambience.start();
+      if (!G.scored) { G.scored = true; music.start(); }
+      gate.hide();
+      G.fsm.go(state, payload);
+    };
     return {
+      ...examinerStates(G),
+
       TITLE: {
         enter() {
           screen.fade(0.55, 600);
           hud.show(false);
           gate.show({
-            onStart: () => {
-              audio.start(save.settings);
-              ambience.start();
-              music.start();
-              gate.hide();
-              G.fsm.go('INTRO', { first: true });
-            },
+            onStart: () => begin('INTRO', { first: true }),
+            onExamine: () => begin('X_FILES'),
             onSettings: () => settingsUI.show(),
           });
         },
@@ -95,16 +162,8 @@ export class Game {
 
       INTRO: {
         async enter({ first }, tk) {
-          G.iv = new Interview(player);
-          const M = G.machine;
-          M.setSubject(player);
-          // ekrandaki denek kimliği (her sorgu için yeni)
-          M.crt.screen.id = `${player.number}-${100 + (G.iv.rng.next() * 900 | 0)}${'ABCDEFGH'[G.iv.rng.next() * 8 | 0]}`;
-          M.signals.setBaseline(null);
-          M.signals.particleHistory = [];
-          hud.subject(player.number);
+          G.seat(player, new Interview(player));
           G.counter();
-          G.cut('wide');
           if (first) {
             screen.cinema(true);
             screen.fade(1, 900);
@@ -125,16 +184,7 @@ export class Game {
             await sleep(1200, tk);
           }
           // sorgucu makineyi açar ve kaydı başlatır
-          G.cut('machine');
-          await sleep(500, tk);
-          G.powerOn();
-          M.recording = true;
-          document.documentElement.classList.add('recording');
-          sfx.play('cassetteIn');
-          ambience.recording(true);
-          await sleep(2200, tk);
-          M.crt.screen.set('scan', { title: t('screen.scanTitle'), progressDur: 40 });
-          G.cut('crt');
+          await G.startMachine(tk);
           if (first) {
             await G.say('lines.eye', { token: tk });
             await G.say('lines.speed', { token: tk });
@@ -145,21 +195,9 @@ export class Game {
 
       BASELINE: {
         async enter(_, tk) {
-          const iv = G.iv, M = G.machine;
           G.cut('machine');
           await G.say('lines.baseline', { token: tk });
-          M.crt.screen.set('scan', { title: t('screen.baselineTitle'), progress: 0, progressDur: 4.4 });
-          M.signals.status = 'sampling';
-          for (let i = 0; i < 6; i++) {
-            if (i % 3 === 0) { M.bellows.inhale(); sfx.play('bellows'); sfx.play('relays', { n: 3 }); }
-            iv.sampleRest();
-            await sleep(700, tk);
-          }
-          iv.finishBaseline();
-          M.crt.screen.set('complete', { title: t('screen.baselineTitle') });
-          M.signals.setBaseline(iv.baseline);
-          M.signals.release();
-          sfx.play('chirp');
+          await G.takeBaseline(tk);
           G.counter();
           await G.say('lines.baselineDone', { token: tk });
           G.fsm.go('QUESTION', 0);
@@ -240,21 +278,9 @@ export class Game {
 
       ANALYZE: {
         async enter(_, tk) {
-          const M = G.machine;
-          M.signals.release();
+          G.machine.signals.release();
           await G.say('lines.end', { token: tk });
-          G.cut('machine');
-          sfx.play('analyze');
-          M.crt.screen.set('scan', { title: t('screen.dataTitle'), progress: 0.2, progressDur: 2.6 });
-          M.signals.status = 'sampling';
-          for (let k = 0; k < 18; k++) {
-            M.signals.level = Math.random() * 0.8;
-            if (k % 6 === 0) M.crt.kick(0.3, 0.1);
-            await sleep(130, tk);
-          }
-          M.signals.release();
-          M.crt.screen.set('complete', { title: t('screen.dataTitle') });
-          await sleep(500, tk);
+          await G.analyze(tk);
           G.fsm.go('VERDICT');
         },
       },
@@ -269,14 +295,18 @@ export class Game {
           music.sting(v.kind === 'replicant' ? 'dread' : v.kind === 'human' ? 'resolve' : 'decision');
           await G.say(`lines.verdict.${v.kind}`, { token: tk, min: 2200 });
           sfx.play('paper');
-          result.show(iv, v, { onAgain: () => G.fsm.go('AGAIN') });
+          result.show(iv, v, {
+            onAgain: () => G.fsm.go('LEAVE', { to: 'INTRO', payload: { first: false } }),
+            onMenu: () => G.fsm.go('LEAVE', { to: 'TITLE' }),
+          });
           setTimeout(() => sfx.play('stamp'), 1650);
           await guard(new Promise(() => {}), tk);
         },
       },
 
-      AGAIN: {
-        async enter(_, tk) {
+      // Odadan çıkış: makine kapanır, ekran kararır, sıradaki duruma geçilir.
+      LEAVE: {
+        async enter({ to, payload }, tk) {
           result.hide();
           const M = G.machine;
           M.setPower(false);
@@ -286,7 +316,8 @@ export class Game {
           ambience.recording(false);
           screen.fade(1, 900);
           await sleep(1100, tk);
-          G.fsm.go('INTRO', { first: false });
+          screen.cinema(false);
+          G.fsm.go(to, payload);
         },
       },
     };

@@ -11,10 +11,11 @@
   "title": {
     "kicker": "Empati ölçüm birimi · {era}",
     "heading": "Voight-Kampff Testi",
-    "note": "Yedi soru. Göz bebeğin, kızarman, nabzın ve tepki süren ölçülecek. Makine hüküm vermez; kararı karşındaki verir.",
-    "start": "Odaya gir",
+    "note": "Otur ve ölçül ya da sorgucunun yerine geç, kimin insan olduğuna sen karar ver. İki durumda da makine hüküm vermez.",
+    "start": "Teste gir",
+    "examine": "Testi sen yap",
     "settings": "Ayarlar",
-    "hint": "Kulaklık önerilir. Ses, odaya girdiğinde açılır. Cevaplar: 1–4 ya da tıkla.",
+    "hint": "Kulaklık önerilir. Ses, odaya girdiğinde açılır. Seçimler: 1–5 ya da tıkla.",
     "inspired": "Blade Runner'dan esinlenen bir empati testi",
     "disclaimer": "Fan project inspired by Blade Runner (1982) and Philip K. Dick's novel. Not affiliated with or endorsed by Alcon Entertainment, Warner Bros. or the Philip K. Dick estate.",
     "about": "Hakkında",
@@ -35,7 +36,8 @@
   "speakers": {
     "interrogator": "",
     "you": "SEN",
-    "narration": ""
+    "narration": "",
+    "subject": "DENEK"
   },
   "choices": {
     "aria": "Cevabın",
@@ -101,7 +103,12 @@
       "replicant": "REPLİKANT",
       "unsure": "BELİRSİZ"
     },
-    "again": "Tekrar otur"
+    "again": "Tekrar otur",
+    "menu": "Ana menü",
+    "short": {
+      "pupil": "Gz",
+      "blush": "Kız"
+    }
   },
   "settings": {
     "title": "AYARLAR",
@@ -126,7 +133,7 @@
     "keysTitle": "KLAVYE",
     "keys": [
       [
-        "1–4",
+        "1–5",
         "cevap seç"
       ],
       [
@@ -268,6 +275,45 @@
         "c": "Bir oyun bu. İzlemeye devam ederim.",
         "d": "Tadını merak ederim."
       }
+    },
+    "q8": {
+      "short": "Serçe",
+      "lines": [
+        "Sabah. Mutfak camına bir şey çarpıyor.",
+        "Pervazda bir serçe yatıyor. Hâlâ nefes alıyor."
+      ],
+      "prompt": "Gözü açık. Sana bakıyor."
+    },
+    "q9": {
+      "short": "Sesli mesaj",
+      "lines": [
+        "Telefonunda eski bir mesaj duruyor. Annen, paltonu almayı unutma diyor.",
+        "Geçen kış öldü."
+      ],
+      "prompt": "Telefon soruyor: sakla ya da sil?"
+    },
+    "q10": {
+      "short": "Asansör",
+      "lines": [
+        "Asansör iki kat arasında duruyor. Işık sönüyor.",
+        "Yanında küçük bir kız var. Yalnız."
+      ],
+      "prompt": "Sormadan elini tutuyor."
+    },
+    "q11": {
+      "short": "Kürk",
+      "lines": [
+        "Bir arkadaşın sana kürk bir palto ödünç veriyor. Gerçek kürk.",
+        "Yakasının içine biri bir isim işlemiş: hayvanın adı."
+      ],
+      "prompt": "Dışarıda kar yağıyor."
+    },
+    "q12": {
+      "short": "Fincan",
+      "lines": [
+        "Beyaz bir masada beyaz bir fincan."
+      ],
+      "prompt": "Anlat onu."
     }
   },
   "pairs": {
@@ -340,7 +386,8 @@
       "pupil": "GÖZ BEBEĞİ",
       "blush": "KIZARMA",
       "pulse": "NABIZ",
-      "latency": "TEPKİ SÜRESİ"
+      "latency": "TEPKİ SÜRESİ",
+      "onset": "GÖZ GECİKMESİ"
     },
     "response": "DUYGUSAL TEPKİ",
     "error": "HATA",
@@ -364,5 +411,149 @@
     "calib": "CAL",
     "channel": "CH",
     "focus": "FOCUS"
+  },
+  "examiner": {
+    "filesTitle": "BEKLEYEN DENEKLER",
+    "filesHint": "Dışarıda üç kişi bekliyor. Bir dosya seç.",
+    "notesTitle": "SORGUCUNUN EL KİTABINDAN",
+    "notes": [
+      "Canlı bir göz yarım saniye kadar sonra tepki verir. Yapılmış olan genelde gecikir.",
+      "Kızarma gözü izler. Göz bebeği büyüyor ama ten soluk kalıyorsa nedenini düşün.",
+      "Korku ve ilaç iki kuralı da bozar. Önce dosyayı oku.",
+      "Deneğin üstüne gidersen ikinci bir okuma alırsın. Karşılığında denek daha da gerilir.",
+      "Boş bir soru insanı sakinleştirir."
+    ],
+    "open": "İçeri al",
+    "back": "Ana menü",
+    "age": "Yaş",
+    "job": "İş",
+    "state": "Not",
+    "record": {
+      "none": "Sorgulanmadı",
+      "right": "Son karar: doğru",
+      "wrong": "Son karar: yanlış"
+    },
+    "counter": "SORU {n} / {total}",
+    "menuAria": "Ne soracağını seç",
+    "press": "Bu cevabın üstüne git ({n} hak)",
+    "finish": "Testi bitir ve karar ver",
+    "themes": {
+      "hayvan": "hayvan",
+      "aile": "aile",
+      "beden": "beden",
+      "ani": "anı",
+      "notr": "boş soru"
+    },
+    "pressLine": "Bir daha söyle. Yavaşça.",
+    "seat": "Otur lütfen.",
+    "look": "Ekrana bak. Henüz konuşma.",
+    "ready": "Tamam. Başlıyoruz.",
+    "end": "Bu kadar yeter.",
+    "decideTitle": "KARARIN",
+    "decideHint": "Makinenin bir fikri yok. Onun gördüğü her şeyi sen de gördün.",
+    "pressMark": "baskı",
+    "openedTitle": "MÜHÜRLÜ KAYIT",
+    "truth": {
+      "human": "Denek insandı.",
+      "replicant": "Denek replikanttı."
+    },
+    "outcome": {
+      "human_human": "Formu damgaladın. Denek yağmura çıktı, dönüp arkasına bakmadı.",
+      "replicant_replicant": "Kapının arkasında iki memur zaten bekliyordu.",
+      "human_replicant": "Gitmesine izin verdin. Sana teşekkür etti. Sesi içten bile geliyordu.",
+      "replicant_human": "Kayıt bir saat geç açıldı."
+    },
+    "score": "Doğru karar: {total} kararda {right}",
+    "again": "Yeniden sorgula",
+    "files": "Diğer dosyalar",
+    "subjects": {
+      "x1": {
+        "name": "Mara Ellin",
+        "age": "34",
+        "job": "Yapay çiçek satıyor",
+        "file": "Kendi isteğiyle geldi. Sakin, kibar, her zaman söylenecek en ince sözü buluyor. Komşuları bunu tuhaf buluyor.",
+        "answers": {
+          "q1": "Asla geçip gitmem. Diz çöker, onu geri çeviririm.",
+          "q2": "Teşekkür eder, sonra geri veririm. Bunun için bir şey ölmüş.",
+          "q3": "Dururum. Yürüyerek döner, yanına otururum.",
+          "q4": "Çok güzeller derim. Ama uçarken izlemeyi tercih ederim.",
+          "q5": "Pencereyi açar, beklerim. Kötü bir niyeti yok.",
+          "q6": "Yatağımın yanına koyarım. O kadının kim olduğunu bilmek isterim.",
+          "q7": "Çıkarım. O salonda kalamam.",
+          "q8": "Isınana kadar avuçlarımda tutarım.",
+          "q9": "Saklarım. Her kış yeniden dinlerim.",
+          "q10": "Sıkıca tutarım. Az kaldı derim.",
+          "q11": "Giyemem. İçinde bir isim varken olmaz.",
+          "q12": "Beyaz. Belki biraz da yalnız."
+        },
+        "press": [
+          "Ne yapacağımı söyledim. Neden yine soruyorsunuz?",
+          "Böyle hissediyorum. Başka ne dememi istiyorsunuz?",
+          "Bana inanmıyorsunuz, değil mi?"
+        ],
+        "why": {
+          "human": "Bütün cevaplar ezberlenmiş gibiydi. Ama göz zamanında tepki verdi, kızarma da onunla geldi. Bazı insanlar gerçekten iyidir.",
+          "replicant": "Sözler kusursuzdu. Göz ise neredeyse her seferinde geç kaldı."
+        }
+      },
+      "x2": {
+        "name": "Tobias Renn",
+        "age": "58",
+        "job": "Gece bekçisi",
+        "file": "Rıhtımdaki kazadan beri reçeteli sakinleştirici kullanıyor. Her durumda zayıf okuma bekleyin. Ten rengine güvenilmez.",
+        "answers": {
+          "q1": "Ayaklarım ağırdır. Dönerim ona. Er geç.",
+          "q2": "Cüzdan cüzdandır. Sağ ol derim.",
+          "q3": "Kenara çekerim. Yapacak pek bir şey yok gerçi.",
+          "q4": "Bir dahakine kavanozun kapağını açık bırak derim.",
+          "q5": "Bırak dursun. Benden sıkılır gider.",
+          "q6": "Çok yüz unuttum. Bir tane daha beni şaşırtmaz.",
+          "q7": "Beterini gördüm. Yere bakarım.",
+          "q8": "Bir kutuya koyarım. Sabahı beklerim.",
+          "q9": "Hiçbir şeye basmam. Kendi kendine bitsin.",
+          "q10": "Tutsun. Elim boş zaten.",
+          "q11": "Biri ona isim vermiş, sonra da giymiş. İnsan işte.",
+          "q12": "Fincan."
+        },
+        "press": [
+          "Cevap aynı. Yorgunum, aptal değil.",
+          "İlaçlar beni yavaşlatıyor. Dosyada yazıyor.",
+          "Ne istersen onu yaz."
+        ],
+        "why": {
+          "human": "İlaçlar zamanlama dışında her şeyi bastırmıştı. Tepki küçüktü ama gecikmedi.",
+          "replicant": "İlaçlar zayıf okumalar için iyi bir bahaneydi. Hep biraz geç kalan bir gözü açıklamıyorlar."
+        }
+      },
+      "x3": {
+        "name": "Ines Corvo",
+        "age": "26",
+        "job": "Kurye",
+        "file": "Kontrol noktasında kimliksiz yakalandı. Üç saattir bekliyor. Korkmuş; korku her gözü düzensizleştirir, zamanlamaya güvenmeyin.",
+        "answers": {
+          "q1": "Ben ters çevirmedim. Neden çevirdin diyorsunuz?",
+          "q2": "Satarım. Kira ne kadar, haberiniz var mı?",
+          "q3": "Devam ederim. O yolda gece durulmaz.",
+          "q4": "Benim oğlum yok. Ne dememi istiyorsunuz?",
+          "q5": "Öldürürüm. O beni sokmadan.",
+          "q6": "Onu nereden buldunuz? O ben değilim.",
+          "q7": "Oyun bu. Gerçekten yemeyecekler. Değil mi?",
+          "q8": "Kuş işte. Hep cama çarparlar.",
+          "q9": "Sil. Hayır. Dur. Değiştirebilir miyim?",
+          "q10": "Onu kaybedeni ararım. Başım belaya girmesin.",
+          "q11": "Sıcak tutuyor mu? Giyerim o zaman.",
+          "q12": "Bu bir tuzak mı? Fincan işte. Boş."
+        },
+        "press": [
+          "Yeter. Söyledim ya!",
+          "O şey neden sürekli ses çıkarıyor?",
+          "Ben bir şey yapmadım."
+        ],
+        "why": {
+          "human": "Korkmuş birinin soğuk sözleriydi. Kızarma her seferinde gözü izledi; kimse isteyerek kızaramaz.",
+          "replicant": "Panik inandırıcıydı: göz, nabız, nefes. Ama ten hep soluk kaldı."
+        }
+      }
+    }
   }
 }

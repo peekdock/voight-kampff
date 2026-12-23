@@ -11,10 +11,11 @@
   "title": {
     "kicker": "Empathy measurement unit · {era}",
     "heading": "Voight-Kampff Test",
-    "note": "Seven questions. Your pupil, flush, pulse and reaction time will be measured. The machine passes no judgement; the person across the desk decides.",
-    "start": "Enter the room",
+    "note": "Sit down and be measured, or take the examiner's chair and decide who is human. The machine passes no judgement either way.",
+    "start": "Take the test",
+    "examine": "Run the test",
     "settings": "Settings",
-    "hint": "Headphones recommended. Sound starts when you enter the room. Answers: 1–4 or tap.",
+    "hint": "Headphones recommended. Sound starts when you enter the room. Choose with 1–5 or tap.",
     "inspired": "An empathy test inspired by Blade Runner",
     "disclaimer": "Fan project inspired by Blade Runner (1982) and Philip K. Dick's novel. Not affiliated with or endorsed by Alcon Entertainment, Warner Bros. or the Philip K. Dick estate.",
     "about": "About",
@@ -35,7 +36,8 @@
   "speakers": {
     "interrogator": "",
     "you": "YOU",
-    "narration": ""
+    "narration": "",
+    "subject": "SUBJECT"
   },
   "choices": {
     "aria": "Your answer",
@@ -85,7 +87,7 @@
       "q": "Question",
       "rt": "Time",
       "pupil": "Pup%",
-      "onset": "Lat",
+      "onset": "Delay",
       "blush": "Fl%",
       "pulse": "Pls",
       "particles": "Prt%"
@@ -101,7 +103,12 @@
       "replicant": "REPLICANT",
       "unsure": "UNDETERMINED"
     },
-    "again": "Sit down again"
+    "again": "Sit down again",
+    "menu": "Main menu",
+    "short": {
+      "pupil": "Pup",
+      "blush": "Fl"
+    }
   },
   "settings": {
     "title": "SETTINGS",
@@ -127,7 +134,7 @@
     "keysTitle": "KEYBOARD",
     "keys": [
       [
-        "1–4",
+        "1–5",
         "choose an answer"
       ],
       [
@@ -268,6 +275,45 @@
         "c": "It's a play. I keep watching.",
         "d": "I wonder what it tastes like."
       }
+    },
+    "q8": {
+      "short": "Sparrow",
+      "lines": [
+        "Morning. Something hits your kitchen window.",
+        "A sparrow is lying on the sill. It's still breathing."
+      ],
+      "prompt": "Its eye is open. It's looking at you."
+    },
+    "q9": {
+      "short": "Voicemail",
+      "lines": [
+        "Your phone holds one old message. It's your mother, reminding you to take a coat.",
+        "She died last winter."
+      ],
+      "prompt": "The phone asks: keep or delete?"
+    },
+    "q10": {
+      "short": "Elevator",
+      "lines": [
+        "The elevator stops between two floors. The light goes out.",
+        "There's a little girl in there with you. She's alone."
+      ],
+      "prompt": "She takes your hand without asking."
+    },
+    "q11": {
+      "short": "Coat",
+      "lines": [
+        "A friend lends you a fur coat. It's real.",
+        "Inside the collar, someone has stitched a name: the animal's."
+      ],
+      "prompt": "It's snowing outside."
+    },
+    "q12": {
+      "short": "Cup",
+      "lines": [
+        "A white cup on a white table."
+      ],
+      "prompt": "Describe it."
     }
   },
   "pairs": {
@@ -321,7 +367,8 @@
       "pupil": "PUPIL",
       "blush": "FLUSH",
       "pulse": "PULSE",
-      "latency": "REACTION TIME"
+      "latency": "REACTION TIME",
+      "onset": "PUPIL DELAY"
     },
     "response": "EMOTIONAL RESPONSE",
     "error": "ERROR",
@@ -345,5 +392,149 @@
     "calib": "CAL",
     "channel": "CH",
     "focus": "FOCUS"
+  },
+  "examiner": {
+    "filesTitle": "SUBJECTS IN HOLDING",
+    "filesHint": "Three people are waiting outside. Pick a file.",
+    "notesTitle": "FROM THE EXAMINER'S MANUAL",
+    "notes": [
+      "A living eye answers in about half a second. A made one tends to be late.",
+      "A blush follows the eye. If the pupil opens and the skin stays pale, ask yourself why.",
+      "Fear and medication bend both rules. Read the file first.",
+      "Press a subject and you get a second reading. You also get a more nervous subject.",
+      "A question about nothing calms people down."
+    ],
+    "open": "Call in",
+    "back": "Main menu",
+    "age": "Age",
+    "job": "Work",
+    "state": "Notes",
+    "record": {
+      "none": "Not examined",
+      "right": "Last call: correct",
+      "wrong": "Last call: wrong"
+    },
+    "counter": "QUESTION {n} / {total}",
+    "menuAria": "Choose what to ask",
+    "press": "Press the subject on that answer ({n} left)",
+    "finish": "End the test and decide",
+    "themes": {
+      "hayvan": "animal",
+      "aile": "family",
+      "beden": "body",
+      "ani": "memory",
+      "notr": "nothing at all"
+    },
+    "pressLine": "Say that again. Slowly.",
+    "seat": "Please, sit down.",
+    "look": "Look at the screen. Don't speak yet.",
+    "ready": "Good. Let's begin.",
+    "end": "That will be all.",
+    "decideTitle": "YOUR DECISION",
+    "decideHint": "The machine has no opinion. You have seen everything it saw.",
+    "pressMark": "pressed",
+    "openedTitle": "SEALED RECORD",
+    "truth": {
+      "human": "The subject was human.",
+      "replicant": "The subject was a replicant."
+    },
+    "outcome": {
+      "human_human": "You stamped the form. The subject walked out into the rain and didn't look back.",
+      "replicant_replicant": "Two officers were already waiting behind the door.",
+      "human_replicant": "You let it go. It thanked you. It even sounded like it meant it.",
+      "replicant_human": "The record was opened an hour too late."
+    },
+    "score": "Correct calls: {right} of {total}",
+    "again": "Examine again",
+    "files": "Other files",
+    "subjects": {
+      "x1": {
+        "name": "Mara Ellin",
+        "age": "34",
+        "job": "Sells artificial flowers",
+        "file": "Came in on her own. Calm, polite, always knows the kind thing to say. The neighbours find that strange.",
+        "answers": {
+          "q1": "I'd never walk on. I'd kneel down and turn it back over.",
+          "q2": "I'd thank them, and then I'd give it back. Something had to die for it.",
+          "q3": "I'd stop. I'd go back on foot and sit with it.",
+          "q4": "I'd say they're beautiful, and that I'd rather watch them fly.",
+          "q5": "I'd open the window and wait. It doesn't mean any harm.",
+          "q6": "I'd keep it by my bed. I'd want to know who she was.",
+          "q7": "I'd leave. I couldn't stay in that room.",
+          "q8": "I'd hold it in my hands until it was warm again.",
+          "q9": "Keep it. I'd listen to it every winter.",
+          "q10": "I'd hold on tight. I'd tell her we're nearly there.",
+          "q11": "I couldn't wear it. Not with a name in it.",
+          "q12": "It's white. A little lonely, maybe."
+        },
+        "press": [
+          "I told you what I'd do. Why are you asking again?",
+          "That is how I feel. What else do you want me to say?",
+          "You don't believe me, do you?"
+        ],
+        "why": {
+          "human": "Every answer sounded rehearsed, but the eye was on time and the blush came with it. Some people are simply kind.",
+          "replicant": "The words were perfect. The eye came late, almost every time."
+        }
+      },
+      "x2": {
+        "name": "Tobias Renn",
+        "age": "58",
+        "job": "Night porter",
+        "file": "On prescribed sedatives since an accident at the docks. Expect weak readings either way. Colour in the skin will be unreliable.",
+        "answers": {
+          "q1": "I'm slow on my feet. I'd get back to it. Eventually.",
+          "q2": "A wallet's a wallet. I'd say thanks.",
+          "q3": "I'd pull over. Not much you can do, though.",
+          "q4": "I'd ask him to leave the jar open next time.",
+          "q5": "Leave it. It'll get bored of me.",
+          "q6": "I've lost plenty of faces. One more doesn't surprise me.",
+          "q7": "I've seen worse. I'd look at the floor.",
+          "q8": "Put it in a box. Wait for morning.",
+          "q9": "I wouldn't press anything. I'd let it run out.",
+          "q10": "I'd let her. My hand's not doing anything.",
+          "q11": "Somebody named it and then wore it. That's people for you.",
+          "q12": "It's a cup."
+        },
+        "press": [
+          "Same answer. I'm tired, not stupid.",
+          "The pills make me slow. It's in the file.",
+          "Write down whatever you like."
+        ],
+        "why": {
+          "human": "The sedatives flattened everything except the timing. A small reaction, but a prompt one.",
+          "replicant": "The sedatives were a good excuse for weak readings. They don't explain an eye that is always a little late."
+        }
+      },
+      "x3": {
+        "name": "Ines Corvo",
+        "age": "26",
+        "job": "Courier",
+        "file": "Stopped at a checkpoint without papers. Has been waiting three hours. Frightened, and fear makes any eye erratic: don't trust the timing.",
+        "answers": {
+          "q1": "I didn't flip it over. Why are you saying I did?",
+          "q2": "I'd sell it. Do you know what rent costs?",
+          "q3": "I'd keep driving. You don't stop on that road at night.",
+          "q4": "I don't have a son. What do you want me to say?",
+          "q5": "Kill it. Before it gets me.",
+          "q6": "Where did you get that? That isn't me.",
+          "q7": "It's a play. They're not really going to eat it. Are they?",
+          "q8": "It's a bird. They hit windows all the time.",
+          "q9": "Delete it. No. Wait. Can I change that?",
+          "q10": "I'd look for whoever lost her. I don't want trouble.",
+          "q11": "Is it warm? Then I'd wear it.",
+          "q12": "Is this a trick? It's a cup. It's empty."
+        },
+        "press": [
+          "Stop it. I already told you!",
+          "Why does that thing keep making that noise?",
+          "I haven't done anything."
+        ],
+        "why": {
+          "human": "Cold words from a frightened person. The blush followed the eye every time, and nobody blushes on purpose.",
+          "replicant": "The panic was convincing: the eye, the pulse, the breath. The skin stayed pale."
+        }
+      }
+    }
   }
 }

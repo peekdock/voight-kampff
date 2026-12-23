@@ -161,6 +161,8 @@ html.reduce *, html.reduce *::before, html.reduce *::after { animation-duration:
   text-shadow: 0 0 2px #000, 0 1px 7px rgba(0, 0, 0, .9); transition: color .15s, background .15s;
 }
 .ch .num { font: 400 .66em/1 var(--f-mono); color: var(--amber); opacity: .8; margin-right: .9em; vertical-align: .14em; }
+.ch .tag { font: 400 .62em/1 var(--f-mono); letter-spacing: .08em; color: var(--teal-dim); margin-left: .9em; vertical-align: .1em; }
+.ch.quiet { font-weight: 400; font-size: clamp(14px, 1.3vw, 18px); color: rgba(239, 217, 176, .7); }
 .ch:hover, .ch:focus-visible, .ch.picked { color: #fff; background: rgba(0, 0, 0, .32); outline: none; }
 .ch:focus-visible { box-shadow: 0 0 0 1px rgba(232, 191, 122, .55); }
 #timer { width: min(220px, 40vw); height: 1px; background: rgba(255, 255, 255, .12); opacity: 0; transition: opacity .3s; }
