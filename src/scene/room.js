@@ -17,6 +17,8 @@ import * as P from './procedural.js';
 import { Dust, Smoke } from './particles.js';
 import { CeilingFan } from './fan.js';
 import CITY from './window-city.json';
+import { cityMaterial } from '../fx/shaders/rain.js';
+import { bus } from '../core/events.js';
 
 export const DESK_Y = 0.76;
 const BACK_Z = -4.2;
@@ -69,12 +71,12 @@ export class Room {
         const tx = new THREE.TextureLoader().load(url);
         tx.colorSpace = THREE.SRGBColorSpace;
         tx.generateMipmaps = false; tx.minFilter = THREE.LinearFilter; // kareler yan yana: komşuya taşmasın
-        tx.repeat.set(1 / CITY.cols, 1 / CITY.rows);
-        mat = new THREE.MeshBasicMaterial({ map: tx, color: new THREE.Color(0.82, 0.84, 0.9) });
-        this.city = { tex: tx, t: 0, frame: -1 };
+        mat = cityMaterial(tx, CITY.cols, CITY.rows, BACK_Z + 0.01, quality === 'high'); // camda yağmur
+        this.city = { u: mat.uniforms, t: 0, frame: -1 };
       }
       named(add(plane(CW, CH, mat), 0, 1.9, -8), 'window-city');
     }
+    this.flash = 0; this.stormAt = 14 + Math.random() * 20;
     // cam: hafif yansımalar
     named(add(plane(3.8, 1.6, new THREE.MeshBasicMaterial({ map: tex('glass', P.paintGlass), transparent: true, depthWrite: false })), 0, 1.75, BACK_Z + 0.01), 'glass');
 
@@ -159,22 +161,42 @@ export class Room {
     if (this.flickT <= 0 && !this.reduce) { this.flick = 0.55 + Math.random() * 0.3; this.flickT = Math.random() < 0.3 ? 0.06 : 5 + Math.random() * 12; }
     this.flick += (1 - this.flick) * Math.min(1, dt * 14);
     const hum = 0.985 + 0.015 * Math.sin(t * 2 * Math.PI * 0.7);
-    lightUniforms.uLampI.value = this.flick * hum * 2.1;
+    lightUniforms.uLampI.value = this.flick * hum * 2.1 * (this.dim ?? 1);
     this.lampMat.color.setRGB(1.5, 1.52, 1.48).multiplyScalar(this.flick * hum);
 
     this.ember.material.uniforms.uI.value = 0.7 + 0.35 * Math.sin(t * 1.7) * Math.sin(t * 0.7 + 1);
     this.cassetteRec.material.uniforms.uI.value = recording ? 0.6 + 0.3 * Math.sin(t * 3) : 0;
     this.camLed.material.uniforms.uI.value = 0.45 + 0.4 * (Math.sin(t * 3.1) > 0 ? 1 : 0.2);
+    this.weather(dt, this.reduce);
     if (this.city) {
+      this.city.u.uTime.value += dt * (this.reduce ? 0.25 : 1);
+      this.city.u.uFlash.value = this.flash;
       // hareketi azalt açıkken şehir durur (ilk karede kalır)
       if (!this.reduce) this.city.t += dt;
       const f = Math.floor(this.city.t * CITY.fps) % CITY.frames;
       if (f !== this.city.frame) {
         this.city.frame = f;
-        this.city.tex.offset.set((f % CITY.cols) / CITY.cols, 1 - (Math.floor(f / CITY.cols) + 1) / CITY.rows);
+        this.city.u.uOff.value.set((f % CITY.cols) / CITY.cols, 1 - (Math.floor(f / CITY.cols) + 1) / CITY.rows);
       }
     }
     this.smoke.update(dt, t, motion);
     this.dust.update(dt, t, motion);
+  }
+
+  // Fırtına: seyrek ve yumuşak şimşek, ardından gök gürültüsü ('thunder' olayı → main.js).
+  // Hareketi azalt açıkken ışık çakmaz, yalnızca gürler.
+  weather(dt, reduce) {
+    this.stormAt -= dt;
+    if (this.stormAt <= 0) {
+      const near = Math.random();
+      if (!reduce) this.bolt = { t: 0, k: 0.12 + near * 0.3 };
+      bus.emit('thunder', { delay: 0.7 + (1 - near) * 2.6, near });
+      this.stormAt = 28 + Math.random() * 45;
+    }
+    if (!this.bolt) { this.flash = 0; return; }
+    const b = this.bolt; b.t += dt;
+    // iki kısa parlama, sonra uzun sönüş
+    this.flash = b.k * (Math.exp(-b.t * 9) * 0.7 + (b.t > 0.16 ? Math.exp(-(b.t - 0.16) * 3.2) : 0));
+    if (b.t > 2) this.bolt = null;
   }
 }

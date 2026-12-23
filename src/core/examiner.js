@@ -1,22 +1,27 @@
-// Sorgucu modu: roller değişir, oyuncu sorar. Dosya seç → deneği oturt → temel ölçüm
+// Sorgucu modu: roller değişir, oyuncu sorar. Teşhis odasında denek seç → oturt → temel ölçüm
 // → 7 soru (elindeki 4 karttan seç, istersen son cevabın üstüne git) → karar → mühürlü kayıt.
 // Makine yine hüküm vermez. Oyuncunun kendi satırları seslendirilmez.
 import { sleep, guard } from './async.js';
 import { t } from './strings.js';
 import { save } from './save.js';
-import { Examination } from '../test/examination.js';
+import { Examination, subjects } from '../test/examination.js';
 import { questions } from '../test/questions.js';
 import { hud, screen } from '../ui/overlay.js';
 import { choices } from '../ui/choices.js';
 import { casefile } from '../ui/casefile.js';
 import { sfx } from '../audio/sfx.js';
 import { music } from '../audio/music.js';
+import { isAbort } from './async.js';
 
 export function examinerStates(G) {
   const X = (k, vars) => t(`examiner.${k}`, vars);
   const mine = (text, tk, opts) => G.subs.say(text, { speaker: 'you', token: tk, ...opts });
   const counter = () => hud.counter(G.iv.baseline
     ? X('counter', { n: Math.max(1, G.iv.asked), total: G.iv.total }) : t('hud.baseline'));
+
+  const seated = () => G.stage.seated;
+  // Denek karşımızdayken onu, 3B yoksa makineyi göster.
+  const cutTo = (shot) => G.cut(seated() ? shot : 'machine');
 
   // Deneğin cevabı ve okuması. Soru biter bitmez ölçüm başlar: göz bebeği cevaptan önce tepki verir.
   async function measure(reading, answer, tk) {
@@ -30,16 +35,24 @@ export function examinerStates(G) {
     await guard(new Promise((resolve) => {
       M.signals.sample(reading, {
         onPupil: () => M.crt.pupil(reading.raw.pupil, 4),
-        onAnswer: () => { answeredAt = performance.now(); G.subs.show(answer, 'subject'); },
+        onAnswer: () => {
+          answeredAt = performance.now();
+          G.subs.show(answer, 'subject');
+          // gözün tepkisi görüldü; konuşurken yüzünü görürüz
+          if (seated()) { G.cut('face'); seated().talk(G.subs.duration(answer) * 0.8); }
+        },
         onAnomaly: () => sfx.play('anomaly'),
         onSettled: resolve,
       }, { answerAt: reading.rt });
     }), tk);
     M.signals.onBeat = null;
-    sfx.play('chirp');
     M.crt.screen.set('data', { reading, onset: true });
     // cevabın okunması için kalan süre (Boşluk geçer); cevap menü açıkken de durur
-    await G.subs.wait(Math.max(1200, G.subs.duration(answer) - (performance.now() - answeredAt)), tk);
+    await G.subs.wait(Math.max(700, G.subs.duration(answer) - (performance.now() - answeredAt)), tk);
+    seated()?.hush();
+    G.cut('crt');
+    sfx.play('chirp');
+    await G.subs.wait(1100, tk);
   }
 
   function scan(phase) {
@@ -51,17 +64,36 @@ export function examinerStates(G) {
     sfx.play('static', { d: 0.25 });
   }
 
+  let lastId = null; // teşhis odasına dönünce aynı kişi seçili kalsın
+
   return {
     X_FILES: {
-      enter() {
+      async enter(_, tk) {
         G.iv = null;
         hud.show(false);
-        G.cut('wide');
-        screen.fade(0.45, 900);
-        sfx.play('paper');
-        casefile.list({ onOpen: (s) => G.fsm.go('X_INTRO', s), onBack: () => G.fsm.go('TITLE') });
+        screen.fade(1, 500);
+        casefile.loading();
+        // insanlar ilk seferde iner (~2 MB); olmazsa portrelerle devam edilir
+        const people = G.stage.loadPeople(subjects.map((s) => s.id)).then(() => true);
+        const ok = await guard(Promise.race([people, sleep(15000).then(() => false)]), tk)
+          .catch((e) => { if (isAbort(e)) throw e; console.warn('[denekler]', e); return false; });
+        if (ok) G.stage.setView('lineup');
+        const first = Math.max(0, subjects.findIndex((s) => s.id === lastId));
+        casefile.list(G.stage, {
+          first,
+          onBack: () => G.fsm.go('TITLE'),
+          onOpen: async (s) => {
+            lastId = s.id;
+            if (ok) G.stage.lineup.called = true;
+            sfx.play('cell-door', { gain: 0.8 });
+            screen.fade(1, 1100);
+            await sleep(1400, tk).then(() => G.fsm.go('X_INTRO', s), () => {});
+          },
+        });
+        screen.fade(0, 1400);
+        sfx.play('relays', { n: 3 });
       },
-      exit() { casefile.hide(); },
+      exit(next) { casefile.hide(); G.stage.setView('room'); if (next === 'TITLE') screen.fade(0.55, 600); },
     },
 
     X_INTRO: {
@@ -69,9 +101,13 @@ export function examinerStates(G) {
         G.seat(subject, new Examination(subject));
         const name = X(`subjects.${subject.id}.name`);
         counter();
+        G.stage.seatPerson(subject.id);
+        cutTo('subject');
         screen.fade(1, 500);
         await sleep(600, tk);
+        sfx.play('steps', { gain: 0.8 });
         await screen.card({ kicker: t('hud.subject', { n: subject.number }), title: name }, 1800, tk);
+        sfx.play('chair');
         screen.fade(0, 1800);
         hud.show(true);
         hud.resetClock();
@@ -101,6 +137,8 @@ export function examinerStates(G) {
           if (option.press) {
             scan(iv.asked);
             const line = X(`subjects.${id}.press`)[iv.pressCount];
+            cutTo('face');
+            seated()?.flinch();
             await mine(X('pressLine'), tk);
             await measure(iv.press(), line, tk);
             continue;
@@ -109,6 +147,7 @@ export function examinerStates(G) {
           const reading = iv.ask(q);
           counter();
           scan(iv.asked);
+          cutTo('subject');
           for (const l of questions.lines(q.id)) await mine(l, tk);
           await mine(questions.prompt(q.id), tk);
           await measure(reading, X(`subjects.${id}.answers.${q.id}`), tk);
@@ -120,17 +159,18 @@ export function examinerStates(G) {
 
     X_DECIDE: {
       async enter(_, tk) {
+        cutTo('subject');
         await mine(X('end'), tk);
         await G.analyze(tk);
-        G.cut('wide');
+        G.cut(seated() ? 'subject' : 'wide');
+        hud.show(false);
         music.sting('decision');
-        sfx.play('paper');
-        casefile.decide(G.iv, { onDecide: (kind) => G.fsm.go('X_OPEN', kind) });
+        casefile.decide(G.stage, G.iv, { onDecide: (kind) => G.fsm.go('X_OPEN', kind) });
       },
     },
 
     X_OPEN: {
-      async enter(kind) {
+      async enter(kind, tk) {
         const v = G.iv.decide(kind);
         const all = (save.data.examiner ??= {});
         const rec = (all[G.iv.subject.id] ??= { played: 0, right: 0 });
@@ -138,14 +178,22 @@ export function examinerStates(G) {
         if (v.right) rec.right++;
         rec.last = v.right;
         save.write();
-        const subject = G.iv.subject;
-        casefile.reveal(G.iv, v, {
+        const subject = G.iv.subject, P = seated();
+        sfx.play('stamp');
+        screen.fade(1, 250);
+        await sleep(700, tk);
+        // mühürlü kayıt: loşta yüzü; replikantsa gözleri o an parlar
+        cutTo('face');
+        if (P) { P.attention = 1; G.stage.seatLight.dimT = 0.3; }
+        casefile.reveal(G.stage, G.iv, v, {
           onAgain: () => G.fsm.go('LEAVE', { to: 'X_INTRO', payload: subject }),
           onFiles: () => G.fsm.go('LEAVE', { to: 'X_FILES' }),
           onMenu: () => G.fsm.go('LEAVE', { to: 'TITLE' }),
         });
-        setTimeout(() => sfx.play('stamp'), 350);
-        setTimeout(() => music.sting(v.right ? 'resolve' : 'dread'), 1500);
+        screen.fade(0, 1200);
+        await sleep(1500, tk);
+        if (P && v.truth === 'replicant') P.glowT = 1;
+        music.sting(v.right ? 'resolve' : 'dread');
       },
     },
   };

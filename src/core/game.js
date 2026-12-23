@@ -12,6 +12,7 @@ import { questions } from '../test/questions.js';
 import { hud, screen } from '../ui/overlay.js';
 import { choices } from '../ui/choices.js';
 import { result } from '../ui/result.js';
+import { casefile } from '../ui/casefile.js';
 import { settingsUI } from '../ui/settings.js';
 import { gate } from '../ui/gate.js';
 import { audio } from '../audio/engine.js';
@@ -56,6 +57,9 @@ export class Game {
 
   // Her karede (main.js çağırır)
   frame(dt) {
+    const shot = this.stage.rig.name;
+    if (this.stage.view === 'lineup') ambience.rain(0.1, 420);
+    else ambience.rain(shot === 'subject' || shot === 'face' ? 0.42 : shot === 'crt' ? 0.2 : 0.3, shot === 'subject' || shot === 'face' ? 2600 : 1500);
     if (!this.iv) return;
     this.iv.update(dt);
     const s = this.machine.signals;
@@ -83,6 +87,8 @@ export class Game {
     M.signals.setBaseline(null);
     M.signals.particleHistory = [];
     hud.subject(subject.number);
+    this.stage.rig.setPanel(null);
+    this.stage.unseat();
     this.cut('wide');
   }
 
@@ -150,6 +156,9 @@ export class Game {
 
       TITLE: {
         enter() {
+          G.stage.setView('room');
+          G.stage.unseat();
+          G.cut('wide');
           screen.fade(0.55, 600);
           hud.show(false);
           gate.show({
@@ -308,6 +317,7 @@ export class Game {
       LEAVE: {
         async enter({ to, payload }, tk) {
           result.hide();
+          casefile.hide();
           const M = G.machine;
           M.setPower(false);
           sfx.play('switchOff');

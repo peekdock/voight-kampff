@@ -43,6 +43,8 @@ export class Stage {
     this.film = this.post.film.uniforms;
     this.setReduceMotion(reduceMotion);
 
+    this.glass = this.room.group.getObjectByName('glass');
+    this.people = null; this.lineup = null; this.seated = null;
     this.insets = { top: 0, bottom: 0 };
     this.resize();
     addEventListener('resize', () => this.resize());
@@ -54,6 +56,51 @@ export class Stage {
     this.room.reduce = on;
     this.machine.reduce = on;
     this.film.uMotion.value = on ? 0 : 1;
+  }
+
+  // Sorgucu modunun insanları ve teşhis odası ilk gerektiğinde yüklenir.
+  loadPeople(ids) {
+    this.peopleJob ??= Promise.all([import('./people.js'), import('./lineup.js'), import('./interview-light.js')]).then(async ([P, L, I]) => {
+      this.people = await P.loadPeople(ids);
+      this.lineup = new L.Lineup(ids.map((id) => this.people[id]));
+      this.lineup.resize(innerWidth, innerHeight);
+      this.lineup.enter();
+      this.seatLight = new I.SeatLight(this.scene);
+      await this.renderer.compileAsync(this.lineup.scene, this.lineup.camera).catch(() => {});
+    }).catch((e) => { this.peopleJob = null; throw e; });
+    return this.peopleJob;
+  }
+
+  // 'room' ya da 'lineup'
+  setView(name) {
+    const L = name === 'lineup' && this.lineup;
+    this.view = L ? 'lineup' : 'room';
+    this.rig.setPanel(null);
+    if (L) { this.unseat(); L.enter(); }
+    this.post.view.scene = L ? L.scene : this.scene;
+    this.post.view.camera = L ? L.camera : this.rig.camera;
+  }
+
+  // Deneği masanın karşısına oturtur.
+  seatPerson(id) {
+    const p = this.people?.[id];
+    if (!p) return null;
+    this.unseat();
+    this.seated = p;
+    p.group.position.set(0, 1.3 - p.eyeHeight, -1.78); // oturuyor: beli masanın arkasında kalır
+    p.group.rotation.y = 0;
+    p.attention = 1; p.glow = p.glowT = 0;
+    this.scene.add(p.group);
+    this.seatLight.set(1);
+    return p;
+  }
+
+  unseat() {
+    if (!this.seated) return;
+    this.seated.group.removeFromParent();
+    this.seated.glowT = 0; this.seated = null;
+    this.room.dim = 1;
+    this.seatLight.set(0);
   }
 
   setInsets(top, bottom) {
@@ -68,15 +115,26 @@ export class Stage {
     this.renderer.setSize(w, h, false);
     this.post.setSize(w, h, pr);
     this.rig.resize(w, h);
+    this.lineup?.resize(w, h);
   }
 
   update(dt, t, ctx = {}) {
+    this.film.uTime.value = t;
+    if (this.view === 'lineup') { this.lineup.update(dt, this.reduce); this.room.weather(dt, this.reduce); return; }
+    const near = this.rig.name === 'subject' || this.rig.name === 'face';
+    if (this.seated) {
+      this.seated.reduce = this.reduce;
+      this.seated.group.visible = near; // öteki planlarda makinenin arkasında kalır
+      if (near) { this.seated.update(dt); this.seatLight.update(dt, this.room); }
+      this.room.dim = near ? 0.25 + 0.75 * this.seatLight.dim : 1; // mühürlü kayıtta oda da kararır
+    }
+    // denek planlarında camdaki yazı kafanın üstünde yarım kalır; o planlarda silinir
+    this.glass.material.opacity = near ? 0 : 1;
     this.rig.update(dt);
     this.room.chairFront.visible = this.rig.name === 'wide';
     this.room.dust.pull = this.machine.bellows.pulling ? 1 : 0;
     this.room.update(dt, t, ctx);
     this.machine.update(dt, t);
-    this.film.uTime.value = t;
     setPointScale(this.room.dust.points, this.rig.viewHeightPx || innerHeight, this.rig.camera.fov);
     setPointScale(this.room.smoke.points, this.rig.viewHeightPx || innerHeight, this.rig.camera.fov);
   }

@@ -413,8 +413,21 @@
     "focus": "FOCUS"
   },
   "examiner": {
+    "loading": "İçeri alınıyorlar…",
+    "manual": "El kitabı",
+    "manualClose": "Dosyaya dön",
+    "numbers": "Bütün rakamlar",
+    "callRight": "Kararın: {kind}. Haklıydın.",
+    "callWrong": "Kararın: {kind}. Yanıldın.",
+    "chart": {
+      "delay": "Göz ne kadar gecikti?",
+      "delayHint": "ortalama {v} sn",
+      "react": "Ten gözü izledi mi?",
+      "eye": "göz bebeği",
+      "skin": "kızarma"
+    },
     "filesTitle": "BEKLEYEN DENEKLER",
-    "filesHint": "Dışarıda üç kişi bekliyor. Bir dosya seç.",
+    "filesHint": "Üç kişi bekliyor. Birini seç.",
     "notesTitle": "SORGUCUNUN EL KİTABINDAN",
     "notes": [
       "Canlı bir göz yarım saniye kadar sonra tepki verir. Yapılmış olan genelde gecikir.",
@@ -465,7 +478,7 @@
     },
     "score": "Doğru karar: {total} kararda {right}",
     "again": "Yeniden sorgula",
-    "files": "Diğer dosyalar",
+    "files": "Diğer denekler",
     "subjects": {
       "x1": {
         "name": "Mara Ellin",

@@ -394,8 +394,21 @@
     "focus": "FOCUS"
   },
   "examiner": {
+    "loading": "Bringing them in…",
+    "manual": "Examiner's manual",
+    "manualClose": "Back to the file",
+    "numbers": "All the numbers",
+    "callRight": "You called it: {kind}. You were right.",
+    "callWrong": "You called it: {kind}. You were wrong.",
+    "chart": {
+      "delay": "How late was the eye?",
+      "delayHint": "average {v} s",
+      "react": "Did the skin follow the eye?",
+      "eye": "pupil",
+      "skin": "flush"
+    },
     "filesTitle": "SUBJECTS IN HOLDING",
-    "filesHint": "Three people are waiting outside. Pick a file.",
+    "filesHint": "Three people are waiting. Pick one.",
     "notesTitle": "FROM THE EXAMINER'S MANUAL",
     "notes": [
       "A living eye answers in about half a second. A made one tends to be late.",
@@ -446,7 +459,7 @@
     },
     "score": "Correct calls: {right} of {total}",
     "again": "Examine again",
-    "files": "Other files",
+    "files": "Other subjects",
     "subjects": {
       "x1": {
         "name": "Mara Ellin",

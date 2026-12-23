@@ -63,23 +63,8 @@
   #result .stamped { right: 12px; bottom: 14px; }
 }
 
-/* sorgucu modu: dosyalar, karar, mühürlü kayıt */
 #result .paper:focus { outline: none; }
-#result .file { border: 1px solid rgba(40, 38, 34, .35); background: rgba(255, 255, 255, .16); padding: 4px 14px 12px; margin: 12px 0; }
-#result .file .meta { margin: 10px 0; }
-#result .file-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-#result .file-foot .rec { font-size: 12px; font-style: italic; color: #6a675d; }
-#result .manual { margin: 0; padding-left: 1.2em; font-size: 13px; line-height: 1.5; }
-#result .manual li { margin-bottom: 5px; }
 #result .actions { flex-wrap: wrap; gap: 10px; }
-#result .verdicts .btn { flex: 1 1 180px; font-size: 18px; letter-spacing: .2em; padding: 18px 14px; }
-#result .who { margin: 12px 0 0; font-size: 14px; }
-#result .stamp-line { display: flex; justify-content: center; margin: 34px 0 30px; }
-#result .stamped.inline { position: static; transform: rotate(-6deg); animation: stampFlat .25s cubic-bezier(.2, 1.6, .4, 1) .3s both; }
-@keyframes stampFlat { from { transform: rotate(-6deg) scale(2.2); opacity: 0; } }
-#result .opened { font-size: 14px; line-height: 1.6; animation: ink 1s ease-out 1.5s both; }
-#result .opened .truth { font: 700 20px/1.3 var(--f-type); margin: 0 0 10px; }
-@media (max-width: 560px) { #result .paper:has(.file, .verdicts, .opened) { padding-bottom: 26px; } }
 /* telefonda damga düğmelerin üstüne binmesin: sağ üstteki boşlukta, hemen görünür */
 @media (max-width: 560px) {
   #result .stamped:not(.inline) { bottom: auto; top: 46px; right: 10px; font-size: 20px; border-width: 4px; padding: 7px 10px; }

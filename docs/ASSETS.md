@@ -67,6 +67,12 @@ Koordinatların kaynağı: `src/machine/layout.js`.
 
 ---
 
+### İnsanlar — `assets/models/` ve `assets/images/people/`
+
+Sorgucu modunun denekleri `x1`, `x2`, `x3`: `<ad>.glb` + `<ad>-{head,head-normal,body,body-normal,opacity}.webp`
+ve küçük portre `<ad>-portrait.webp`. Kaynak: Microsoft Rocketbox (MIT, `assets/models/LICENSE-rocketbox.txt`).
+Dönüştürme: `tools/insan/` (bel altı atılır, 175 mimikten 14'ü kalır; gereken paketler dosyaların başında).
+
 ## 2. Göz videoları — `assets/video/eyes/`
 
 CRT'deki göz oyuncunun gözüdür. CRT shader'ı üstüne tarama çizgisi, bombe ve fosfor ekler; video temiz olmalı.
@@ -86,7 +92,8 @@ tepki büyüklüğüne göre 0.5×–2× hızda oynatılır.
 44.1 veya 48 kHz, tercihen **OGG Vorbis** (Safari için aynı adla MP3 de konabilir; OGG önceliklidir).
 
 ### Efektler — `assets/audio/sfx/`
-Dosya yoksa sentezlenmiş sürüm çalar.
+Dosya yoksa sentezlenmiş sürüm çalar. Mevcut dosyalar (CC0, OpenGameArt): `rain` (döngü; başında ve
+sonunda döngüden pay var, süresi `ambience.js` içinde), `thunder`, `cell-door`, `steps`.
 
 | Ad | Kullanım |
 |---|---|

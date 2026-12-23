@@ -4,6 +4,7 @@ import './styles/base.css';
 import './styles/typography.css';
 import './styles/ui.css';
 import './styles/result.css';
+import './styles/examiner.css';
 
 import { Stage } from './scene/stage.js';
 import { Loop } from './core/loop.js';
@@ -15,6 +16,7 @@ import { Subtitles } from './ui/subtitles.js';
 import { hud } from './ui/overlay.js';
 import { settingsUI } from './ui/settings.js';
 import { audio } from './audio/engine.js';
+import { ambience } from './audio/ambience.js';
 
 
 // Kanvas yazıları (göstergeler, gövde etiketleri) için fontlar hazır olmalı.
@@ -45,6 +47,7 @@ hud.init({
 });
 hud.sound(!s.muted);
 
+bus.on('thunder', (e) => ambience.thunder(e));
 bus.on('settings', ({ key }) => {
   audio.apply(s);
   hud.sound(!s.muted);

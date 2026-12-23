@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 
 const files = import.meta.glob(
-  '/assets/**/*.{png,jpg,jpeg,webp,avif,mp4,webm,mov,ogg,mp3,wav,m4a,opus}',
+  '/assets/**/*.{png,jpg,jpeg,webp,avif,mp4,webm,mov,ogg,mp3,wav,m4a,opus,glb}',
   { query: '?url', import: 'default', eager: true },
 );
 
@@ -23,6 +23,7 @@ function find(dir, base, exts) {
 export const assets = {
   image: (dir, base) => find(dir, base, IMAGE),
   video: (dir, base) => find(dir, base, VIDEO),
+  model: (dir, base) => find(dir, base, ['glb']),
   audio: (dir, base) => find(`audio/${dir}`, base, AUDIO),
   list: (prefix) => Object.keys(files).filter((k) => k.startsWith(`/assets/${prefix}`)),
 };

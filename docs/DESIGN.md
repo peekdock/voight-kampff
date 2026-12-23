@@ -80,7 +80,9 @@ Konsept şemasına göre, masaya karşıdan ve göz hizasından bakan simetrik o
 - **Masa (koyu metal):** solda dosya yığını, test kâğıdı ve çapraz kalem; ortada test makinesi
   (%20 büyük, baskın); sağda kaset kaydedici, metal kupa ve küllük, aralarında boşluk.
 - **Ön plan:** alt kenarda sandalye sırtı silüeti (yalnızca geniş planda).
-- Planlar: `wide`, `machine`, `crt`. Sahne satırlarında geniş plan, soru ve cevapta göz yakın planı,
+- **Hava:** camda yağmur (`src/fx/shaders/rain.js`), seyrek şimşek ve gök gürültüsü (`room.weather()`).
+  Hareketi azalt açıkken ışık çakmaz, yalnızca gürler.
+- Planlar: `wide`, `machine`, `crt`; sorgucu modunda ayrıca `subject` ve `face`. Sahne satırlarında geniş plan, soru ve cevapta göz yakın planı,
   okumalarda makine planı. Her planda yavaş içeri kayma; fare/jiroskop paralaksı.
 - Her katman `tasarim/` üzerinden düzenlenebilir; yerleşim: `tasarim/_rehber/oda-yerlesim.png`.
 
@@ -97,12 +99,20 @@ Akış: makine açılınca bekleme → temel ölçümde tarama → her soruda ta
 ## 7. Sorgucu modu
 
 Giriş ekranındaki "Testi sen yap": oyuncu sorar, denek cevaplar. Akış `src/core/examiner.js`, oturum
-`src/test/examination.js`, denekler `data/examiner.json`, metinler `strings → examiner.*`, kâğıtlar `src/ui/casefile.js`.
+`src/test/examination.js`, denekler `data/examiner.json`, metinler `strings → examiner.*`, ekranlar `src/ui/casefile.js` + `src/styles/examiner.css`.
 
 ```
-TITLE → X_FILES (3 dosya) → X_INTRO → X_ASK (7 soru, eldeki 4 karttan; 3 kez üstüne gitme hakkı)
-      → X_DECIDE (tablo + insan/replikant) → X_OPEN (mühürlü kayıt) → LEAVE → dosyalar / yeniden / menü
+TITLE → X_FILES (teşhis odası, 3 kişi) → X_INTRO → X_ASK (7 soru, eldeki 4 karttan; 3 kez üstüne gitme hakkı)
+      → X_DECIDE (grafik + insan/replikant) → X_OPEN (mühürlü kayıt) → LEAVE → denekler / yeniden / menü
 ```
+
+- **İnsanlar 3B ve canlıdır** (`src/scene/people.js`): nefes, göz kırpma, bakış, konuşma kodla üretilir.
+  Modeller ilk sorgucu oyununda iner (~2 MB); inmezse `*-portrait.webp` portreleriyle devam edilir.
+  Hareketler ipucu vermez: insan ve replikant aynı davranır. Göz parıltısı yalnızca mühürlü kayıtta görünür.
+- `src/scene/lineup.js` teşhis odasının kendi sahnesidir. Test odasında denek masanın arkasında oturur;
+  ışıkları `src/scene/interview-light.js` (yalnızca insana vurur, oda ışıksız shader kullanır).
+- Kadraj panele göre ayarlanır: `lineup.panel` ve `rig.setPanel({ side, top, bottom })`.
+- Her soruda: denek dinler (`subject`) → gözü okunur (`crt`) → cevap verirken yüzü (`face`) → veri (`crt`).
 
 - Deneğin gerçeği her oyunda yarı yarıya belirlenir. **Sözler iki durumda da aynıdır**, yalnızca beden değişir.
 - İki ipucu: göz bebeğinin gecikmesi (`onset`) ve kızarmanın göz bebeğini izlemesi (`couple`).

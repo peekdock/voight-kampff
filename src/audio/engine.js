@@ -103,13 +103,14 @@ export class AudioEngine {
 
   has(dir, name) { return !!assets.audio(dir, name); }
 
-  playBuffer(buf, out, { gain = 1, rate = 1, loop = false, when = 0 } = {}) {
+  playBuffer(buf, out, { gain = 1, rate = 1, loop = false, when = 0, from = 0, to = 0 } = {}) {
     const ctx = this.ctx;
     const src = ctx.createBufferSource();
     src.buffer = buf; src.loop = loop; src.playbackRate.value = rate;
+    if (loop && to) { src.loopStart = from; src.loopEnd = to; }
     const g = ctx.createGain(); g.gain.value = gain;
     src.connect(g); g.connect(out);
-    src.start(ctx.currentTime + when);
+    src.start(ctx.currentTime + when, from);
     return { src, gain: g, stop: (fade = 0.05) => { const t = ctx.currentTime; g.gain.setTargetAtTime(0, t, fade); src.stop(t + fade * 6); } };
   }
 

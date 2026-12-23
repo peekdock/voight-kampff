@@ -87,7 +87,7 @@ export class Crt {
     this.eye.focus = this.measuring ? 1 : 0.92;
     this.eye.update(dt, this.measuring);
     this.screen.update(dt);
-    if (this.power > 0.02) {
+    if (this.power > 0.02 && this.redraw) {
       if (this.screen.usesEye && !this.screen.source) this.eye.render();
       this.screen.render();
       this.tex.needsUpdate = true;

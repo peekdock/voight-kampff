@@ -39,6 +39,7 @@ export class Machine {
     const L = this.L = KASA.L;
     this.group = new THREE.Group();
     this.signals = new Signals();
+    this.clock = {};
     this.reduce = false;
     const Z = 0.0015;
 
@@ -137,6 +138,16 @@ export class Machine {
     return this.crt.mesh.getWorldPosition(target);
   }
 
+  // Ekran dokuları her karede değil, sırayla ~25–30 kez/sn yenilenir (her yenileme dokuyu
+  // ekran kartına yeniden yükler). Zamanı geldiyse son çizimden beri geçen süreyi döndürür.
+  due(key, hz, dt) {
+    const acc = (this.clock[key] ?? 1) + dt;
+    if (acc < 1 / hz - 0.004) { this.clock[key] = acc; return 0; }
+    const first = this.clock[key] === undefined;
+    this.clock[key] = 0;
+    return first ? dt : acc;
+  }
+
   update(dt, time) {
     this.t += dt;
     const s = this.signals;
@@ -146,12 +157,13 @@ export class Machine {
     s.update(dt);
     this.crt.reduce = this.reduce;
     this.crt.measuring = s.status === 'sampling' || s.status === 'bellows';
+    this.crt.redraw = !!this.due('crt', 30, dt);
     this.crt.update(dt, time);
     this.bellows.reduce = this.reduce;
-    this.bellows.update(dt);
-    this.left.draw(s, dt);
-    this.right.draw(s, dt);
-    this.led.draw(s.level, s.power);
+    let e;
+    if ((e = this.due('bellows', 30, dt))) this.bellows.update(e);
+    if ((e = this.due('left', 25, dt))) { this.left.draw(s, e); this.led.draw(s.level, s.power); }
+    if ((e = this.due('right', 25, dt))) this.right.draw(s, e);
     for (const m of [this.leftMat, this.rightMat]) {
       m.uniforms.uPower.value = this.crt.power;
       m.uniforms.uTime.value = time;

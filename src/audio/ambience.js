@@ -22,6 +22,17 @@ export class Ambience {
       o.connect(of); of.connect(og); og.connect(out); o.start();
     }
 
+    // yağmur: camın ardından, boğuk. Dosyanın başında ve sonunda döngüden pay var (mp3
+    // kodlayıcının eklediği sessizlik duyulmasın), bu yüzden içeride tam bir döngü döner.
+    const rain = await audio.load('sfx', 'rain');
+    if (rain) {
+      this.rainLp = ctx.createBiquadFilter(); this.rainLp.type = 'lowpass'; this.rainLp.frequency.value = 1500;
+      this.rainGain = ctx.createGain(); this.rainGain.gain.value = 0;
+      this.rainGain.gain.setTargetAtTime(0.3, audio.now, 2);
+      this.rainLp.connect(this.rainGain); this.rainGain.connect(out);
+      audio.playBuffer(rain, this.rainLp, { loop: true, from: 0.2, to: 0.2 + 10.266258 });
+    }
+
     // pervane: kanat geçişiyle yavaşça dalgalanan hava
     const fs = audio.loopNoise(audio.white);
     const ff = ctx.createBiquadFilter(); ff.type = 'bandpass'; ff.frequency.value = 600; ff.Q.value = 0.6;
@@ -81,6 +92,23 @@ export class Ambience {
   lamp(level) {
     if (!this.lampGain) return;
     this.lampGain.gain.setTargetAtTime(0.006 * (0.4 + 0.6 * level), audio.now, 0.02);
+  }
+
+  // Cam yakındayken yağmur açılır, teşhis odasında duvarın ardında kalır.
+  rain(gain, cutoff) {
+    if (!this.rainGain) return;
+    this.rainGain.gain.setTargetAtTime(gain, audio.now, 0.5);
+    this.rainLp.frequency.setTargetAtTime(cutoff, audio.now, 0.4);
+  }
+
+  thunder({ delay, near }) {
+    if (!audio.ready) return;
+    audio.load('sfx', 'thunder').then((buf) => {
+      if (!buf) return;
+      const f = audio.ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 180 + near * 700;
+      f.connect(audio.amb);
+      audio.playBuffer(buf, f, { gain: 0.35 + near * 0.5, rate: 0.62 + Math.random() * 0.25, when: delay });
+    });
   }
 
   recording(on) { this.tape?.gain.setTargetAtTime(on ? 0.008 : 0, audio.now, 0.1); }

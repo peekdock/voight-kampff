@@ -12,6 +12,9 @@ export const SHOTS = {
   wide: { pos: [0, 1.55, 2.6], look: [0, 1.62, -3.0], w: 6.9, h: 3.7, mw: 3.1, push: 0.04 },
   machine: { pos: [0, 1.29, 2.5], look: [0, 1.21, 0.35], w: 1.68, h: 1.07, mw: 0.98, my: 0.24, push: 0.035 },
   crt: { pos: [0, 1.144, 1.35], look: [0, 1.144, 0.36], w: 0.5, h: 0.3, mw: 0.44, push: 0.05 },
+  // karşı plan: makinenin öbür yanındaki denek (sorgucu modu)
+  subject: { pos: [0.1, 1.38, 0.1], look: [0, 1.22, -1.78], w: 1.5, h: 0.74, mw: 0.74, push: 0.05 },
+  face: { pos: [0.02, 1.33, -0.55], look: [0, 1.285, -1.78], w: 0.74, h: 0.4, mw: 0.42, push: 0.07 },
   desk: { pos: [-0.2, 1.6, 2.0], look: [-0.4, 0.8, 0.5], w: 1.8, h: 1.1, mw: 1.1, push: 0.03 },
 };
 
@@ -53,6 +56,10 @@ export class CameraRig {
 
   setInsets(top, bottom) { this.size.top = top; this.size.bottom = bottom; this.apply(); }
 
+  // Ekranın bir kısmını kaplayan panel: konu kalan alanın ortasına oturur.
+  // side: sağdaki panelin payı (0–1), top/bottom: piksel. null: altyazı boşluğuna döner.
+  setPanel(p) { this.panel = p; this.apply(); }
+
   resize(w, h) { this.size.w = w; this.size.h = h; this.apply(); }
 
   current() {
@@ -65,7 +72,8 @@ export class CameraRig {
   }
 
   apply() {
-    const { w, h, top, bottom } = this.size;
+    const { w, h } = this.size;
+    const { top, bottom, side = 0 } = this.panel ?? this.size;
     if (!w || !h) return;
     const cam = this.camera;
     let cur = this.current();
@@ -79,7 +87,7 @@ export class CameraRig {
     }
     const d = cur.pos.distanceTo(cur.look);
     const Ha = Math.max(1, h - top - bottom);
-    const aspA = w / Ha;
+    const aspA = (w * (1 - side)) / Ha;
     // geniş ekranda (≥1.6) tam genişlik, dikey telefonda (≤0.8) yalnızca mw
     const narrow = Math.min(1, Math.max(0, (1.6 - aspA) / 0.8));
     const needW = cur.w + (cur.mw - cur.w) * narrow;
@@ -92,7 +100,7 @@ export class CameraRig {
     const tanF = tanH * (F / Ha);
     cam.fov = (2 * Math.atan(tanF) * 180) / Math.PI;
     cam.aspect = w / F;
-    cam.setViewOffset(w, F, 0, offY, w, h);
+    cam.setViewOffset(w, F, (w * side) / 2, offY, w, h);
     cam.updateProjectionMatrix();
     this.viewHeightPx = F;
 

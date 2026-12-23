@@ -36,4 +36,5 @@ Tüm metinler `data/strings.en.json` (İngilizce, varsayılan) ve `data/strings.
 
 Tüm hakları saklıdır, ayrıntılar [LICENSE](LICENSE) dosyasında. Depo yalnızca oyun yayımlanabilsin ve
 nasıl yapıldığı okunabilsin diye açıktır; kod, metinler, sesler ve görseller izinsiz kopyalanamaz,
-başka yerde yayımlanamaz. Üçüncü taraf parçalar (three.js, yazı tipleri) kendi lisanslarıyla gelir.
+başka yerde yayımlanamaz. Üçüncü taraf parçalar (three.js, yazı tipleri, Microsoft Rocketbox insan modelleri, CC0 sesler) kendi
+lisanslarıyla gelir: [public/licenses.txt](public/licenses.txt).
