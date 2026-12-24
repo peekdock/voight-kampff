@@ -1,4 +1,5 @@
-// Sorgucu modunun ekranları: teşhis odası (denek seçimi), karar paneli ve mühürlü kayıt.
+// Sahnenin üstündeki tam ekran paneller. Sorgucu modu: teşhis odası (denek seçimi), karar
+// paneli ve mühürlü kayıt. Denek modu: sorgu raporu.
 // Arka planda 3B sahne canlıdır; buradaki paneller onun üstünde durur ve kamerayı
 // panelin kapladığı yere göre kaydırır. 3B yüklenemezse portreler kullanılır.
 import { h } from './dom.js';
@@ -7,17 +8,16 @@ import { save } from '../core/save.js';
 import { assets } from '../core/assets.js';
 import { bus } from '../core/events.js';
 import { subjects } from '../test/examination.js';
-import { questions } from '../test/questions.js';
-import { readingSections } from './result.js';
-import { sgn } from '../machine/gauges.js';
+import { readingsChart, readingSections } from './readings.js';
 import { sfx } from '../audio/sfx.js';
 
 const X = (k, vars) => t(`examiner.${k}`, vars);
 const S = (s, k) => X(`subjects.${s.id}.${k}`);
 const btn = (text, onclick, cls = '') => h('button', { type: 'button', class: `x-btn ${cls}`.trim(), text, onclick });
 const portrait = (s, cls) => h('img', { class: cls, src: assets.image('images/people', `${s.id}-portrait`) ?? '', alt: '', draggable: 'false' });
-const whole = (v) => sgn(Math.round(v) || 0, 0); // −0 yazmasın
-const DELAY_MAX = 2, LIVING = 0.5; // sn; ikincisi el kitabındaki "yarım saniye"
+const rawNumbers = (iv) => h('details', { class: 'x-raw' }, h('summary', { text: X('numbers') }), readingSections(iv));
+// panel geniş ekranda sağda, telefonda altta; sahne kalan yere kadrajlanır
+const beside = (stage) => (r) => stage.rig.setPanel(innerWidth >= 900 ? { side: r.width / innerWidth, top: 0, bottom: 0 } : { side: 0, top: 0, bottom: r.height });
 
 const root = h('div', { id: 'examiner', hidden: true });
 document.body.append(root);
@@ -45,29 +45,15 @@ function track(el, fn) {
   run();
 }
 
-// ---- okumaların grafiği: her satır bir cevap; solda gözün gecikmesi, sağda göz ve kızarma ----
-function readingsChart(iv) {
-  const rs = iv.readings;
-  const top = Math.max(12, ...rs.map((r) => Math.max(r.dev.pupil, r.dev.blush)));
-  const w = (v) => `${Math.max(0, Math.min(1, v / top)) * 100}%`;
-  const mean = rs.reduce((s, r) => s + r.onset, 0) / rs.length;
-  return h('div', { class: 'x-chart' },
-    h('div', { class: 'x-row x-cols' },
-      h('span', { class: 'q' }),
-      h('span', { class: 'delay' }, h('b', { text: X('chart.delay') }), 
-        h('small', { class: 'legend' }, h('i', { class: 'k ref' }), `${LIVING} ${t('units.sec')}`, h('span', { text: X('chart.delayHint', { v: mean.toFixed(2) }) }))),
-      h('span', { class: 'react' }, h('b', { text: X('chart.react') }),
-        h('small', { class: 'legend' }, h('i', { class: 'k eye' }), X('chart.eye'), h('i', { class: 'k skin' }), X('chart.skin')))),
-    rs.map((r, k) => h('div', { class: 'x-row', style: { '--i': k } },
-      h('span', { class: 'q' }, questions.short(r.qid), r.pressed ? h('em', { text: X('pressMark') }) : null),
-      h('span', { class: 'delay' },
-        h('span', { class: 'track', style: { '--ref': `${(LIVING / DELAY_MAX) * 100}%` } },
-          h('i', { class: 'dot', style: { left: `${Math.min(1, r.onset / DELAY_MAX) * 100}%` } })),
-        h('span', { class: 'v', text: `${r.onset.toFixed(2)} ${t('units.sec')}` })),
-      h('span', { class: 'react' },
-        h('span', { class: 'bars' },
-          h('i', { class: 'bar eye', style: { width: w(r.dev.pupil) } }), h('i', { class: 'bar skin', style: { width: w(r.dev.blush) } })),
-        h('span', { class: 'v', text: `${whole(r.dev.pupil)} / ${whole(r.dev.blush)} %` })))));
+// Sorgucu neye baktı (interview.verdict): cevapların içeriği, hızı ve tutarlılığı.
+function examinerNotes(iv, v) {
+  const n = iv.total, none = iv.readings.filter((r) => r.none).length, fast = v.odd - none, warm = v.total / (n * 2);
+  return [
+    t(`report.why.${warm >= 0.68 ? 'warm' : warm <= 0.36 ? 'cold' : 'mixed'}`),
+    fast > 1 ? t('report.why.fast', { n: fast, total: n }) : '',
+    none > 1 ? t('report.why.none', { n: none, total: n }) : '',
+    v.inconsistent ? t('report.why.split') : '',
+  ].filter(Boolean).join(' ');
 }
 
 export const casefile = {
@@ -143,14 +129,30 @@ export const casefile = {
         h('div', {}, h('p', { class: 'x-kick', text: `${t('hud.subject', { n: s.number })} · ${S(s, 'age')} · ${S(s, 'job')}` }), h('h2', { text: S(s, 'name') }))),
       h('p', { class: 'x-note', text: S(s, 'file') }),
       readingsChart(iv),
-      h('details', { class: 'x-raw' }, h('summary', { text: X('numbers') }), readingSections(iv)),
+      rawNumbers(iv),
       h('div', { class: 'x-verdict' },
         h('p', { text: X('decideHint') }),
         h('div', { class: 'x-actions' },
           btn(t('report.stamp.human'), () => pick('human'), 'big'),
           btn(t('report.stamp.replicant'), () => pick('replicant'), 'big'))));
     open('decide', [panel], X('decideTitle'));
-    track(panel, (r) => stage.rig.setPanel(innerWidth >= 900 ? { side: r.width / innerWidth, top: 0, bottom: 0 } : { side: 0, top: 0, bottom: r.height }));
+    track(panel, beside(stage));
+    panel.focus({ preventScroll: true });
+  },
+
+  // Denek modunun sonu: sorgucunun kararı, nedeni ve okumalar. Karar sesle birlikte belirir.
+  report(stage, iv, v, { onAgain, onMenu }) {
+    const panel = h('section', { class: `x-panel ${v.kind}`, tabindex: '-1' },
+      h('header', { class: 'x-top' },
+        h('p', { class: 'x-kick', text: `${t('report.title')} · ${t('hud.subject', { n: iv.subject.number })} · ${t('brand.era')}` }),
+        h('h2', { class: 'truth', text: t(`report.stamp.${v.kind}`) }),
+        h('p', { class: 'x-out', text: examinerNotes(iv, v) }),
+        h('p', { class: 'x-hint', text: t('report.decisionHint') })),
+      readingsChart(iv, { times: true }),
+      rawNumbers(iv),
+      h('div', { class: 'x-actions' }, btn(t('report.again'), onAgain, 'main'), btn(t('report.menu'), onMenu, 'quiet')));
+    open('report', [panel], t('report.title'));
+    track(panel, beside(stage));
     panel.focus({ preventScroll: true });
   },
 

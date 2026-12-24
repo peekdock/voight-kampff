@@ -76,10 +76,6 @@
   },
   "report": {
     "title": "INTERROGATION REPORT",
-    "subject": "Subject",
-    "operator": "Examiner",
-    "operatorName": "Badge 4-117",
-    "date": "Date",
     "baselineTitle": "BASELINE",
     "readingsTitle": "READINGS (deviation from baseline)",
     "cols": {
@@ -96,12 +92,20 @@
     "anomaly": "anomaly",
     "crossTitle": "CROSS-REFERENCE",
     "crossHint": "The same emotional core, in different scenes. The machine does not interpret.",
-    "decisionTitle": "EXAMINER'S DECISION",
     "decisionHint": "The machine passes no judgement. This decision is the examiner's.",
     "stamp": {
       "human": "HUMAN",
       "replicant": "REPLICANT",
       "unsure": "UNDETERMINED"
+    },
+    "answered": "answered in {v} s",
+    "why": {
+      "warm": "When something suffered, you stopped.",
+      "cold": "Things suffered in these questions. You walked past them.",
+      "mixed": "There was something in some of your answers. Not in all of them.",
+      "fast": "{n} of {total} answers came in under a second.",
+      "none": "{n} of {total} questions got no answer.",
+      "split": "I asked about the same feeling twice and got two different answers."
     },
     "again": "Sit down again",
     "menu": "Main menu",

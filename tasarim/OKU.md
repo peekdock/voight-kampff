@@ -50,7 +50,8 @@ Makinenin canlı parçaları: `_rehber/machine-rehber.png`.
 | `oda/glass.png` | 1520×640 | evet (yarı) | Gözlem camı: yansıma çizgileri, kir; büyük ölçüde saydam |
 | `oda/vent.png` | 480×280 | evet | Sağ: havalandırma ızgarası |
 | `oda/camera.png` | 660×456 | evet | Sağ üst köşe: güvenlik kamerası, aşağı ve masaya bakar (kırmızı kayıt ışığı oyunda) |
-| `oda/desk.png` | 2048×1536 | hayır | Masa üstü, koyu metal (4×3 m, tepeden) |
+| `oda/floor.png` | 2048×2048 | hayır | Zemin (tepeden; üst kenar arka duvar). Klasörde yoksa yeniden dışa aktar |
+| `oda/desk.png` | 2048×1224 | hayır | Masa üstü, koyu metal (2,85×1,7 m, tepeden). Masa küçüldü: eski 2048×1536 dosya enine uzar |
 | `oda/desk-edge.png` | 1024×64 | hayır | Masanın uzak kenarı |
 | `oda/files.png` | 960×416 | evet | Masanın solu: test dosyaları ve manila klasör yığını (önden, hafif yukarıdan) |
 | `oda/sheet.png` | 600×800 | hayır | Masanın sol önü: basılı test verisi sayfası (tepeden) |

@@ -9,7 +9,7 @@ import { EKRAN } from './tema.js';
 
 const MONO = '"Plex Mono", ui-monospace, monospace';
 const MINUS = '−';
-export const sgn = (v, d = 1) => (v >= 0 ? '+' : MINUS) + Math.abs(v).toFixed(d);
+export const sgn = (v, d = 1) => { const a = Math.abs(v).toFixed(d); return (v < 0 && Number(a) ? MINUS : '+') + a; }; // −0 yazmasın
 
 function tex(canvas) {
   const tx = new THREE.CanvasTexture(canvas);

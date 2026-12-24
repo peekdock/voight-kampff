@@ -3,7 +3,6 @@ import './styles/fonts.css';
 import './styles/base.css';
 import './styles/typography.css';
 import './styles/ui.css';
-import './styles/result.css';
 import './styles/examiner.css';
 
 import { Stage } from './scene/stage.js';

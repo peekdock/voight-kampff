@@ -11,7 +11,6 @@ import { Interview } from '../test/interview.js';
 import { questions } from '../test/questions.js';
 import { hud, screen } from '../ui/overlay.js';
 import { choices } from '../ui/choices.js';
-import { result } from '../ui/result.js';
 import { casefile } from '../ui/casefile.js';
 import { settingsUI } from '../ui/settings.js';
 import { gate } from '../ui/gate.js';
@@ -303,12 +302,13 @@ export class Game {
           G.cut('wide');
           music.sting(v.kind === 'replicant' ? 'dread' : v.kind === 'human' ? 'resolve' : 'decision');
           await G.say(`lines.verdict.${v.kind}`, { token: tk, min: 2200 });
-          sfx.play('paper');
-          result.show(iv, v, {
+          G.cut('report');
+          sfx.play('relays');
+          casefile.report(G.stage, iv, v, {
             onAgain: () => G.fsm.go('LEAVE', { to: 'INTRO', payload: { first: false } }),
             onMenu: () => G.fsm.go('LEAVE', { to: 'TITLE' }),
           });
-          setTimeout(() => sfx.play('stamp'), 1650);
+          setTimeout(() => { if (tk.alive) sfx.play('stamp'); }, 1100); // karar yazısıyla aynı anda (examiner.css)
           await guard(new Promise(() => {}), tk);
         },
       },
@@ -316,7 +316,6 @@ export class Game {
       // Odadan çıkış: makine kapanır, ekran kararır, sıradaki duruma geçilir.
       LEAVE: {
         async enter({ to, payload }, tk) {
-          result.hide();
           casefile.hide();
           const M = G.machine;
           M.setPower(false);

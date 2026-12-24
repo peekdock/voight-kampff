@@ -131,6 +131,7 @@ export class Stage {
     }
     // denek planlarında camdaki yazı kafanın üstünde yarım kalır; o planlarda silinir
     this.glass.material.opacity = near ? 0 : 1;
+    this.room.deskNear(near);
     this.rig.update(dt);
     this.room.dust.pull = this.machine.bellows.pulling ? 1 : 0;
     this.room.update(dt, t, ctx);

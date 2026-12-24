@@ -63,13 +63,11 @@ const synth = {
   typeKey() { noise(0.02, 0.18 + Math.random() * 0.08, 'bandpass', 1800 + Math.random() * 900, 1.2); tone(160 + Math.random() * 40, 0.025, 0.03, 'square'); },
   typeLine() { for (let i = 0; i < 6 + (Math.random() * 6 | 0); i++) { const w = i * (0.05 + Math.random() * 0.04); noise(0.018, 0.16, 'bandpass', 1700 + Math.random() * 900, 1.2, w); } noise(0.12, 0.08, 'bandpass', 3000, 0.5, 0.8, { sweep: 1200 }); tone(1300, 0.25, 0.012, 'sine', 0.85); },
   stamp() { noise(0.09, 0.6, 'lowpass', 500, 0.8); tone(58, 0.25, 0.25, 'sine'); noise(0.03, 0.2, 'bandpass', 2800, 1, 0.01); },
-  paper() { noise(0.35, 0.09, 'bandpass', 3800, 0.4, 0, { attack: 0.05, sweep: 2200 }); noise(0.2, 0.05, 'highpass', 5000, 0.4, 0.15); },
   warn() { tone(880, 0.12, 0.018, 'square'); tone(880, 0.12, 0.018, 'square', 0.24); },
   anomaly() { tone(1320, 0.08, 0.012, 'square'); tone(990, 0.08, 0.012, 'square', 0.1); tone(1320, 0.08, 0.012, 'square', 0.2); },
   alarm() { for (let i = 0; i < 3; i++) { tone(68, 0.5, 0.05, 'sawtooth', i * 0.55); tone(71, 0.5, 0.04, 'sawtooth', i * 0.55); } },
   impact() { noise(0.6, 0.9, 'lowpass', 300, 0.7); tone(40, 0.6, 0.4, 'sine'); noise(0.4, 0.4, 'bandpass', 1200, 0.6, 0.05); noise(0.8, 0.15, 'highpass', 3000, 0.4, 0.1); },
   chair() { noise(0.7, 0.12, 'bandpass', 700, 3, 0, { attack: 0.08, sweep: 400 }); },
-  pageTurn() { synth.paper(); },
   sample() { synth.relays({ n: 6 }); synth.chirp(); },
 };
 

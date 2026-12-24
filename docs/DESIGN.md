@@ -52,7 +52,7 @@ Oyuncunun dinlenim değerleri (`vitals`), makine güvenilmezliği (`machine`) ve
 TITLE → INTRO (sorgucu oturtur, makineyi açar, kaydı başlatır)
       → BASELINE (sessiz temel ölçüm: körük çeker, dinlenim örnekleri)
       → QUESTION ×7 (sahne satırları → soru → cevap seçenekleri + süre → makine okur)
-      → ANALYZE → VERDICT (sorgucunun kararı + damgalı rapor) → AGAIN → INTRO
+      → ANALYZE → VERDICT (sorgucunun kararı + rapor) → AGAIN → INTRO
 ```
 
 ## 4. Okumaların üretimi
@@ -80,14 +80,18 @@ Konsept şemasına göre, masaya karşıdan ve göz hizasından bakan simetrik o
     Hareketi azalt açıkken geçmez.
 - **Duvarlar:** krem, yuvarlak köşeli paneller; köşelere doğru kararır (`roomAO()`). Arkada geniş pencere
   (camında TYRELL CORP., dışarıda yağmurlu gece şehri ve süzülen araçlar), sağda ızgara, sağ üstte kamera.
-- **Masa** (`src/scene/desk.js`): yarı parlak koyu metal; odayı gerçekten yansıtır (sahne küçük bir dokuya
-  ikinci kez çizilir; düşük kalitede daha küçük). Solda masa lambası, dosyalar, test kâğıdı ve kalem;
+- **Zemin:** cilalı gri plakalar; pencereyi hafifçe yansıtır, masanın gölgesi dokuya işlidir (`paintFloor()`).
+- **Masa** (`src/scene/desk.js`): 2,85 × 1,7 m, köşeleri yuvarlak, yarı parlak koyu metal; çevresinde zemin
+  görünür. Odayı gerçekten yansıtır (sahne küçük bir dokuya ikinci kez çizilir; düşük kalitede daha küçük).
+  Denek planlarında kişiye doğru kayar ki beli masanın ardında kalsın (`room.deskNear()`). Solda masa lambası, dosyalar, test kâğıdı ve kalem;
   ortada makine; sağda kaset, kupa, küllük, çakmak. Lamba, kupa, küllük ve çakmak 3B (`src/scene/props.js`).
 - Shader'larda `pow()` tabanı eksiye düşmemeli: kenar yumuşatmada (MSAA) uv 0'ın altına inebilir, çıkan
   tek NaN piksel bloom ile bütün ekranı karartır.
 - **Hava:** camda yağmur (`src/fx/shaders/rain.js`), seyrek şimşek ve gök gürültüsü (`room.weather()`).
   Hareketi azalt açıkken ışık çakmaz, yalnızca gürler.
-- Planlar: `wide`, `machine`, `crt`; sorgucu modunda ayrıca `subject` ve `face`. Sahne satırlarında geniş plan, soru ve cevapta göz yakın planı,
+- **Rapor** (`casefile.report()`): sağdaki koyu panel, sorgucu modunun karar ekranıyla aynı dil. Sırasıyla karar,
+  sorgucunun nedeni (`examinerNotes()`; içerik, hız, tutarlılık), okumaların grafiği ve açılır rakam dökümü.
+- Planlar: `wide`, `machine`, `crt`, `report`; sorgucu modunda ayrıca `subject` ve `face`. Sahne satırlarında geniş plan, soru ve cevapta göz yakın planı,
   okumalarda makine planı. Her planda yavaş içeri kayma; fare/jiroskop paralaksı.
 - Her katman `tasarim/` üzerinden düzenlenebilir; yerleşim: `tasarim/_rehber/oda-yerlesim.png`.
 

@@ -7,14 +7,11 @@
   --crt: #8dffcf;
   --amber: #e8bf7a;
   --amber-dim: rgba(232, 191, 122, 0.6);
-  --paper: #e6e1d1;
-  --ink: #23221e;
   --offwhite: #e9ece4;
   --alarm: #d8443a;
   --f-title: "Jost", "Futura", "Century Gothic", sans-serif;
   --f-sub: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
   --f-mono: "Plex Mono", ui-monospace, Menlo, monospace;
-  --f-type: "Courier Prime", "Courier New", monospace;
   --deck-h: 0px;
   --gutter: max(16px, env(safe-area-inset-left, 0px));
   color-scheme: dark;

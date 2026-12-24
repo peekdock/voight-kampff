@@ -76,10 +76,6 @@
   },
   "report": {
     "title": "SORGU RAPORU",
-    "subject": "Denek",
-    "operator": "Sorgucu",
-    "operatorName": "Sicil 4-117",
-    "date": "Tarih",
     "baselineTitle": "TEMEL ÖLÇÜM",
     "readingsTitle": "OKUMALAR (temele göre sapma)",
     "cols": {
@@ -96,12 +92,20 @@
     "anomaly": "anomali",
     "crossTitle": "ÇAPRAZ REFERANS",
     "crossHint": "Aynı duygusal çekirdek, farklı sahnelerde. Makine yorum yapmaz.",
-    "decisionTitle": "SORGUCUNUN KARARI",
     "decisionHint": "Makine hüküm vermez. Bu karar sorgucunundur.",
     "stamp": {
       "human": "İNSAN",
       "replicant": "REPLİKANT",
       "unsure": "BELİRSİZ"
+    },
+    "answered": "{v} sn sonra cevap",
+    "why": {
+      "warm": "Bir canlı acı çektiğinde durdun.",
+      "cold": "Bu sorularda bir şeylerin canı yandı. Sen yanından geçtin.",
+      "mixed": "Bazı cevaplarında bir şey vardı, bazılarında yoktu.",
+      "fast": "{total} cevabın {n} tanesi bir saniye dolmadan geldi.",
+      "none": "{total} sorudan {n} tanesi cevapsız kaldı.",
+      "split": "Aynı duyguyu iki kez sordum, iki ayrı cevap aldım."
     },
     "again": "Tekrar otur",
     "menu": "Ana menü",
