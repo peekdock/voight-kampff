@@ -96,7 +96,8 @@ export class AudioEngine {
     const url = assets.audio(dir, name);
     if (!url || !this.ctx) return null;
     if (this.cache.has(url)) return this.cache.get(url);
-    const p = fetch(url).then((r) => r.arrayBuffer()).then((ab) => this.ctx.decodeAudioData(ab)).catch(() => null);
+    const p = fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then((ab) => this.ctx.decodeAudioData(ab))
+      .catch(() => { this.cache.delete(url); return null; }); // bağlantı koptuysa sonraki sefer yeniden denensin
     this.cache.set(url, p);
     return p;
   }

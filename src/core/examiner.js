@@ -18,7 +18,9 @@ import { isAbort } from './async.js';
 
 export function examinerStates(G) {
   const X = (k, vars) => t(`examiner.${k}`, vars);
-  const mine = (text, tk, opts) => G.subs.say(text, { speaker: 'you', token: tk, ...opts });
+  // Oyuncunun (sorgucunun) kendi sözleri: diğer modla aynı ses, aynı kayıtlar.
+  const mine = (text, tk, vid) => G.subs.say(text, { speaker: 'you', token: tk, voiceId: vid });
+  const line = (key, tk) => mine(X(key), tk, voiceId(`examiner.${key}`));
   const counter = () => hud.counter(G.iv.baseline
     ? X('counter', { n: Math.max(1, G.iv.asked), total: G.iv.total }) : t('hud.baseline'));
 
@@ -184,12 +186,12 @@ export function examinerStates(G) {
         hud.show(true);
         hud.resetClock();
         await sleep(900, tk);
-        await mine(X('seat'), tk);
+        await line('seat', tk);
         await G.startMachine(tk);
-        await mine(X('look'), tk);
+        await line('look', tk);
         await G.takeBaseline(tk);
         counter();
-        await mine(X('ready'), tk);
+        await line('ready', tk);
         G.fsm.go('X_ASK');
       },
     },
@@ -211,7 +213,7 @@ export function examinerStates(G) {
             const nth = iv.pressCount;
             cutTo('face');
             seated()?.flinch();
-            await mine(X('pressLine'), tk);
+            await line('pressLine', tk);
             await measure(iv.press(), `subjects.${id}.press`, nth, tk);
             continue;
           }
@@ -221,8 +223,10 @@ export function examinerStates(G) {
           counter();
           scan(iv.asked);
           cutTo('subject');
-          for (const l of questions.lines(q.id)) await mine(l, tk);
-          await mine(questions.prompt(q.id), tk);
+          const said = questions.lines(q.id), ask = `questions.${q.id}`;
+          voice.preload(voiceId(`${ask}.prompt`));
+          for (let k = 0; k < said.length; k++) await mine(said[k], tk, voiceId(`${ask}.lines`, k));
+          await mine(questions.prompt(q.id), tk, voiceId(`${ask}.prompt`));
           await measure(reading, `subjects.${id}.answers.${q.id}`, null, tk);
         }
         M.signals.release();
@@ -233,7 +237,7 @@ export function examinerStates(G) {
     X_DECIDE: {
       async enter(_, tk) {
         cutTo('subject');
-        await mine(X('end'), tk);
+        await line('end', tk);
         await G.analyze(tk);
         G.cut(seated() ? 'subject' : 'wide');
         hud.show(false);

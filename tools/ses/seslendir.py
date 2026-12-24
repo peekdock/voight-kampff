@@ -37,6 +37,8 @@ CIKTI = PROJE / "assets" / "audio" / "voice" / "en"
 
 # Oyunda sorgucunun seslendirilen satırları (src/core/game.js ile aynı anahtarlar).
 TEK = ["sit", "relax", "eye", "speed", "baseline", "baselineDone", "noAnswer", "fast", "end"]
+# Sorgucu modunda oyuncunun söylediği satırlar (src/core/examiner.js).
+SORGUCU = ["seat", "look", "ready", "end", "pressLine"]
 
 
 def satirlar(veri: dict) -> dict[str, str]:
@@ -44,6 +46,8 @@ def satirlar(veri: dict) -> dict[str, str]:
     L = veri["lines"]
     for k in TEK:
         out[f"lines-{k}"] = L[k]
+    for k in SORGUCU:
+        out[f"examiner-{k}"] = veri["examiner"][k]
     for k, v in L["verdict"].items():
         out[f"lines-verdict-{k}"] = v
     for i, v in enumerate(L["next"]):
