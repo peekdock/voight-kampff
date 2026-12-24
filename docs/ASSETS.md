@@ -36,13 +36,16 @@ Boyutlar önerilen en az değerlerdir; oran korunmalı. Renk uzayı sRGB.
 | `machine` | 4096×2560 | evet | Masanın ortası: test makinesinin ön yüzü |
 | `machine-key` | 256×256 | hayır | CRT'nin sağındaki tuşlar; `machine-key-lit.png` amber yanan |
 | `cassette` | 1024×400 | evet | Masanın sağı: kompakt kaset ses kaydedici (önden) |
-| `mug` | 352×480 | evet | Masanın sağı: sade metal kupa |
-| `ashtray` | 512×256 | evet | Masanın sağ önü: küçük yuvarlak küllük ve sigara (duman sigara ucundan çıkar) |
-| `chair-front` | 1000×750 | evet | Ön plan: alt kenardaki sandalye sırtı silüeti (yalnızca geniş planda) |
+| `mug` | 352×480 | evet | Masanın sağı: sade metal kupa. Dosya yoksa 3B kupa kullanılır (`src/scene/props.js`) |
+| `ashtray` | 512×256 | evet | Masanın sağ önü: küçük yuvarlak küllük ve sigara (duman sigara ucundan çıkar). Dosya yoksa 3B küllük kullanılır |
 
-Oda yerleşimi (konsept şemasına göre): tavanda floresan armatür; arka duvarda solda kapı + erişim paneli,
-ortada gözlem camı (arkasında loş oda ve boş sandalye), sağda dolap, havalandırma, tabela; sağ üst köşede kamera.
-Masada solda dosyalar, kâğıt ve kalem; ortada makine; sağda kaset, kupa, küllük. Ön planda sandalye sırtı.
+Oda yerleşimi: tavanda floresan armatür ve pervane; arka duvarda pencere (dışarıda gece şehri), sağda
+havalandırma, sağ üst köşede kamera. Masada solda lamba, dosyalar, kâğıt ve kalem; ortada makine; sağda
+kaset, kupa, küllük, çakmak.
+
+### 3B eşyalar — `assets/models/`
+`desk-lamp.glb` (196 KB) ve `lighter.glb` (104 KB): Poly Haven, CC0. `tools/esya/` ile küçültüldü
+(üçgen azaltma, 512 px WebP, meshopt); lambanın turuncu boyası siyaha çevrildi. Yüklenemezse oda onlarsız sürer.
 
 > **Düzenlemeye başlamak için:** geliştirme sunucusu açıkken `http://localhost:5173/?disa-aktar`
 > adresi tüm prosedürel dokuları 2× çözünürlükte `tasarim/` klasörüne yazar (makine için rehber

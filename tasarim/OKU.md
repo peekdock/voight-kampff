@@ -60,7 +60,6 @@ Makinenin canlı parçaları: `_rehber/machine-rehber.png`.
 | `oda/cassette.png` | 1024×400 | evet | Masanın sağı: kompakt kaset ses kaydedici (önden) |
 | `oda/mug.png` | 352×480 | evet | Masanın sağı: sade metal kupa |
 | `oda/ashtray.png` | 512×256 | evet | Masanın sağ önü: küçük yuvarlak küllük ve sigara (duman sigara ucundan çıkar) |
-| `oda/chair-front.png` | 1000×750 | evet | Ön plan: alt kenardaki sandalye sırtı silüeti (yalnızca geniş planda) |
 | `goz/iris.png` | 1024×1024 | evet | CRT'deki gözün irisi (merkezde daire; göz bebeği oyunda çizilir) |
 | `goz/sclera.png` | 1440×1120 | hayır | Göz akı ve damarlar |
 

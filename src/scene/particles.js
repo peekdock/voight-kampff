@@ -46,6 +46,7 @@ function pointsMaterial({ additive = true, baseColor = '#cfe6e0', alpha = 1, lam
         vec3 toCrt = vWorld - uCrtPos;
         float crt = uCrtI / (1.0 + dot(toCrt, toCrt) * 25.0);
         vec3 col = uColor * (uAmbK + b * uLampK) + uCrtColor * crt * 0.6;
+        col += uColor * (uBeamColor * uBeamI * beamMask(vWorld) * 0.9 + uTaskColor * uTaskI * taskCone(vWorld) * 0.35 + uWinColor * uWinI * 0.08);
         gl_FragColor = vec4(col * m * vA * uAlpha, m * vA * uAlpha);
       }`,
   });

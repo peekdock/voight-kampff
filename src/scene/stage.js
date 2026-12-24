@@ -116,6 +116,7 @@ export class Stage {
     this.post.setSize(w, h, pr);
     this.rig.resize(w, h);
     this.lineup?.resize(w, h);
+    this.room.desk.resize(w * pr, h * pr);
   }
 
   update(dt, t, ctx = {}) {
@@ -131,7 +132,6 @@ export class Stage {
     // denek planlarında camdaki yazı kafanın üstünde yarım kalır; o planlarda silinir
     this.glass.material.opacity = near ? 0 : 1;
     this.rig.update(dt);
-    this.room.chairFront.visible = this.rig.name === 'wide';
     this.room.dust.pull = this.machine.bellows.pulling ? 1 : 0;
     this.room.update(dt, t, ctx);
     this.machine.update(dt, t);

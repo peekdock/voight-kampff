@@ -38,7 +38,7 @@ function paintWall() {
 const CONE = {
   uniforms: { uI: { value: 0 }, uT: { value: 0 } },
   vertexShader: 'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv=uv; vec4 m=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-m.xyz); gl_Position=projectionMatrix*m; }',
-  fragmentShader: 'uniform float uI; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ float e=pow(abs(dot(vN,vV)),2.2); gl_FragColor=vec4(vec3(1.,.9,.72)*e*pow(vUv.y,1.6)*uI*.1,1.); }',
+  fragmentShader: 'uniform float uI; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ float e=pow(abs(dot(vN,vV)),2.2); gl_FragColor=vec4(vec3(1.,.9,.72)*e*pow(max(vUv.y,0.),1.6)*uI*.1,1.); }',
 };
 
 export class Lineup {

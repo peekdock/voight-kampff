@@ -9,7 +9,10 @@ import { FilmShader } from './shaders/film.js';
 
 export function createPost(renderer, scene, camera, { quality = 'high' } = {}) {
   const size = renderer.getSize(new THREE.Vector2());
-  const composer = new EffectComposer(renderer);
+  // yüksek kalitede ince 3B kenarlar (lamba kolu, saç, omuz) yumuşatılır
+  const pr = renderer.getPixelRatio(), big = innerWidth * innerHeight * pr * pr > 4.5e6;
+  const target = new THREE.WebGLRenderTarget(size.x * pr, size.y * pr, { type: THREE.HalfFloatType, samples: quality === 'high' ? (big ? 2 : 4) : 0 });
+  const composer = new EffectComposer(renderer, target);
   const view = new RenderPass(scene, camera); // sahne/kamera değişebilir (teşhis odası)
   composer.addPass(view);
   const div = quality === 'high' ? 2 : 3;

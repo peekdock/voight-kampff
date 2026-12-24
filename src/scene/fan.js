@@ -3,6 +3,7 @@
 // ışıkta bıraktığı gölge shader'da hesaplanır (fx/shaders/common.js → fanShadow),
 // bu sınıf yalnızca görünen gövdeyi ve dönüş açısını yönetir.
 import * as THREE from 'three';
+import { propMaterial } from '../fx/materials.js';
 
 const TAU = Math.PI * 2;
 
@@ -25,9 +26,9 @@ export class CeilingFan {
     this.group.add(this.rotor);
     this.angle = 0;
 
-    const brass = new THREE.MeshStandardMaterial({ color: '#6b5232', metalness: 0.7, roughness: 0.42 });
-    const dark = new THREE.MeshStandardMaterial({ color: '#16130f', metalness: 0.4, roughness: 0.6 });
-    const wood = new THREE.MeshStandardMaterial({ color: '#2a221b', metalness: 0.05, roughness: 0.75, side: THREE.DoubleSide });
+    const brass = propMaterial({ color: '#8a6a40', metal: 0.8, rough: 0.35, ambient: 0.16 });
+    const dark = propMaterial({ color: '#1a1714', metal: 0.4, rough: 0.55, ambient: 0.16 });
+    const wood = propMaterial({ color: '#3a2c20', metal: 0.05, rough: 0.5, ambient: 0.16, side: THREE.DoubleSide });
 
     // tavan kapağı ve çubuk
     const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.06, 24), brass);
@@ -61,17 +62,9 @@ export class CeilingFan {
       this.rotor.add(pivot);
     }
 
-    // yalnızca pervaneyi aydınlatan ışık (diğer malzemeler ışıksız shader)
-    this.group.add(new THREE.AmbientLight('#8fa6a2', 0.35));
-    this.light = new THREE.PointLight('#dbe9e4', 1.4, 0, 2);
-    this.group.add(this.light);
   }
 
-  place(x, z, lampPos) {
-    this.group.position.set(x, 0, z);
-    // armatür pervanenin üstünde: kanatların üst yüzü aydınlanır, alttan siluet görünür
-    this.light.position.set(lampPos.x - x, lampPos.y - 0.02, lampPos.z - z);
-  }
+  place(x, z) { this.group.position.set(x, 0, z); }
 
   update(dt, speed) {
     this.angle += speed * dt;

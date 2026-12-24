@@ -72,14 +72,19 @@ TITLE → INTRO (sorgucu oturtur, makineyi açar, kaydı başlatır)
 
 Konsept şemasına göre, masaya karşıdan ve göz hizasından bakan simetrik oda:
 
-- **Tavan:** tek, uzun, yaşlı floresan armatür. Işık modeli: tavandaki dikdörtgen alan ışığı
-  (`src/fx/shaders/common.js` → `lamp()`); hüzme, renkli ışık ve güçlü bloom yok. Ara sıra titreme.
-- **Arka duvar:** solda metal kapı + erişim paneli, ortada kalın çerçeveli gözlem camı (arkasında loş
-  bitişik oda ve boş sandalye), sağda dosya dolabı, havalandırma ve prosedür tabelası; sağ üst köşede
-  masaya bakan güvenlik kamerası (kırmızı kayıt ışığı).
-- **Masa (koyu metal):** solda dosya yığını, test kâğıdı ve çapraz kalem; ortada test makinesi
-  (%20 büyük, baskın); sağda kaset kaydedici, metal kupa ve küllük, aralarında boşluk.
-- **Ön plan:** alt kenarda sandalye sırtı silüeti (yalnızca geniş planda).
+- **Işık** (`src/fx/shaders/common.js`, `room.lights()`; bütün oda malzemeleri aynı uniform'ları kullanır):
+  - tavanda krem beyazı, yaşlı floresan (`lamp()`), ara sıra titrer; pervanenin gölgesi düşer;
+  - pencereden soğuk şehir ışığı (`windowLight()`), rengi ağır ağır maviden mora kayar, şimşekte parlar;
+  - solda sıcak masa lambası (`taskLight()`); duvar dibinde gizli ışık şeridi (`coveLight()`);
+  - 22–48 sn'de bir dışarıdan geçen aracın projektörü (`beamMask()`): pencere biçimli leke duvarları yalar.
+    Hareketi azalt açıkken geçmez.
+- **Duvarlar:** krem, yuvarlak köşeli paneller; köşelere doğru kararır (`roomAO()`). Arkada geniş pencere
+  (camında TYRELL CORP., dışarıda yağmurlu gece şehri ve süzülen araçlar), sağda ızgara, sağ üstte kamera.
+- **Masa** (`src/scene/desk.js`): yarı parlak koyu metal; odayı gerçekten yansıtır (sahne küçük bir dokuya
+  ikinci kez çizilir; düşük kalitede daha küçük). Solda masa lambası, dosyalar, test kâğıdı ve kalem;
+  ortada makine; sağda kaset, kupa, küllük, çakmak. Lamba, kupa, küllük ve çakmak 3B (`src/scene/props.js`).
+- Shader'larda `pow()` tabanı eksiye düşmemeli: kenar yumuşatmada (MSAA) uv 0'ın altına inebilir, çıkan
+  tek NaN piksel bloom ile bütün ekranı karartır.
 - **Hava:** camda yağmur (`src/fx/shaders/rain.js`), seyrek şimşek ve gök gürültüsü (`room.weather()`).
   Hareketi azalt açıkken ışık çakmaz, yalnızca gürler.
 - Planlar: `wide`, `machine`, `crt`; sorgucu modunda ayrıca `subject` ve `face`. Sahne satırlarında geniş plan, soru ve cevapta göz yakın planı,

@@ -31,11 +31,11 @@ export const FilmShader = {
       col.g = texture2D(tDiffuse, vUv).g;
       col.b = texture2D(tDiffuse, vUv - off).b;
 
-      // derecelendirme: gölgeler petrol mavisine, genel doygunluk biraz düşük
+      // derecelendirme: gölgeler petrol mavisine, genel renk neredeyse olduğu gibi
       float l = dot(col, vec3(0.299, 0.587, 0.114));
-      col = mix(col, col * vec3(0.93, 1.02, 1.04), 0.6);
+      col = mix(col, col * vec3(0.96, 1.0, 1.03), 0.6);
       col += uLift * (1.0 - smoothstep(0.0, 0.35, l));
-      col = mix(vec3(l), col, 0.88);
+      col = mix(vec3(l), col, 0.98);
       // S eğrisi: siyahlar derinleşir, ışık alan yerler parlak kalır
       vec3 sc = clamp(col, 0.0, 1.0);
       col = mix(col, sc * sc * (3.0 - 2.0 * sc), uContrast) + max(col - 1.0, 0.0);

@@ -26,17 +26,6 @@ function bolts(x, px, py, w, h, inset = 10, r = 3.5) {
   }
 }
 
-// Boyalı metal panel yüzeyi (duvar ve mobilyalar için).
-function metalPanel(x, px, py, w, h, base = ['#25302f', '#1a2221'], seed = 1) {
-  x.fillStyle = lg(x, 0, py, 0, py + h, [[0, base[0]], [1, base[1]]]);
-  x.fillRect(px, py, w, h);
-  x.save(); x.translate(px, py);
-  grime(x, w, h, Math.max(4, (w * h) / 40000), 'rgba(0,0,0,A)', Math.min(w, h) * 0.6, 0.2, seed);
-  x.restore();
-  x.strokeStyle = 'rgba(0,0,0,0.6)'; x.lineWidth = 2; x.strokeRect(px + 1, py + 1, w - 2, h - 2);
-  x.strokeStyle = 'rgba(170,190,186,0.08)'; x.lineWidth = 1; x.strokeRect(px + 3, py + 3, w - 6, h - 6);
-}
-
 // ---------------------------------------------------------------- duvarlar
 
 // Fütüristik krem oda yüzeyi: büyük, köşeleri yuvarlatılmış paneller; aralarında gömme ek
@@ -120,7 +109,7 @@ export function paintCeiling() {
 // Gözlem camı: koyu yansıma çizgileri, kir; büyük ölçüde saydam.
 export function paintGlass() {
   const W = 760, H = 320, c = mk(W, H), x = c.getContext('2d');
-  x.fillStyle = 'rgba(30,50,52,0.28)'; x.fillRect(0, 0, W, H);
+  x.fillStyle = 'rgba(24,40,46,0.12)'; x.fillRect(0, 0, W, H);
   x.globalCompositeOperation = 'lighter';
   for (const [a, w, o] of [[0.18, 70, 0.08], [0.33, 22, 0.06], [0.62, 110, 0.05], [0.8, 30, 0.07]]) {
     x.save(); x.translate(W * a, 0); x.rotate(0.32);
@@ -143,15 +132,15 @@ function glassSign(x, lines, cx, py) {
   const c = mk(420, 140), y = c.getContext('2d');
   y.font = `400 ${size}px "Jost", "Plex Mono", sans-serif`;
   if ('letterSpacing' in y) y.letterSpacing = `${size * 0.42}px`;
-  y.textBaseline = 'top'; y.textAlign = 'center'; y.fillStyle = 'rgba(214,224,220,0.82)';
+  y.textBaseline = 'top'; y.textAlign = 'center'; y.fillStyle = 'rgba(236,243,241,0.96)';
   // harf aralığı son harften sonra da boşluk bırakır; ortalarken onu telafi et
   lines.forEach((l, i) => y.fillText(l, 210 + size * 0.21, 6 + i * lead));
   // şablon köprüleri ve dökülmüş boya
   const R = seeded(13);
   y.globalCompositeOperation = 'destination-out';
-  for (let bx = 10; bx < 420; bx += 13 + R() * 9) { y.fillStyle = 'rgba(0,0,0,0.9)'; y.fillRect(bx, 0, 1.6, 140); }
+  for (let bx = 10; bx < 420; bx += 13 + R() * 9) { y.fillStyle = 'rgba(0,0,0,0.55)'; y.fillRect(bx, 0, 1.2, 140); }
   for (let i = 0; i < 160; i++) { y.fillStyle = `rgba(0,0,0,${0.3 + R() * 0.6})`; y.fillRect(R() * 420, R() * 140, 1 + R() * 3, 1 + R() * 2); }
-  x.save(); x.globalAlpha = 0.85; x.drawImage(c, cx - 210, py, 420, 140); x.restore();
+  x.save(); x.globalAlpha = 0.95; x.drawImage(c, cx - 210, py, 420, 140); x.restore();
 }
 
 // ---------------------------------------------------------------- duvar objeleri
@@ -159,13 +148,21 @@ function glassSign(x, lines, cx, py) {
 // Havalandırma ızgarası.
 export function paintVent() {
   const W = 240, H = 140, c = mk(W, H), x = c.getContext('2d');
-  metalPanel(x, 0, 0, W, H, ['#222c2c', '#161d1d'], 51);
-  bolts(x, 0, 0, W, H, 10, 3.5);
-  for (let i = 0; i < 9; i++) {
-    const y = 22 + i * 11;
-    x.fillStyle = '#040606'; x.fillRect(22, y, W - 44, 6);
-    x.fillStyle = 'rgba(170,190,186,0.12)'; x.fillRect(22, y + 6, W - 44, 1.5);
+  // duvarla aynı krem boyalı çerçeve; içeride eğik kanatlar ve karanlık kanal
+  rr(x, 1, 1, W - 2, H - 2, 12); x.fillStyle = lg(x, 0, 0, 0, H, [[0, '#d9d3c3'], [1, '#aca593']]); x.fill();
+  x.strokeStyle = 'rgba(60,54,42,0.55)'; x.lineWidth = 2; x.stroke();
+  x.strokeStyle = 'rgba(255,252,240,0.5)'; x.lineWidth = 1.5; rr(x, 4, 4, W - 8, H - 8, 10); x.stroke();
+  x.save(); rr(x, 18, 18, W - 36, H - 36, 5); x.clip();
+  x.fillStyle = '#0b0c0c'; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 8; i++) {
+    const y = 15 + i * 14;
+    x.fillStyle = lg(x, 0, y, 0, y + 9, [[0, '#6f6a5d'], [0.55, '#b4ad9b'], [1, '#d8d1bf']]); x.fillRect(18, y, W - 36, 9);
+    x.fillStyle = 'rgba(0,0,0,0.45)'; x.fillRect(18, y + 9, W - 36, 2);
   }
+  x.fillStyle = lg(x, 0, 18, 0, 44, [[0, 'rgba(0,0,0,0.55)'], [1, 'rgba(0,0,0,0)']]); x.fillRect(18, 18, W - 36, 26);
+  x.restore();
+  bolts(x, 0, 0, W, H, 10, 3);
+  grime(x, W, H, 8, 'rgba(70,60,40,A)', 60, 0.12, 51);
   return c;
 }
 
@@ -330,18 +327,6 @@ export function paintCassettePlayer() {
   for (let i = 0; i < 5; i++) { x.fillStyle = i === 0 ? '#5a2018' : '#a9ada4'; rr(x, 330 + i * 32, 60, 26, 40, 3); x.fill(); }
   x.fillStyle = '#040707';
   for (let r = 0; r < 4; r++) for (let q = 0; q < 10; q++) { x.beginPath(); x.arc(334 + q * 15, 122 + r * 12, 2.4, 0, TAU); x.fill(); }
-  return c;
-}
-
-// Ön plan: oyuncunun önündeki sorgu sandalyesinin sırtı (alt kenarda silüet).
-export function paintChairFront() {
-  const W = 500, H = 375, c = mk(W, H), x = c.getContext('2d');
-  x.fillStyle = lg(x, 0, 0, 0, H, [[0, '#0b1010'], [1, '#030505']]);
-  rr(x, 40, 20, W - 80, H + 40, 70); x.fill();
-  x.strokeStyle = 'rgba(150,175,170,0.12)'; x.lineWidth = 4;
-  x.beginPath(); x.moveTo(110, 26); x.quadraticCurveTo(W / 2, 14, W - 110, 26); x.stroke();
-  x.strokeStyle = 'rgba(0,0,0,0.5)'; x.lineWidth = 3;
-  for (const f of [0.36, 0.64]) { x.beginPath(); x.moveTo(W * f, 50); x.lineTo(W * f, H); x.stroke(); }
   return c;
 }
 

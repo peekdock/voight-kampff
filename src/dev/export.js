@@ -32,7 +32,6 @@ const JOBS = [
   ['oda', 'cassette', () => withScale(S, P.paintCassettePlayer)],
   ['oda', 'mug', () => withScale(S, P.paintMug)],
   ['oda', 'ashtray', () => withScale(S, P.paintAshtray)],
-  ['oda', 'chair-front', () => withScale(S, P.paintChairFront)],
   // makine
   ['oda', 'machine', () => withScale(S, paintBody)],
   // her renk şeması ayrı dosya: düzenlenen, o şema seçiliyken oyuna geçer
@@ -100,7 +99,6 @@ export function renkSheet(stage, names = Object.keys(RENKLER).filter((k) => RENK
   rig.cut('machine');
   rig.size.top = 0; rig.size.bottom = 0;
   rig.resize(Wd, Hd);
-  stage.room.chairFront.visible = false;
   machine.crt.power = machine.crt.powerTarget = 1;
   machine.update(0.016, performance.now() / 1000);
   const c = mk(Wd * cols, Hd * rows), x = c.getContext('2d');

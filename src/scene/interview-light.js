@@ -16,8 +16,10 @@ export class SeatLight {
     this.crt = new THREE.PointLight(0x66ffbf, 0, 3, 1.8);
     this.crt.position.set(-0.45, 0.95, -0.85);
     this.fill = new THREE.HemisphereLight(0xaec6cc, 0x141a18, 0);
+    this.base = [new THREE.AmbientLight(0x8fa6a2, 0.35), new THREE.PointLight(0xdbe9e4, 1.4, 0, 2)]; // odanın genel ışığı
+    this.base[1].position.set(0, 3.12, -2.4);
     this.t = 0;
-    scene.add(this.lamp, this.lamp.target, this.city, this.neon, this.crt, this.fill);
+    scene.add(...this.base, this.lamp, this.lamp.target, this.city, this.neon, this.crt, this.fill);
   }
 
   set(on) { this.on = on; this.dim = this.dimT = 1; }
@@ -25,7 +27,7 @@ export class SeatLight {
   update(dt, room) {
     this.t += dt;
     this.dim = damp(this.dim, this.dimT, 1.8, dt);
-    const flick = room.flick, f = room.flash ?? 0;
+    const flick = room.flick, f = (room.flash ?? 0) + (room.beam ?? 0) * 0.35;
     // karşı tabela ağır ağır renk değiştirir
     const n = 0.65 + 0.35 * Math.sin(this.t * 0.6) * Math.sin(this.t * 0.23 + 1);
     this.lamp.intensity = this.on * 12 * flick * this.dim;
