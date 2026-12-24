@@ -98,6 +98,9 @@ Konsept şemasına göre, masaya karşıdan ve göz hizasından bakan simetrik o
   Hareketi azalt açıkken ışık çakmaz, yalnızca gürler.
 - **Rapor** (`casefile.report()`): sağdaki koyu panel, sorgucu modunun karar ekranıyla aynı dil. Sırasıyla karar,
   sorgucunun nedeni (`examinerNotes()`; içerik, hız, tutarlılık), okumaların grafiği ve açılır rakam dökümü.
+- **Paylaşım kartı** (`src/ui/sharecard.js`): iki modun sonunda "Sonucu paylaş". 1080×1350 JPEG tarayıcıda çizilir, sunucuya gitmez: oyuncunun
+  (ya da deneğin) gözü, karar, sorgucunun cümlesi, okumaların izi ve adres. Gözün rengi sonucu söyler: insan yeşil, replikant amber, belirsiz gri.
+  Oyuncunun irisi tarayıcı başına bir kez seçilir (`save.data.eye`).
 - Planlar: `wide`, `machine`, `crt`, `report`; sorgucu modunda ayrıca `subject` ve `face`. Sahne satırlarında geniş plan, soru ve cevapta göz yakın planı,
   okumalarda makine planı. Her planda yavaş içeri kayma; fare/jiroskop paralaksı.
 - Her katman `tasarim/` üzerinden düzenlenebilir; yerleşim: `tasarim/_rehber/oda-yerlesim.png`.

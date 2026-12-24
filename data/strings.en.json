@@ -116,6 +116,40 @@
       "blush": "Fl"
     }
   },
+  "share": {
+    "button": "Share result",
+    "making": "Developing the picture…",
+    "alt": "Result card: {verdict}",
+    "send": "Share",
+    "save": "Save image",
+    "copy": "Copy text",
+    "saved": "Saved to your downloads.",
+    "copied": "Copied.",
+    "failed": "The picture could not be made.",
+    "close": "Back",
+    "test": "VOIGHT-KAMPFF TEST",
+    "kicker": "THE EXAMINER'S DECISION",
+    "mine": "MY DECISION",
+    "pupil": "pupil",
+    "flush": "flush",
+    "delay": "eye delay",
+    "fan": "Unofficial fan game",
+    "ask": "Would you pass?",
+    "askMine": "Can you tell?",
+    "text": {
+      "human": "The examiner says I'm human. Would you pass?",
+      "replicant": "The examiner says I'm a replicant. Would you pass?",
+      "unsure": "Even the examiner couldn't tell what I am. Would you pass?"
+    },
+    "line": {
+      "human_human": "I was right. The subject walked out into the rain.",
+      "replicant_replicant": "I was right. Two officers were already behind the door.",
+      "human_replicant": "I was wrong. I let a replicant walk out.",
+      "replicant_human": "I was wrong. The subject was human."
+    },
+    "right": "I examined {name} and got it right. Can you tell a human from a replicant?",
+    "wrong": "I examined {name} and got it wrong. Can you tell a human from a replicant?"
+  },
   "settings": {
     "title": "SETTINGS",
     "audio": "SOUND",

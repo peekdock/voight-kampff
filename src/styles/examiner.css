@@ -147,6 +147,28 @@
 #examiner .x-score { font: 400 12px/1.4 var(--f-mono); color: var(--teal-dim); }
 #examiner.reveal .x-actions { justify-content: center; margin-top: 6px; }
 
+/* ---------- paylaşım kartı ---------- */
+#share {
+  position: fixed; inset: 0; z-index: 26; display: flex; align-items: center; justify-content: center; gap: 44px; padding: 28px var(--gutter); outline: none;
+  background: rgba(1, 4, 5, .94); animation: shareIn .35s ease both;
+}
+#share img { width: auto; height: min(86vh, 900px); max-width: 60vw; object-fit: contain; opacity: 0; box-shadow: 0 0 0 1px rgba(160, 205, 198, .16), 0 24px 80px #000; }
+#share.ready img { opacity: 1; animation: develop 1.1s ease both; }
+#share .side { width: 250px; }
+#share .x-actions { flex-direction: column; }
+#share .note { min-height: 1.5em; margin: 0 0 14px; font: 400 13px/1.5 var(--f-mono); color: rgba(190, 220, 214, .85); overflow-wrap: anywhere; }
+@keyframes shareIn { from { opacity: 0; } }
+@keyframes develop { from { opacity: 0; filter: brightness(2.4) blur(7px); } }
+@media (prefers-reduced-motion: reduce) { #share, #share.ready img { animation: none; } }
+@media (max-width: 899px) and (orientation: portrait) {
+  #share { flex-direction: column; gap: 14px; padding: calc(env(safe-area-inset-top, 0px) + 14px) var(--gutter) calc(env(safe-area-inset-bottom, 0px) + 14px); }
+  #share img { flex: 0 1 auto; min-height: 0; height: auto; max-width: 100%; max-height: calc(100% - 200px); }
+  #share .side { width: 100%; }
+  #share .note { margin-bottom: 8px; text-align: center; }
+  #share .x-actions { flex-flow: row wrap; }
+  #share .x-btn { flex: 1 1 40%; }
+}
+
 /* büyük ekran: grafik ve yazılar paneli doldurur */
 @media (min-width: 1500px) and (min-height: 860px) {
   #examiner:is(.decide, .report) .x-panel { width: min(52vw, 900px); padding-left: 56px; padding-right: 52px; gap: 28px; }

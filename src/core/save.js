@@ -23,6 +23,7 @@ const defaults = () => ({
   flags: {},      // sonraki bölümlere taşınan sonuçlar
   notes: {},      // { s1: { 'r7': {tag, text} } }
   stats: {},      // denek başına özet
+  eye: 0,         // oyuncunun gözünün tohumu (game.js, ownEye)
   examiner: {},   // sorgucu modu: { x1: { played, right } }
   deck: {},       // denek modunun soru destesi: { bag: [[id ×7] …], asked: [son 14 id] }
   examined: {},   // sorgucu modunda deneğe son sorulanlar: { x1: [id …] }

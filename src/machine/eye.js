@@ -29,7 +29,8 @@ const FRAG = /* glsl */ `
   uniform sampler2D tBall, tIris, tGlint, tLids, tBlink;
   uniform float uPupil, uShut, uBlur, uTone, uContrast, uTurn, uFlip, uSkin, uLive;
   uniform vec2 uGaze, uSway;
-  uniform vec3 uInk;
+  uniform vec3 uInk, uHot;
+  uniform float uEncode;
   varying vec2 vUv;
 
   const float ASPECT = ${ASPECT.toFixed(5)};
@@ -97,7 +98,9 @@ const FRAG = /* glsl */ `
 
     // fosfor: koyular yeşil kalır, parlaklar nane beyazına döner
     float e = pow(clamp(l, 0.0, 1.3), 2.1) * 1.08;
-    gl_FragColor = vec4(uInk * e * 1.35 + vec3(0.75, 1.0, 0.92) * e * e * 0.55 + uInk * 0.004, 1.0);
+    vec3 col = uInk * e * 1.35 + uHot * e * e * 0.55 + uInk * 0.004;
+    if (uEncode > 0.5) col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2)); // resim olarak alınırken
+    gl_FragColor = vec4(col, 1.0);
   }`;
 
 export class Eye {
@@ -109,7 +112,7 @@ export class Eye {
       uPupil: { value: GEO.r0 }, uShut: { value: 0 }, uBlur: { value: 0 }, uLive: { value: 0 },
       uTone: { value: 0.5 }, uContrast: { value: 1.6 }, uTurn: { value: 0 }, uFlip: { value: 0 }, uSkin: { value: 1 },
       uGaze: { value: new THREE.Vector2() }, uSway: { value: new THREE.Vector2() },
-      uInk: { value: new THREE.Color(EKRAN.ink()) },
+      uInk: { value: new THREE.Color(EKRAN.ink()) }, uHot: { value: new THREE.Vector3(0.75, 1, 0.92) }, uEncode: { value: 0 },
     };
     this.target = new THREE.WebGLRenderTarget(VIEW[0], VIEW[1], { type: THREE.HalfFloatType, depthBuffer: false });
     this.texture = this.target.texture;
@@ -189,5 +192,27 @@ export class Eye {
     renderer.setRenderTarget(this.target);
     renderer.render(this.scene, this.camera);
     renderer.setRenderTarget(null);
+  }
+
+  // Gözün o anki kişiye ait, açık ve kıpırtısız bir resmi (paylaşım kartı için).
+  // Konumlar (cx, cy, px, R, pr) resmin pikseliyle döner. Canlı göz etkilenmez.
+  snapshot(renderer, { height, pupil, ink, hot }) {
+    const u = this.uniforms, w = Math.round(height * ASPECT), h = height, prev = {};
+    const pr = clamp((pupil / IRIS_MM) * GEO.ri, 0.05, 0.26);
+    const still = { uPupil: pr, uShut: 0, uBlur: 0, uLive: 0, uEncode: 1, uGaze: new THREE.Vector2(), uSway: new THREE.Vector2(), uInk: new THREE.Color(ink), uHot: new THREE.Vector3(...hot) };
+    for (const k in still) { prev[k] = u[k].value; u[k].value = still[k]; }
+    const rt = new THREE.WebGLRenderTarget(w, h, { depthBuffer: false }), px = new Uint8Array(w * h * 4);
+    renderer.setRenderTarget(rt);
+    renderer.render(this.scene, this.camera);
+    renderer.readRenderTargetPixels(rt, 0, 0, w, h, px);
+    renderer.setRenderTarget(null);
+    rt.dispose();
+    for (const k in prev) u[k].value = prev[k];
+    const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+    const x = canvas.getContext('2d', { willReadFrequently: true }), img = x.createImageData(w, h);
+    for (let y = 0; y < h; y++) img.data.set(px.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4); // satırlar alttan üste gelir
+    x.putImageData(img, 0, 0);
+    const at = (c) => (this.p.flip ? 1 - c : c) * w;
+    return { canvas, cx: at(GEO.iris[0]), cy: GEO.iris[1] * h, px: at(GEO.pupil[0]), R: GEO.ri * h, pr: pr * h };
   }
 }

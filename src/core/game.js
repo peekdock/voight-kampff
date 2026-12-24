@@ -22,6 +22,13 @@ import { music } from '../audio/music.js';
 import { examinerStates } from './examiner.js';
 import player from '../../data/subjects/player.json';
 
+// Her oyuncunun gözü kendine özgüdür: ilk oyunda seçilir, bu tarayıcıda hep aynı kalır.
+function ownEye() {
+  if (!save.data.eye) { save.data.eye = 1 + Math.floor(Math.random() * 1e6); save.write(); }
+  const r = makeRng(save.data.eye);
+  return { ...player.eye, tone: r.range(0.35, 0.46), contrast: r.range(1.45, 1.75), turn: r.next(), flip: r.chance(0.5) };
+}
+
 export class Game {
   constructor({ stage, subs }) {
     this.stage = stage;
@@ -171,7 +178,8 @@ export class Game {
 
       INTRO: {
         async enter({ first }, tk) {
-          G.seat(player, new Interview(player, questions.deal(save.data.deck, makeRng(Date.now()))));
+          const me = { ...player, eye: ownEye() };
+          G.seat(me, new Interview(me, questions.deal(save.data.deck, makeRng(Date.now()))));
           G.counter();
           if (first) {
             screen.cinema(true);

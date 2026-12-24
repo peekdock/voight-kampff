@@ -116,6 +116,40 @@
       "blush": "Kız"
     }
   },
+  "share": {
+    "button": "Sonucu paylaş",
+    "making": "Resim hazırlanıyor…",
+    "alt": "Sonuç kartı: {verdict}",
+    "send": "Paylaş",
+    "save": "Resmi kaydet",
+    "copy": "Yazıyı kopyala",
+    "saved": "İndirilenlere kaydedildi.",
+    "copied": "Kopyalandı.",
+    "failed": "Resim hazırlanamadı.",
+    "close": "Geri",
+    "test": "VOIGHT-KAMPFF TESTİ",
+    "kicker": "SORGUCUNUN KARARI",
+    "mine": "KARARIM",
+    "pupil": "göz",
+    "flush": "kızarma",
+    "delay": "gecikme",
+    "fan": "Resmî olmayan hayran oyunu",
+    "ask": "Sen geçer miydin?",
+    "askMine": "Sen ayırt edebilir misin?",
+    "text": {
+      "human": "Sorgucu insan olduğuma karar verdi. Sen geçer miydin?",
+      "replicant": "Sorgucu replikant olduğuma karar verdi. Sen geçer miydin?",
+      "unsure": "Sorgucu bile ne olduğumu çözemedi. Sen geçer miydin?"
+    },
+    "line": {
+      "human_human": "Doğru bildim. Denek yağmurun altına çıkıp gitti.",
+      "replicant_replicant": "Doğru bildim. İki memur çoktan kapının arkasındaydı.",
+      "human_replicant": "Yanıldım. Bir replikantı serbest bıraktım.",
+      "replicant_human": "Yanıldım. Karşımdaki insandı."
+    },
+    "right": "{name} adlı deneği sorguladım ve doğru bildim. Sen insanı replikanttan ayırabilir misin?",
+    "wrong": "{name} adlı deneği sorguladım ve yanıldım. Sen insanı replikanttan ayırabilir misin?"
+  },
   "settings": {
     "title": "AYARLAR",
     "audio": "SES",

@@ -3,13 +3,14 @@
 // Arka planda 3B sahne canlıdır; buradaki paneller onun üstünde durur ve kamerayı
 // panelin kapladığı yere göre kaydırır. 3B yüklenemezse portreler kullanılır.
 import { h } from './dom.js';
-import { t } from '../core/strings.js';
+import { t, LANG } from '../core/strings.js';
 import { save } from '../core/save.js';
 import { assets } from '../core/assets.js';
 import { bus } from '../core/events.js';
 import { subjects } from '../test/examination.js';
 import { readingsChart, readingSections } from './readings.js';
 import { sfx } from '../audio/sfx.js';
+import { openShare } from './sharecard.js';
 
 const X = (k, vars) => t(`examiner.${k}`, vars);
 const S = (s, k) => X(`subjects.${s.id}.${k}`);
@@ -55,7 +56,7 @@ function examinerNotes(iv, v) {
     fast > 1 ? t('report.why.fast', { n: fast, total: n }) : '',
     none > 1 ? t('report.why.none', { n: none, total: n }) : '',
     v.inconsistent ? t('report.why.split') : '',
-  ].filter(Boolean).join(' ');
+  ].filter(Boolean);
 }
 
 export const casefile = {
@@ -144,15 +145,19 @@ export const casefile = {
 
   // Denek modunun sonu: sorgucunun kararı, nedeni ve okumalar. Karar sesle birlikte belirir.
   report(stage, iv, v, { onAgain, onMenu }) {
+    const share = btn(t('share.button'), () => openShare(stage, {
+      kind: v.kind, verdict: t(`report.stamp.${v.kind}`), kicker: t('share.kicker'), line: examinerNotes(iv, v)[0], subject: t('hud.subject', { n: iv.subject.number }),
+      ask: t('share.ask'), text: t(`share.text.${v.kind}`), readings: iv.readings, baseline: iv.baseline,
+    }, root));
     const panel = h('section', { class: `x-panel ${v.kind}`, tabindex: '-1' },
       h('header', { class: 'x-top' },
         h('p', { class: 'x-kick', text: `${t('report.title')} · ${t('hud.subject', { n: iv.subject.number })} · ${t('brand.era')}` }),
         h('h2', { class: 'truth', text: t(`report.stamp.${v.kind}`) }),
-        h('p', { class: 'x-out', text: examinerNotes(iv, v) }),
+        h('p', { class: 'x-out', text: examinerNotes(iv, v).join(' ') }),
         h('p', { class: 'x-hint', text: t('report.decisionHint') })),
       readingsChart(iv, { times: true }),
       rawNumbers(iv),
-      h('div', { class: 'x-actions' }, btn(t('report.again'), onAgain, 'main'), btn(t('report.menu'), onMenu, 'quiet')));
+      h('div', { class: 'x-actions' }, btn(t('report.again'), onAgain, 'main'), share, btn(t('report.menu'), onMenu, 'quiet')));
     open('report', [panel], t('report.title'));
     track(panel, beside(stage));
     panel.focus({ preventScroll: true });
@@ -163,6 +168,11 @@ export const casefile = {
     const recs = Object.values(save.data.examiner ?? {});
     const total = recs.reduce((s, r) => s + r.played, 0), right = recs.reduce((s, r) => s + r.right, 0);
     const again = btn(X('again'), onAgain);
+    const share = btn(t('share.button'), () => openShare(stage, {
+      kind: v.truth, verdict: t(`report.stamp.${v.kind}`), kicker: `${t('share.mine')} · ${S(iv.subject, 'name').toLocaleUpperCase(LANG)}`, line: t(`share.line.${v.kind}_${v.truth}`),
+      subject: t('hud.subject', { n: iv.subject.number }), ask: t('share.askMine'), text: t(`share.${v.right ? 'right' : 'wrong'}`, { name: S(iv.subject, 'name') }),
+      readings: iv.readings, baseline: iv.baseline,
+    }, root));
     const panel = h('section', { class: `x-panel ${v.truth}` },
       stage.seated ? null : portrait(iv.subject, 'thumb'),
       h('p', { class: 'x-kick', text: `${X('openedTitle')} · ${iv.subject.number} · ${S(iv.subject, 'name')}` }),
@@ -171,7 +181,7 @@ export const casefile = {
       h('p', { class: 'x-out', text: X(`outcome.${v.kind}_${v.truth}`) }),
       h('p', { class: 'x-why', text: X(`subjects.${iv.subject.id}.why.${v.truth}`) }),
       h('p', { class: 'x-score', text: X('score', { right, total }) }),
-      h('div', { class: 'x-actions' }, btn(X('files'), onFiles, 'main'), again, btn(X('back'), onMenu, 'quiet')));
+      h('div', { class: 'x-actions' }, btn(X('files'), onFiles, 'main'), again, share, btn(X('back'), onMenu, 'quiet')));
     open('reveal', [panel], X('openedTitle'));
     track(panel, (r) => stage.rig.setPanel({ side: 0, top: 0, bottom: Math.min(innerHeight * 0.56, r.height * 0.86) }));
   },
