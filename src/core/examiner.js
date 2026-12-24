@@ -1,8 +1,9 @@
 // Sorgucu modu: roller değişir, oyuncu sorar. Teşhis odasında denek seç → oturt → temel ölçüm
 // → 7 soru (elindeki 4 karttan seç, istersen son cevabın üstüne git) → karar → mühürlü kayıt.
-// Makine yine hüküm vermez. Oyuncunun kendi satırları seslendirilmez.
+// Makine yine hüküm vermez. Oyuncunun kendi satırları seslendirilmez,
+// deneğin cevapları seslendirilir (tools/ses/seslendir_denek.py).
 import { sleep, guard } from './async.js';
-import { t } from './strings.js';
+import { t, voiceId } from './strings.js';
 import { save } from './save.js';
 import { Examination, subjects } from '../test/examination.js';
 import { questions } from '../test/questions.js';
@@ -10,6 +11,7 @@ import { hud, screen } from '../ui/overlay.js';
 import { choices } from '../ui/choices.js';
 import { casefile } from '../ui/casefile.js';
 import { sfx } from '../audio/sfx.js';
+import { voice } from '../audio/voice.js';
 import { music } from '../audio/music.js';
 import { isAbort } from './async.js';
 
@@ -24,8 +26,13 @@ export function examinerStates(G) {
   const cutTo = (shot) => G.cut(seated() ? shot : 'machine');
 
   // Deneğin cevabı ve okuması. Soru biter bitmez ölçüm başlar: göz bebeği cevaptan önce tepki verir.
-  async function measure(reading, answer, tk) {
-    const M = G.machine;
+  // path, index: cevabın metin anahtarı; seslendirme dosyası da bu adla aranır.
+  async function measure(reading, path, index, tk) {
+    const M = G.machine, answer = index == null ? X(path) : X(path)[index], vid = voiceId(`examiner.${path}`, index);
+    let length = G.subs.duration(answer), over = false;
+    voice.preload(vid);
+    const cut = () => voice.stop();
+    tk.onCancel(cut);
     G.cut('crt');
     sfx.play('relay');
     M.bellows.inhale();
@@ -39,7 +46,12 @@ export function examinerStates(G) {
           answeredAt = performance.now();
           G.subs.show(answer, 'subject');
           // gözün tepkisi görüldü; konuşurken yüzünü görürüz
-          if (seated()) { G.cut('face'); seated().talk(G.subs.duration(answer) * 0.8); }
+          if (seated()) G.cut('face');
+          voice.play(vid).then((sec) => {
+            if (over || !tk.alive) return;
+            if (sec) length = Math.max(1600 / G.subs.speed, sec * 1000 + 450);
+            seated()?.talk(sec ? sec * 1000 + 150 : length * 0.8, sec ? voice.mouth : null);
+          });
         },
         onAnomaly: () => sfx.play('anomaly'),
         onSettled: resolve,
@@ -48,7 +60,9 @@ export function examinerStates(G) {
     M.signals.onBeat = null;
     M.crt.screen.set('data', { reading, onset: true });
     // cevabın okunması için kalan süre (Boşluk geçer); cevap menü açıkken de durur
-    await G.subs.wait(Math.max(700, G.subs.duration(answer) - (performance.now() - answeredAt)), tk);
+    await G.subs.wait(Math.max(700, length - (performance.now() - answeredAt)), tk);
+    over = true;
+    tk.offCancel(cut);
     seated()?.hush();
     G.cut('crt');
     sfx.play('chirp');
@@ -136,11 +150,11 @@ export function examinerStates(G) {
 
           if (option.press) {
             scan(iv.asked);
-            const line = X(`subjects.${id}.press`)[iv.pressCount];
+            const nth = iv.pressCount;
             cutTo('face');
             seated()?.flinch();
             await mine(X('pressLine'), tk);
-            await measure(iv.press(), line, tk);
+            await measure(iv.press(), `subjects.${id}.press`, nth, tk);
             continue;
           }
           const q = option.q;
@@ -151,7 +165,7 @@ export function examinerStates(G) {
           cutTo('subject');
           for (const l of questions.lines(q.id)) await mine(l, tk);
           await mine(questions.prompt(q.id), tk);
-          await measure(reading, X(`subjects.${id}.answers.${q.id}`), tk);
+          await measure(reading, `subjects.${id}.answers.${q.id}`, null, tk);
         }
         M.signals.release();
         G.fsm.go('X_DECIDE');

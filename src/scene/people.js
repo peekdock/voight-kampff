@@ -122,7 +122,8 @@ export class Person {
     r.b.quaternion.copy(r.pi).multiply(qA).multiply(r.p).multiply(r.q);
   }
 
-  talk(ms) { this.talkT = ms / 1000; this.moveAt = Math.min(this.moveAt, 0.2); }
+  // mouth: çalan kaydın ağız biçimini veren işlev (voice.mouth); yoksa hece hızında rastgele oynar.
+  talk(ms, mouth = null) { this.talkT = ms / 1000; this.mouth = mouth; this.moveAt = Math.min(this.moveAt, 0.2); }
   hush() { this.talkT = 0; }
   // Üstüne gidilince kısa bir irkilme; sakinleşir.
   flinch(k = 1) { this.tense = Math.min(1.2, this.tense + k); this.blinkAt = 0; this.moveAt = 0.1; }
@@ -173,10 +174,13 @@ export class Person {
       if (p >= 1) { this.blinkT = -1; const [a, b] = M.blink; this.blinkAt = (a + R() * (b - a)) / (1 + this.tense); }
     }
 
-    // konuşma: hece hızında değişen ağız biçimleri
+    // konuşma: ağız kaydın sesini izler; kayıt yoksa hece hızında değişen biçimler
     if (this.talkT > 0) {
       this.talkT -= dt; this.visT -= dt;
-      if (this.visT <= 0) {
+      const m = this.mouth?.();
+      if (m) this.vis = { jaw: m.open * 0.24, aa: Math.max(0, m.open - m.wide * 0.5 - m.round * 0.5) * 0.55, ee: m.wide * 0.55, oh: m.round * 0.6, pp: m.open < 0.06 ? 0.25 : 0 };
+      else if (this.mouth) this.vis = {};
+      else if (this.visT <= 0) {
         this.visT = 0.09 + R() * 0.09;
         const k = ['aa', 'ee', 'oh', 'pp', 'jaw'][R() * 5 | 0];
         this.vis = R() < 0.12 ? {} : { [k]: 0.35 + R() * 0.4, jaw: 0.08 + R() * 0.16 };
@@ -189,7 +193,7 @@ export class Person {
       browDown: (face.browDown ?? 0) + T * 0.5, press: this.talkT > 0 ? 0 : (face.press ?? 0) + T * 0.35,
       jaw: this.vis.jaw ?? 0, aa: this.vis.aa ?? 0, ee: this.vis.ee ?? 0, oh: this.vis.oh ?? 0, pp: this.vis.pp ?? 0,
     };
-    for (const k of Object.keys(target)) this.f[k] = damp(this.f[k] ?? 0, clamp(target[k], 0, 1), 16, dt);
+    for (const k of Object.keys(target)) this.f[k] = damp(this.f[k] ?? 0, clamp(target[k], 0, 1), this.mouth ? 26 : 16, dt);
     this.f.blinkL = this.f.blinkR = clamp(lid, 0, 1);
     for (const m of this.faces) for (const [k, i] of Object.entries(m.morphTargetDictionary)) m.morphTargetInfluences[i] = this.f[k] ?? 0;
 
