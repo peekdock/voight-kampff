@@ -12,7 +12,8 @@ const WORDMARK = `${import.meta.env.BASE_URL}brand/wordmark.png`;
 export const gate = {
   el: $('#gate'),
   show({ onStart, onExamine, onShift, shift = null, onSettings }) {
-    const start = h('button', { type: 'button', class: 'ghost', text: t('title.start'), onclick: () => onStart() });
+    const mode = (name, note, onclick, cls = '') => h('button', { type: 'button', class: `mode ${cls}`.trim(), onclick }, h('b', { text: name }), h('span', { text: note }));
+    const start = mode(t('title.start'), t('title.startNote'), () => onStart(), 'main');
     let hero = this.el.querySelector('.gate-hero');
     if (!hero) { hero = h('div', { class: 'gate-hero' }); this.el.prepend(hero); }
     hero.replaceChildren(
@@ -22,12 +23,12 @@ export const gate = {
       h('h1', {}, h('img', { class: 'wordmark', src: WORDMARK, alt: t('title.heading'), width: 1400, height: 117, decoding: 'async' })),
       h('p', { class: 'inspired', text: t('title.inspired') }),
       h('p', { class: 'note', text: t('title.note') }),
-      h('div', { class: 'row' },
+      h('div', { class: 'modes' },
         start,
-        h('button', { type: 'button', class: 'ghost', text: t('title.examine'), onclick: () => onExamine() }),
+        mode(t('title.examine'), t('title.examineNote'), () => onExamine()),
         // shift: süren vardiyanın kaçıncı deneğinde kalındığı
-        h('button', { type: 'button', class: 'ghost', text: shift ? t('title.shiftOn', shift) : t('title.shift'), onclick: () => onShift() }),
-        h('button', { type: 'button', class: 'ghost quiet', text: t('title.settings'), onclick: () => onSettings() })),
+        mode(shift ? t('title.shiftOn', shift) : t('title.shift'), t('title.shiftNote'), () => onShift())),
+      h('button', { type: 'button', class: 'ghost small', text: t('title.settings'), onclick: () => onSettings() }),
       h('p', { class: 'hint', text: t('title.hint') }),
       h('div', { class: 'disclaimer' },
         h('p', { lang: 'en', text: t('title.disclaimer') }),
