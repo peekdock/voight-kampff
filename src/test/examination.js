@@ -4,16 +4,32 @@
 import { clamp } from '../core/rng.js';
 import data from '../../data/examiner.json';
 import { Interview } from './interview.js';
-import { questions, shuffle } from './questions.js';
+import { questions, shuffle, isCalm } from './questions.js';
 import { applyAnomaly, deviation } from './readings.js';
 
 export const subjects = data.subjects;
 
+// Bu deneğe son oyunlarda sorulanlar desteye girmez. İlk 10 kartta (bir oyunda en çok
+// bu kadarı görülür) mutlaka bir boş soru vardır: el kitabı onu bir araç olarak anlatır.
+const SEEN = 10;
+function makeDeck(rng, asked) {
+  const deck = shuffle(questions.all.filter((q) => !asked.includes(q.id)), rng);
+  if (!deck.slice(0, SEEN).some(isCalm)) {
+    const calm = deck.find(isCalm) ?? shuffle(questions.all.filter(isCalm), rng)[0];
+    const rest = deck.filter((q) => q !== calm);
+    rest.splice(Math.floor(rng.next() * SEEN), 0, calm);
+    return rest;
+  }
+  return deck;
+}
+
 export class Examination extends Interview {
-  constructor(subject, seed) {
-    super(subject, seed);
+  // asked: bu deneğe daha önce sorulan soruların kimlikleri, eskiden yeniye (kayıttaki dizi)
+  constructor(subject, asked = [], seed) {
+    super(subject, [], seed);
+    this.history = asked;
     this.truth = this.rng.chance(0.5) ? 'human' : 'replicant';
-    this.deck = shuffle(questions.all, this.rng);
+    this.deck = makeDeck(this.rng, asked);
     this.asked = 0;
     this.pressesLeft = data.presses;
     this.pressCount = 0;
@@ -30,6 +46,8 @@ export class Examination extends Interview {
     this.deck = this.deck.filter((d) => d !== q);
     this.asked++;
     this.last = q;
+    this.history.push(q.id);
+    this.history.splice(0, this.history.length - data.questions * 3); // son üç oyun
     const r = this.respond(q, false);
     // boş soru deneği sakinleştirir, yüklü soru gerer
     this.stress = clamp(this.stress + (q.provocation < 0.3 ? -0.3 : q.provocation * 0.06), 0, 1);

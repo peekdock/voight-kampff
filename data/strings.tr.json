@@ -100,7 +100,9 @@
     },
     "answered": "{v} sn sonra cevap",
     "why": {
-      "warm": "Bir canlı acı çektiğinde durdun.",
+      "warm": "Söylediğini hissettin. Gözün sözünden önce davrandı.",
+      "recited": "Doğru şeyleri söyledin. Tenin onları duymamış gibiydi.",
+      "betrayed": "Sözlerin soğuktu. Gözün ve tenin aynı fikirde değildi.",
       "cold": "Bu sorularda bir şeylerin canı yandı. Sen yanından geçtin.",
       "mixed": "Bazı cevaplarında bir şey vardı, bazılarında yoktu.",
       "fast": "{total} cevabın {n} tanesi bir saniye dolmadan geldi.",
@@ -191,9 +193,9 @@
       "prompt": "Sen de yanından geçip gidiyorsun. Neden?",
       "options": {
         "a": "Gitmem. Durup onu çeviririm.",
-        "b": "Onu neden ters çevireyim ki? Ben bunu yapmazdım.",
+        "b": "Onu neden ters çevireyim ki? Kim yapar bunu?",
         "c": "Bu bir soru. Gerçek değil.",
-        "d": "Kaplumbağalar dayanıklıdır. Bir şey olmaz."
+        "d": "Bilmiyorum. Bütün gün aklımdan çıkmaz."
       }
     },
     "q2": {
@@ -204,10 +206,10 @@
       ],
       "prompt": "Ne yaparsın?",
       "options": {
-        "a": "Teşekkür ederim ama kullanmam. Bir hayvanın derisi bu.",
-        "b": "Getirene teşekkür eder, çekmeceye kaldırırım.",
-        "c": "Güzel deri. Kaliteli görünüyor.",
-        "d": "Kaça alındığını merak ederim."
+        "a": "Teşekkür ederim. Ama kullanmaya elim varmaz.",
+        "b": "Teşekkür eder, çekmeceye kaldırırım.",
+        "c": "Güzel deri. Biri buna çok uğraşmış.",
+        "d": "Hayvandan yapılmış hiçbir şeyi kabul etmem."
       }
     },
     "q3": {
@@ -220,8 +222,8 @@
       "options": {
         "a": "Durur, geri dönerim.",
         "b": "Dururum. Ama arabadan inemem.",
-        "c": "Yoluma devam ederim. Zaten geç oldu.",
-        "d": "Tamponda iz kaldı mı diye düşünürüm."
+        "c": "Yoluma devam eder, radyonun sesini açarım.",
+        "d": "Artık kimsenin yapabileceği bir şey yok."
       }
     },
     "q4": {
@@ -232,10 +234,10 @@
       ],
       "prompt": "Gururla yüzüne bakıyor.",
       "options": {
-        "a": "Yanına oturur, kelebeklerin yaşarken nasıl uçtuğunu anlatırım.",
+        "a": "Yanına oturur, nasıl uçtuklarını anlatırım.",
         "b": "Bir şey demem. Kavanozu sessizce kaldırırım.",
-        "c": "Çok güzel olmuş, derim.",
-        "d": "Hangi türleri yakaladığını sorarım."
+        "c": "Hangilerini yakaladığını sorarım.",
+        "d": "Ona öldürmenin yanlış olduğunu açıklarım."
       }
     },
     "q5": {
@@ -246,10 +248,10 @@
       ],
       "prompt": "Ne yaparsın?",
       "options": {
-        "a": "Kıpırdamam. Kendi uçup gitmesini beklerim.",
-        "b": "Kolumu yavaşça açık pencereye uzatırım.",
+        "a": "Kıpırdamam. Yürüyüşünü bitirsin.",
+        "b": "İstesem de kıpırdayamam.",
         "c": "Sertçe silkelerim.",
-        "d": "Ezerim."
+        "d": "Üstüne bir bardak kapatırım, sonra düşünürüm."
       }
     },
     "q6": {
@@ -260,10 +262,10 @@
       ],
       "prompt": "Ama fotoğraftaki çocuk kesinlikle sensin.",
       "options": {
-        "a": "Ellerim titrer. Hemen birine sorarım.",
-        "b": "Uzun uzun bakarım. Bir şey hatırlamaya çalışırım.",
-        "c": "Fotoğrafı yerine koyarım. Önemi yok.",
-        "d": "Fotoğrafı yakarım."
+        "a": "Birine kim olduğunu sorarım. Sesim titrer.",
+        "b": "Bir şey hatırlayana kadar bakarım.",
+        "c": "Tam bulduğum yere geri koyarım.",
+        "d": "O yaşta bütün çocuklar birbirine benzer."
       }
     },
     "q7": {
@@ -274,10 +276,10 @@
       ],
       "prompt": "Salonda kimse kıpırdamıyor. Ya sen?",
       "options": {
-        "a": "Kalkar, salonu terk ederim.",
-        "b": "Gözlerimi kapatır, sahnenin bitmesini beklerim.",
-        "c": "Bir oyun bu. İzlemeye devam ederim.",
-        "d": "Tadını merak ederim."
+        "a": "Çıkarım. Kim dönüp bakarsa baksın.",
+        "b": "Gözlerimi kapatır, bitmesini beklerim.",
+        "c": "Bu bir oyun. Köpek gerçek değil.",
+        "d": "Ötekilere bakarım. Onlar ne yapıyor?"
       }
     },
     "q8": {
@@ -286,7 +288,13 @@
         "Sabah. Mutfak camına bir şey çarpıyor.",
         "Pervazda bir serçe yatıyor. Hâlâ nefes alıyor."
       ],
-      "prompt": "Gözü açık. Sana bakıyor."
+      "prompt": "Gözü açık. Sana bakıyor.",
+      "options": {
+        "a": "Kıpırdayana kadar avucumda tutarım.",
+        "b": "Bakamam. Perdeyi çekerim.",
+        "c": "Bir kutuya koyar, veteriner ararım.",
+        "d": "Kalkacak mı diye beklerim."
+      }
     },
     "q9": {
       "short": "Sesli mesaj",
@@ -294,7 +302,13 @@
         "Telefonunda eski bir mesaj duruyor. Annen, paltonu almayı unutma diyor.",
         "Geçen kış öldü."
       ],
-      "prompt": "Telefon soruyor: sakla ya da sil?"
+      "prompt": "Telefon soruyor: sakla ya da sil?",
+      "options": {
+        "a": "Sakla. Hiç açmam. Ama dursun.",
+        "b": "Sil. Zaten ezbere biliyorum.",
+        "c": "Sakla. Yer var nasılsa.",
+        "d": "Bir kez daha dinlerim. Sonra karar veririm."
+      }
     },
     "q10": {
       "short": "Asansör",
@@ -302,7 +316,13 @@
         "Asansör iki kat arasında duruyor. Işık sönüyor.",
         "Yanında küçük bir kız var. Yalnız."
       ],
-      "prompt": "Sormadan elini tutuyor."
+      "prompt": "Sormadan elini tutuyor.",
+      "options": {
+        "a": "Tutarım. Benimki de titriyor.",
+        "b": "Yardım yolda, derim.",
+        "c": "Öbür elimle alarma basarım.",
+        "d": "Elimi çekerim. Onu tanımıyorum."
+      }
     },
     "q11": {
       "short": "Kürk",
@@ -310,20 +330,355 @@
         "Bir arkadaşın sana kürk bir palto ödünç veriyor. Gerçek kürk.",
         "Yakasının içine biri bir isim işlemiş: hayvanın adı."
       ],
-      "prompt": "Dışarıda kar yağıyor."
+      "prompt": "Dışarıda kar yağıyor.",
+      "options": {
+        "a": "Giyerim. Bir elim hep o ismin üstünde durur.",
+        "b": "Üşümeyi tercih ederim.",
+        "c": "Ne hayvanı olduğunu sorarım.",
+        "d": "Giyerim. Hayvanın artık ihtiyacı yok."
+      }
     },
     "q12": {
       "short": "Fincan",
       "lines": [
         "Beyaz bir masada beyaz bir fincan."
       ],
-      "prompt": "Anlat onu."
+      "prompt": "Anlat onu.",
+      "options": {
+        "a": "Beyaz. Altında bir gölge var.",
+        "b": "Biri onu orada unutmuş.",
+        "c": "Fincan işte. Başka ne olacak?",
+        "d": "İçinde bir şey var mı?"
+      }
+    },
+    "q13": {
+      "short": "Durak",
+      "lines": [
+        "Yağmur yağıyor. Otobüs durağında bir köpek oturuyor.",
+        "Gelen her otobüsün kapısına bakıyor, sonra yine oturuyor."
+      ],
+      "prompt": "Senin otobüsün geldi.",
+      "options": {
+        "a": "Binerim. Köşeyi dönene kadar ona bakarım.",
+        "b": "Benimki gitsin. Onunla beklerim.",
+        "c": "Barınağı ararım. Bunun için varlar.",
+        "d": "Bunu her gün yapıyordur. Bir şey olmaz."
+      }
+    },
+    "q14": {
+      "short": "Akvaryum",
+      "lines": [
+        "Lokantada bir akvaryum var. İçinde tek bir balık.",
+        "Burnunu durmadan camın aynı noktasına vuruyor."
+      ],
+      "prompt": "Garson siparişini bekliyor.",
+      "options": {
+        "a": "Başka masa isterim. Seyredemem.",
+        "b": "Ne zamandır orada olduğunu sorarım.",
+        "c": "Utanmaları gerektiğini söylerim.",
+        "d": "Siparişimi veririm. Balıklar bir şey hatırlamaz."
+      }
+    },
+    "q15": {
+      "short": "Yuva",
+      "lines": [
+        "Sokağındaki son ağacı kesiyorlar.",
+        "İşçi dalların arasında bir yuva görüyor. Dönüp sana bakıyor."
+      ],
+      "prompt": "Sana soruyor: devam edeyim mi?",
+      "options": {
+        "a": "Hayır. Ben buradayken olmaz.",
+        "b": "İçinde bir şey var mı?",
+        "c": "Neden bana soruyorsun?",
+        "d": "Doğa her zaman önce gelmeli."
+      }
+    },
+    "q16": {
+      "short": "Fare",
+      "lines": [
+        "Gece mutfaktan bir tıkırtı geliyor.",
+        "Yapışkanlı tuzağa bir fare basmış. Canlı. Seni görünce kıpırdamayı bırakıyor."
+      ],
+      "prompt": "O tuzağı sen kurmuştun.",
+      "options": {
+        "a": "Işığı kapatırım. O gece uyuyamam.",
+        "b": "Yağ sürüp kurtarırım. Bir saat sürer.",
+        "c": "Çabucak bitiririm. Kimseye anlatmam.",
+        "d": "Tuzak işe yaramış. Bunun için kurdum."
+      }
+    },
+    "q17": {
+      "short": "Piyano",
+      "lines": [
+        "Eski bir piyano satın alıyorsun. Tuşları fildişi.",
+        "Satıcı gururla ekliyor: hepsi aynı hayvandan."
+      ],
+      "prompt": "Senden bir şey çalmanı istiyor.",
+      "options": {
+        "a": "Ağır bir şey çalarım. Öyle gerekiyormuş gibi.",
+        "b": "Dokunmam. Teşekkür eder, giderim.",
+        "c": "Akordu bozulmuş mu diye bakarım.",
+        "d": "Fildişi her yerde yasaklanmalı, derim."
+      }
+    },
+    "q18": {
+      "short": "Tavşanlar",
+      "lines": [
+        "Bir ilaç şirketinin bekleme odasındasın. İlaçları işe yarıyor. Seni iyileştirdi.",
+        "Duvarda bir levha var: dört bin tavşana teşekkürlerimizle."
+      ],
+      "prompt": "Yeni ilacın hazır.",
+      "options": {
+        "a": "Alırım. Çıkarken levhayı bir daha okurum.",
+        "b": "Hasta kalmayı tercih ederdim.",
+        "c": "Tavşanlar levha okuyamaz.",
+        "d": "Sayı güncel mi, diye sorarım."
+      }
+    },
+    "q19": {
+      "short": "Tavus kuşu",
+      "lines": [
+        "Bir mağazanın vitrininde canlı bir tavus kuşu duruyor. Ayağında altın bir zincir var.",
+        "İndirim haftası. Herkes fotoğraf çekiyor."
+      ],
+      "prompt": "Kuş kuyruğunu açıyor.",
+      "options": {
+        "a": "Bakarım. Sonra baktığıma utanırım.",
+        "b": "İçeri girer, müdürü sorarım.",
+        "c": "Ben de fotoğrafını çekerim.",
+        "d": "Gerçek mi diye bakarım."
+      }
+    },
+    "q20": {
+      "short": "Bebek",
+      "lines": [
+        "Küçük bir kız oyuncak bebeğini sana uzatıyor. Bozuldu, diyor.",
+        "Bebeğin bir kolu yok. Kol, kızın öbür elinde."
+      ],
+      "prompt": "Onu tamir edebileceğini sanıyor.",
+      "options": {
+        "a": "Ne oldu, diye sorarım. Zaten biliyorum.",
+        "b": "Yere oturur, işe koyulurum.",
+        "c": "Onun canı yanmaz, derim.",
+        "d": "Yenisini almaya söz veririm."
+      }
+    },
+    "q21": {
+      "short": "Hamster",
+      "lines": [
+        "Dört yaşındaki yeğenin hamsterini soruyor. Hamster bu sabah öldü.",
+        "Onu çöpe attın bile."
+      ],
+      "prompt": "Kafesi neden boş, diye soruyor.",
+      "options": {
+        "a": "Kaçtı derim. Yüzüne bakamam.",
+        "b": "Gerçeği söyler, yanında kalırım.",
+        "c": "Aynısını alırım. Fark etmez.",
+        "d": "Her canlının öldüğünü açıklarım."
+      }
+    },
+    "q22": {
+      "short": "Yan daire",
+      "lines": [
+        "Yan dairede bir bebek ağlıyor. Saatlerdir ağlıyor.",
+        "Sonra birden susuyor."
+      ],
+      "prompt": "Kulağını duvara dayıyorsun.",
+      "options": {
+        "a": "Gidip kapıyı çalarım. Bir bahane bulurum.",
+        "b": "Nihayet. Yatar uyurum.",
+        "c": "Bir ses duyana kadar nefesimi tutarım.",
+        "d": "Sabah yetkililere haber veririm."
+      }
+    },
+    "q23": {
+      "short": "Resim",
+      "lines": [
+        "Kızın okulda ailesinin resmini yapmış. Öğretmeni duvara asmış.",
+        "Resimde sen yoksun."
+      ],
+      "prompt": "Öğretmen sana bakıyor.",
+      "options": {
+        "a": "Gülerim. İçten bir gülüş değil.",
+        "b": "O gece ona sorarım, usulca.",
+        "c": "Daha erken gelmeye vaktim olmadı, derim.",
+        "d": "Renkleri çok iyi kullanmış, derim."
+      }
+    },
+    "q24": {
+      "short": "Gece treni",
+      "lines": [
+        "Gece treni. Karşında oturan adam hiç ses çıkarmadan ağlıyor.",
+        "Vagonda ikinizden başka kimse yok."
+      ],
+      "prompt": "Başını kaldırıp sana bakıyor.",
+      "options": {
+        "a": "Pencereden dışarı bakarım. O da bakar.",
+        "b": "İyi misiniz, diye sorarım.",
+        "c": "Bir sonraki durakta inerim.",
+        "d": "Başına ne geldiğini tahmin etmeye çalışırım."
+      }
+    },
+    "q25": {
+      "short": "Bozuk para",
+      "lines": [
+        "Bir kadın yağmurda düşürdüğü bozuk paraları topluyor. Elleri titriyor.",
+        "İnsanlar üstünden atlayıp geçiyor."
+      ],
+      "prompt": "Paralardan biri ayağının dibine yuvarlanıyor.",
+      "options": {
+        "a": "Geri veririm. Ne diyeceğimi bilemem.",
+        "b": "Diz çöker, toplamasına yardım ederim.",
+        "c": "Kaçmasın diye ayağımla üstüne basarım.",
+        "d": "Bana geldiğini görmemiştir umarım."
+      }
+    },
+    "q26": {
+      "short": "Pencere",
+      "lines": [
+        "Karşı binada yangın var. Dördüncü katta biri perdeyi açıyor.",
+        "El sallıyor. Yardım mı istiyor, selam mı veriyor, belli değil."
+      ],
+      "prompt": "Sen de elini kaldırıyorsun.",
+      "options": {
+        "a": "Biri yetişene kadar el sallarım.",
+        "b": "Sakin olması için bağırırım.",
+        "c": "İtfaiyeye söylemek için katları sayarım.",
+        "d": "Elimi indiririm. Keşke bakmasaydım."
+      }
+    },
+    "q27": {
+      "short": "Sıra",
+      "lines": [
+        "Hastane koridorunda saatlerdir bekliyorsun. Sıra sonunda sana geliyor.",
+        "Arkandaki yaşlı adam numarasını avucunda buruşturuyor. Hiç sesi çıkmıyor."
+      ],
+      "prompt": "Hemşire senin numaranı okuyor.",
+      "options": {
+        "a": "Numaramı ona veririm.",
+        "b": "Girerim. Aklım hep onda kalır.",
+        "c": "Girerim. Ben de bekledim.",
+        "d": "Hemşireye önce yaşlıları almalarını söylerim."
+      }
+    },
+    "q28": {
+      "short": "Mektup",
+      "lines": [
+        "Posta kutuna yanlışlıkla bir mektup bırakılmış. Zarfı açık.",
+        "İlk satırını görüyorsun: Bunu yüzüne söyleyemedim."
+      ],
+      "prompt": "Adres bir üst kat.",
+      "options": {
+        "a": "Devamını okurum. Sonra pişman olurum.",
+        "b": "Yukarı çıkar, kapının açılmasını beklerim.",
+        "c": "Zarfı kapatır, doğru kutuya koyarım.",
+        "d": "Kapının altından atar, hızla uzaklaşırım."
+      }
+    },
+    "q29": {
+      "short": "Temizlikçi",
+      "lines": [
+        "Bir temizlik robotu merdivende devrilmiş. Tekerlekleri boşa dönüyor.",
+        "Durmadan aynı şeyi söylüyor: Rahatsız ettiğim için özür dilerim."
+      ],
+      "prompt": "Kimse ona bakmıyor.",
+      "options": {
+        "a": "Kaldırırım. Yaparken kendimi aptal gibi hissederim.",
+        "b": "Kapatırım. Bu da bir çeşit yardım.",
+        "c": "Özür dilediği yok. O bir kayıt.",
+        "d": "Üstünden atlarım. Bütün gün sesi kulağımda kalır."
+      }
+    },
+    "q30": {
+      "short": "Tabak",
+      "lines": [
+        "Akşam yemeği. Sofrayı kurarken bir tabak fazla koyuyorsun.",
+        "O sandalyede bir yıldır kimse oturmuyor."
+      ],
+      "prompt": "Herkes tabağa bakıyor.",
+      "options": {
+        "a": "Orada bırakırım. Kimse bir şey demez.",
+        "b": "Kaldırır, yanlış saymışım derim.",
+        "c": "Kim aç, diye sorarım.",
+        "d": "Yas zaman alır, derim."
+      }
+    },
+    "q31": {
+      "short": "Atkı",
+      "lines": [
+        "Dolabın dibinde bir atkı duruyor. Onu takan kişi artık yok.",
+        "Kokusu hâlâ üstünde. Her yıl biraz daha az."
+      ],
+      "prompt": "Taşınıyorsun. Kutular doldu.",
+      "options": {
+        "a": "Boynuma takarım. O zaman kutuya gerek kalmaz.",
+        "b": "Üşüyen birine veririm.",
+        "c": "Dolabı kapatır, orada bırakırım.",
+        "d": "Önce yıkarım. Sonra kutuya koyarım."
+      }
+    },
+    "q32": {
+      "short": "Ev",
+      "lines": [
+        "Rüyanda bir ev görüyorsun. Merdivenini, kapı kolunu, kokusunu biliyorsun.",
+        "Uyanınca fark ediyorsun: orada hiç yaşamadın."
+      ],
+      "prompt": "Ama o evi özlüyorsun.",
+      "options": {
+        "a": "Gözlerimi açmam. Geri dönmeye çalışırım.",
+        "b": "Hatırladığım her şeyi yazarım.",
+        "c": "Bir yerde görmüşümdür.",
+        "d": "Anneme sorarım, belki o bilir."
+      }
+    },
+    "q33": {
+      "short": "Yanlış numara",
+      "lines": [
+        "Telefon çalıyor. Yaşlı bir kadın sana oğlunun adıyla sesleniyor.",
+        "Yanlış numara. Ama sesi öyle sevinçli ki."
+      ],
+      "prompt": "Soruyor: neden hiç aramıyorsun?",
+      "options": {
+        "a": "Özür dilerim. Daha sık ararım, derim.",
+        "b": "Yanlış numara olduğunu kibarca söylerim.",
+        "c": "Kapatırım. Kalbim küt küt atar.",
+        "d": "Hangi numarayı çevirdiğini sorarım."
+      }
+    },
+    "q34": {
+      "short": "Merdiven",
+      "lines": [
+        "Bir merdivenin basamaklarını sayıyorsun.",
+        "On dört."
+      ],
+      "prompt": "Bir daha say.",
+      "options": {
+        "a": "On dört.",
+        "b": "On üç. Hayır. On dört.",
+        "c": "Zaten saydım.",
+        "d": "Neden on dört?"
+      }
+    },
+    "q35": {
+      "short": "Gri",
+      "lines": [
+        "Boş bir duvar. Gri."
+      ],
+      "prompt": "Nasıl bir gri?",
+      "options": {
+        "a": "Yağmur gibi.",
+        "b": "Gri işte.",
+        "c": "Sol tarafı biraz daha sıcak.",
+        "d": "Birini ötekinden ayıramam."
+      }
     }
   },
   "pairs": {
     "hayvan-aci": "Çaresiz bir hayvan",
     "hayvan-kullanim": "Hayvanın nesneye dönüşmesi",
-    "cocukluk": "Çocuk ve masumiyet"
+    "cocukluk": "Çocuk ve masumiyet",
+    "yabanci": "Başkasının derdi",
+    "kayip": "Artık olmayan bir şey"
   },
   "end": {
     "again": "Tekrar otur"
@@ -459,6 +814,8 @@
       "aile": "aile",
       "beden": "beden",
       "ani": "anı",
+      "insan": "insan",
+      "makine": "makine",
       "notr": "boş soru"
     },
     "pressLine": "Bir daha söyle. Yavaşça.",
@@ -501,7 +858,30 @@
           "q9": "Saklarım. Her kış yeniden dinlerim.",
           "q10": "Sıkıca tutarım. Az kaldı derim.",
           "q11": "Giyemem. İçinde bir isim varken olmaz.",
-          "q12": "Beyaz. Belki biraz da yalnız."
+          "q12": "Beyaz. Belki biraz da yalnız.",
+          "q13": "Otobüsü kaçırırım. Onunla beklerim.",
+          "q14": "İştahım kaçar. Ona daha geniş bir yer bulmalarını isterim.",
+          "q15": "Hayır. Lütfen durun. Önce uçmayı öğrensinler.",
+          "q16": "Kurtarırım. Yağ sürerim, yavaşça.",
+          "q17": "Tuşlara dokunamam. Özür diler, giderim.",
+          "q18": "Alırım. Her birine minnet duyarım.",
+          "q19": "Bu kadar güzel bir şey zincire vurulmamalı.",
+          "q20": "Onunla birlikte tamir ederim. Yan yana.",
+          "q21": "Ona gerçeği söylerim. Ağlarken sarılırım.",
+          "q22": "Kapılarını çalarım. Bir ihtiyaçları var mı, sorarım.",
+          "q23": "Çok güzel olmuş derim. Eve daha erken gelmeye çalışırım.",
+          "q24": "Yanına otururum. Bir şey söylemem.",
+          "q25": "Yağmurda diz çöker, ona yardım ederim.",
+          "q26": "Onu gördüğümü anlayana kadar el sallarım.",
+          "q27": "Sıramı ona veririm. Acelem yok.",
+          "q28": "Tek kelime daha okumadan yukarı çıkarırım.",
+          "q29": "Kaldırırım onu. Özür dilemiş sonuçta.",
+          "q30": "Orada bırakırım. Ona her zaman yer var.",
+          "q31": "Benimle gelir. Kutuda değil, elimde.",
+          "q32": "Belki biri orada mutluydu. Öyle olsun isterim.",
+          "q33": "İstediği kadar konuşurum onunla.",
+          "q34": "On dört. Yine sayarım, sorun değil.",
+          "q35": "Yumuşak bir gri. Sabahın ilk saatleri gibi."
         },
         "press": [
           "Ne yapacağımı söyledim. Neden yine soruyorsunuz?",
@@ -530,7 +910,30 @@
           "q9": "Hiçbir şeye basmam. Kendi kendine bitsin.",
           "q10": "Tutsun. Elim boş zaten.",
           "q11": "Biri ona isim vermiş, sonra da giymiş. İnsan işte.",
-          "q12": "Fincan."
+          "q12": "Fincan.",
+          "q13": "Köpek bekler. Ben de beklerim. Başımla selam veririm.",
+          "q14": "Çorba söylerim.",
+          "q15": "Mevsimi geçti. O yuva boştur. Devam et.",
+          "q16": "Dışarı salarım. Salıya kalmaz döner.",
+          "q17": "Çalmayı bilmem. Kapağını kapatırım.",
+          "q18": "Ben günde iki kere alıyorum. Bedelini kim ödemiş, hiç sormadım.",
+          "q19": "Ben gece çalışıyorum. Onu uyurken gördüm. Daha küçük duruyor.",
+          "q20": "Yapıştırıcı. On dakika. Elim o kadarına yeter.",
+          "q21": "Söylerim. Çocuklar zaten bilir.",
+          "q22": "Bebek dediğin susar. Belki biraz daha dinlerim.",
+          "q23": "Haklı kız. Hep gece çalıştım.",
+          "q24": "Bırakırım ağlasın. Tren bunun için iyi yerdir.",
+          "q25": "Belim tutmuyor. Şemsiyeyi tutarım.",
+          "q26": "Haber veririm. Sonra bitene kadar orada dikilirim.",
+          "q27": "Girerim. Ben de yaşlıyım.",
+          "q28": "Yerine koyarım. Ben bir şey görmedim.",
+          "q29": "Ayağımla düzeltirim. O merdiven beni de düşürüyor.",
+          "q30": "Ondan yerim. Tabak tabaktır.",
+          "q31": "Bir tane saklamıştım. Güveler yedi.",
+          "q32": "İlaçlar yapıyor onu. Özlemeye alışıyorsun.",
+          "q33": "İşim vardı derim. Oğlu da öyle derdi.",
+          "q34": "On dört. Her gece çıkıyorum.",
+          "q35": "Gri."
         },
         "press": [
           "Cevap aynı. Yorgunum, aptal değil.",
@@ -559,7 +962,30 @@
           "q9": "Sil. Hayır. Dur. Değiştirebilir miyim?",
           "q10": "Onu kaybedeni ararım. Başım belaya girmesin.",
           "q11": "Sıcak tutuyor mu? Giyerim o zaman.",
-          "q12": "Bu bir tuzak mı? Fincan işte. Boş."
+          "q12": "Bu bir tuzak mı? Fincan işte. Boş.",
+          "q13": "Binerim. Yeterince otobüs kaçırdım.",
+          "q14": "Ben öyle yerlerde yemek yemem.",
+          "q15": "Neden ben karar veriyorum? Başkasına sorun!",
+          "q16": "Ben tuzak falan kurmadım.",
+          "q17": "Kaça veriyor? Taşınacaksa ben taşırım.",
+          "q18": "Dört bin mi? Siz de bana ne hissettiğimi mi soruyorsunuz?",
+          "q19": "Zincir gerçek altın mı?",
+          "q20": "Ben kırmadım. O kırmış.",
+          "q21": "Kaçtı derim. Kaçarlar bazen.",
+          "q22": "Karışmam. Burada kapı çalarsan önce kim olduğunu sorarlar.",
+          "q23": "Kızım yok benim. Bu kimliğimle mi ilgili?",
+          "q24": "Vagon değiştiririm. Gece kimsenin yüzüne bakılmaz.",
+          "q25": "Geri veririm. Ben hırsız değilim.",
+          "q26": "Kaçarım. Yok, önce birini ararım. Sonra kaçarım.",
+          "q27": "Üç saattir bekliyorum. Sıra bende.",
+          "q28": "Ben mektup taşırım. Okumam.",
+          "q29": "Ben devirdim derler. Dokunmadım bile.",
+          "q30": "Kim eksik? Neden herkes bana bakıyor?",
+          "q31": "Kalsın. Taşıyabildiğini alırsın.",
+          "q32": "Nerede yaşadığımı biliyorum. Bakabilirsiniz.",
+          "q33": "Kapatırım. Numaramı nereden bulmuş?",
+          "q34": "On dört. Yanlış mı?",
+          "q35": "Nasıl ne demek? Gri işte!"
         },
         "press": [
           "Yeter. Söyledim ya!",

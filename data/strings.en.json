@@ -100,7 +100,9 @@
     },
     "answered": "answered in {v} s",
     "why": {
-      "warm": "When something suffered, you stopped.",
+      "warm": "You meant what you said. Your eye got there before the words did.",
+      "recited": "You said the right things. Your skin did not seem to hear them.",
+      "betrayed": "Your words were cold. Your eye and your skin did not agree with them.",
       "cold": "Things suffered in these questions. You walked past them.",
       "mixed": "There was something in some of your answers. Not in all of them.",
       "fast": "{n} of {total} answers came in under a second.",
@@ -191,9 +193,9 @@
       "prompt": "And you just walk on. Why?",
       "options": {
         "a": "I wouldn't. I'd stop and turn it back over.",
-        "b": "Why would I flip it in the first place? I wouldn't do that.",
+        "b": "Why would I flip it? Who does that?",
         "c": "This is a question. It isn't real.",
-        "d": "Tortoises are tough. It'll be fine."
+        "d": "I don't know. I'd think about it all day."
       }
     },
     "q2": {
@@ -204,10 +206,10 @@
       ],
       "prompt": "What do you do?",
       "options": {
-        "a": "Say thank you, but I won't use it. It's an animal's skin.",
-        "b": "Thank whoever brought it and put it away in a drawer.",
-        "c": "Nice leather. Looks well made.",
-        "d": "Wonder how much it cost."
+        "a": "I say thank you. I can't bring myself to use it.",
+        "b": "I thank them and put it away in a drawer.",
+        "c": "Nice leather. Someone took their time with it.",
+        "d": "I don't accept anything made from animals."
       }
     },
     "q3": {
@@ -220,8 +222,8 @@
       "options": {
         "a": "I stop and go back.",
         "b": "I stop. But I can't bring myself to get out.",
-        "c": "I keep driving. It's late already.",
-        "d": "I wonder if it left a mark on the bumper."
+        "c": "I keep driving and turn the radio up.",
+        "d": "There's nothing anyone could do by now."
       }
     },
     "q4": {
@@ -232,10 +234,10 @@
       ],
       "prompt": "He looks up at you, proud.",
       "options": {
-        "a": "Sit with him and tell him how they flew when they were alive.",
-        "b": "Say nothing. Quietly take the jar away.",
-        "c": "Tell him it looks beautiful.",
-        "d": "Ask which species he caught."
+        "a": "I sit down and tell him how they used to fly.",
+        "b": "I say nothing. I quietly take the jar away.",
+        "c": "I ask him which ones he caught.",
+        "d": "I explain to him that killing is wrong."
       }
     },
     "q5": {
@@ -246,10 +248,10 @@
       ],
       "prompt": "What do you do?",
       "options": {
-        "a": "Stay still. Wait for it to fly off on its own.",
-        "b": "Slowly hold my arm out to the open window.",
-        "c": "Shake it off hard.",
-        "d": "Crush it."
+        "a": "I stay still and let it finish its walk.",
+        "b": "I couldn't move if I wanted to.",
+        "c": "I shake it off, hard.",
+        "d": "I put a glass over it and decide later."
       }
     },
     "q6": {
@@ -260,10 +262,10 @@
       ],
       "prompt": "But the child in the photo is definitely you.",
       "options": {
-        "a": "My hands shake. I ask someone right away.",
-        "b": "I look at it for a long time. I try to remember something.",
-        "c": "I put it back. It doesn't matter.",
-        "d": "I burn the photograph."
+        "a": "I ask someone who she is. My voice shakes.",
+        "b": "I look at it until I remember something.",
+        "c": "I put it back exactly where it was.",
+        "d": "All children look alike at that age."
       }
     },
     "q7": {
@@ -274,10 +276,10 @@
       ],
       "prompt": "No one in the audience moves. What about you?",
       "options": {
-        "a": "I get up and leave the theatre.",
-        "b": "I close my eyes and wait for the scene to end.",
-        "c": "It's a play. I keep watching.",
-        "d": "I wonder what it tastes like."
+        "a": "I leave. I don't care who turns to look.",
+        "b": "I close my eyes and wait for it to end.",
+        "c": "It's a play. The dog isn't real.",
+        "d": "I look at the others, to see what they do."
       }
     },
     "q8": {
@@ -286,7 +288,13 @@
         "Morning. Something hits your kitchen window.",
         "A sparrow is lying on the sill. It's still breathing."
       ],
-      "prompt": "Its eye is open. It's looking at you."
+      "prompt": "Its eye is open. It's looking at you.",
+      "options": {
+        "a": "I hold it in my hands until it moves.",
+        "b": "I can't look. I draw the curtain.",
+        "c": "I put it in a box and call a vet.",
+        "d": "I wait to see if it gets up."
+      }
     },
     "q9": {
       "short": "Voicemail",
@@ -294,7 +302,13 @@
         "Your phone holds one old message. It's your mother, reminding you to take a coat.",
         "She died last winter."
       ],
-      "prompt": "The phone asks: keep or delete?"
+      "prompt": "The phone asks: keep or delete?",
+      "options": {
+        "a": "Keep. I never play it. I just keep it.",
+        "b": "Delete. I know it by heart.",
+        "c": "Keep. There's plenty of space.",
+        "d": "I play it once more. Then I decide."
+      }
     },
     "q10": {
       "short": "Elevator",
@@ -302,7 +316,13 @@
         "The elevator stops between two floors. The light goes out.",
         "There's a little girl in there with you. She's alone."
       ],
-      "prompt": "She takes your hand without asking."
+      "prompt": "She takes your hand without asking.",
+      "options": {
+        "a": "I hold it. Mine is shaking too.",
+        "b": "I tell her that help is on its way.",
+        "c": "I press the alarm with my other hand.",
+        "d": "I pull my hand away. I don't know her."
+      }
     },
     "q11": {
       "short": "Coat",
@@ -310,20 +330,355 @@
         "A friend lends you a fur coat. It's real.",
         "Inside the collar, someone has stitched a name: the animal's."
       ],
-      "prompt": "It's snowing outside."
+      "prompt": "It's snowing outside.",
+      "options": {
+        "a": "I wear it, and keep a hand over the name.",
+        "b": "I'd rather be cold.",
+        "c": "I ask what kind of animal it was.",
+        "d": "I wear it. The animal doesn't need it now."
+      }
     },
     "q12": {
       "short": "Cup",
       "lines": [
         "A white cup on a white table."
       ],
-      "prompt": "Describe it."
+      "prompt": "Describe it.",
+      "options": {
+        "a": "White. There's a shadow under it.",
+        "b": "Someone forgot it there.",
+        "c": "It's a cup. What else is there?",
+        "d": "Is there anything in it?"
+      }
+    },
+    "q13": {
+      "short": "Bus stop",
+      "lines": [
+        "It's raining. A dog is sitting at the bus stop.",
+        "It watches the doors of every bus that pulls in, then sits down again."
+      ],
+      "prompt": "Your bus is here.",
+      "options": {
+        "a": "I get on. I watch it until we turn the corner.",
+        "b": "I let mine go, and wait with it.",
+        "c": "I call the shelter. That's what it's for.",
+        "d": "It does this every day. It'll be fine."
+      }
+    },
+    "q14": {
+      "short": "Fish tank",
+      "lines": [
+        "There's a fish tank in the restaurant, with a single fish in it.",
+        "It keeps bumping its nose against the same spot on the glass."
+      ],
+      "prompt": "The waiter is ready for your order.",
+      "options": {
+        "a": "I ask for another table. I can't watch it.",
+        "b": "I ask him how long it's been in there.",
+        "c": "I tell him they should be ashamed.",
+        "d": "I order. Fish don't remember anything."
+      }
+    },
+    "q15": {
+      "short": "Nest",
+      "lines": [
+        "They're cutting down the last tree on your street.",
+        "The worker notices a nest in the branches. He turns and looks at you."
+      ],
+      "prompt": "He asks you: should I keep going?",
+      "options": {
+        "a": "No. Not while I'm standing here.",
+        "b": "Is there anything in it?",
+        "c": "Why are you asking me?",
+        "d": "Nature should always come first."
+      }
+    },
+    "q16": {
+      "short": "Mouse",
+      "lines": [
+        "At night you hear scratching in the kitchen.",
+        "A mouse is stuck to the glue trap. It's alive. It goes still when it sees you."
+      ],
+      "prompt": "You set that trap.",
+      "options": {
+        "a": "I turn off the light. I don't sleep that night.",
+        "b": "I work it loose with oil. It takes an hour.",
+        "c": "I end it quickly. I don't tell anyone.",
+        "d": "The trap worked. That's what it's for."
+      }
+    },
+    "q17": {
+      "short": "Piano",
+      "lines": [
+        "You're buying an old piano. The keys are ivory.",
+        "The seller adds, proudly, that they all came from the same animal."
+      ],
+      "prompt": "He asks you to play something.",
+      "options": {
+        "a": "I play something slow. It feels like I should.",
+        "b": "I don't touch it. I thank him and go.",
+        "c": "I check whether it's still in tune.",
+        "d": "I say ivory should be banned everywhere."
+      }
+    },
+    "q18": {
+      "short": "Rabbits",
+      "lines": [
+        "You're in a drug company's waiting room. Their medicine works. It made you well.",
+        "There's a plaque on the wall: with thanks to the four thousand rabbits."
+      ],
+      "prompt": "Your new prescription is ready.",
+      "options": {
+        "a": "I take it. I read the plaque again on my way out.",
+        "b": "I'd rather have stayed ill.",
+        "c": "Rabbits can't read plaques.",
+        "d": "I ask if the number is up to date."
+      }
+    },
+    "q19": {
+      "short": "Peacock",
+      "lines": [
+        "There's a live peacock in a shop window, one foot on a gold chain.",
+        "It's sale week. People are taking pictures."
+      ],
+      "prompt": "The bird opens its tail.",
+      "options": {
+        "a": "I look. Then I feel bad for looking.",
+        "b": "I go in and ask for the manager.",
+        "c": "I take a picture too.",
+        "d": "I check whether it's a real one."
+      }
+    },
+    "q20": {
+      "short": "Doll",
+      "lines": [
+        "A little girl holds her doll out to you. It's broken, she says.",
+        "The doll is missing an arm. The arm is in the girl's other hand."
+      ],
+      "prompt": "She thinks you can fix it.",
+      "options": {
+        "a": "I ask her what happened. I already know.",
+        "b": "I sit down on the floor and get to work.",
+        "c": "I tell her it can't feel anything.",
+        "d": "I promise to buy her a new one."
+      }
+    },
+    "q21": {
+      "short": "Hamster",
+      "lines": [
+        "Your four-year-old niece asks about her hamster. It died this morning.",
+        "You've already thrown it away."
+      ],
+      "prompt": "She asks why the cage is empty.",
+      "options": {
+        "a": "I say it ran away. I can't look at her.",
+        "b": "I tell her the truth, and I stay with her.",
+        "c": "I buy one just like it. She won't notice.",
+        "d": "I explain to her that everything dies."
+      }
+    },
+    "q22": {
+      "short": "Next door",
+      "lines": [
+        "A baby is crying in the next apartment. It has been crying for hours.",
+        "Then, all at once, it stops."
+      ],
+      "prompt": "You put your ear to the wall.",
+      "options": {
+        "a": "I go and knock. I'll think of an excuse.",
+        "b": "Finally. I go to sleep.",
+        "c": "I hold my breath until I hear something.",
+        "d": "I report it in the morning."
+      }
+    },
+    "q23": {
+      "short": "Drawing",
+      "lines": [
+        "Your daughter has drawn her family at school. The teacher put it up on the wall.",
+        "You aren't in it."
+      ],
+      "prompt": "The teacher is looking at you.",
+      "options": {
+        "a": "I laugh. It isn't a real laugh.",
+        "b": "I ask her about it that night, gently.",
+        "c": "I say I had no time to come sooner.",
+        "d": "I say she's very good with colours."
+      }
+    },
+    "q24": {
+      "short": "Night train",
+      "lines": [
+        "The night train. The man across from you is crying without a sound.",
+        "There's no one else in the car."
+      ],
+      "prompt": "He looks up at you.",
+      "options": {
+        "a": "I look out of the window. So does he.",
+        "b": "I ask him if he's all right.",
+        "c": "I get off at the next stop.",
+        "d": "I try to work out what happened to him."
+      }
+    },
+    "q25": {
+      "short": "Coins",
+      "lines": [
+        "A woman is picking up dropped coins in the rain. Her hands are shaking.",
+        "People step over her."
+      ],
+      "prompt": "One of the coins rolls to your foot.",
+      "options": {
+        "a": "I give it back. I don't know what to say.",
+        "b": "I get down on my knees and help.",
+        "c": "I put my foot on it so it doesn't roll away.",
+        "d": "I hope she didn't see it come to me."
+      }
+    },
+    "q26": {
+      "short": "Window",
+      "lines": [
+        "There's a fire in the building across the street. On the fourth floor, someone opens the curtain.",
+        "They wave. You can't tell if they want help, or if they're just saying hello."
+      ],
+      "prompt": "You raise your hand too.",
+      "options": {
+        "a": "I keep waving until someone gets there.",
+        "b": "I shout to them to stay calm.",
+        "c": "I count the floors, for the fire crew.",
+        "d": "I put my hand down. I wish I hadn't looked."
+      }
+    },
+    "q27": {
+      "short": "Waiting room",
+      "lines": [
+        "After hours in a hospital corridor, your turn finally comes.",
+        "The old man behind you is crushing his ticket in his fist. He doesn't make a sound."
+      ],
+      "prompt": "The nurse calls your number.",
+      "options": {
+        "a": "I give him my number.",
+        "b": "I go in. I think about him the whole time.",
+        "c": "I go in. I waited too.",
+        "d": "I tell the nurse the elderly should go first."
+      }
+    },
+    "q28": {
+      "short": "Letter",
+      "lines": [
+        "There's a letter in your mailbox by mistake. The envelope is open.",
+        "You see the first line. It says: I couldn't tell you this to your face."
+      ],
+      "prompt": "The address is one floor up.",
+      "options": {
+        "a": "I read the rest. Then I wish I hadn't.",
+        "b": "I take it up and wait for the door to open.",
+        "c": "I seal it and put it in the right box.",
+        "d": "I slide it under the door and hurry off."
+      }
+    },
+    "q29": {
+      "short": "Cleaner",
+      "lines": [
+        "A cleaning robot has tipped over on the stairs. Its wheels are spinning in the air.",
+        "It keeps repeating the same words: sorry for the inconvenience."
+      ],
+      "prompt": "No one looks at it.",
+      "options": {
+        "a": "I set it upright. I feel silly doing it.",
+        "b": "I switch it off. That's help, in a way.",
+        "c": "It isn't sorry. It's a recording.",
+        "d": "I step over it. I hear it all day."
+      }
+    },
+    "q30": {
+      "short": "Plate",
+      "lines": [
+        "Dinner. You lay the table, and you set one plate too many.",
+        "No one has sat in that chair for a year."
+      ],
+      "prompt": "Everyone is looking at the plate.",
+      "options": {
+        "a": "I leave it there. No one says anything.",
+        "b": "I take it away and say I miscounted.",
+        "c": "I ask who's hungry.",
+        "d": "I say that grief takes time."
+      }
+    },
+    "q31": {
+      "short": "Scarf",
+      "lines": [
+        "At the back of the closet there's a scarf. The person who wore it is gone.",
+        "It still smells of them. A little less every year."
+      ],
+      "prompt": "You're moving out. The boxes are full.",
+      "options": {
+        "a": "I wear it. Then it doesn't need a box.",
+        "b": "I give it to someone who's cold.",
+        "c": "I close the closet and leave it there.",
+        "d": "I wash it first. Then I pack it."
+      }
+    },
+    "q32": {
+      "short": "House",
+      "lines": [
+        "You dream of a house. You know its stairs, its door handle, its smell.",
+        "When you wake up, you realise you never lived there."
+      ],
+      "prompt": "But you miss it.",
+      "options": {
+        "a": "I keep my eyes shut and try to go back.",
+        "b": "I write down everything I remember.",
+        "c": "I must have seen it somewhere.",
+        "d": "I ask my mother if she knows it."
+      }
+    },
+    "q33": {
+      "short": "Wrong number",
+      "lines": [
+        "The phone rings. An old woman calls you by her son's name.",
+        "It's the wrong number. But she sounds so happy."
+      ],
+      "prompt": "She asks: why do you never call?",
+      "options": {
+        "a": "I say I'm sorry. I say I'll call more.",
+        "b": "I tell her kindly that it's the wrong number.",
+        "c": "I hang up. My heart is pounding.",
+        "d": "I ask her which number she dialled."
+      }
+    },
+    "q34": {
+      "short": "Stairs",
+      "lines": [
+        "You count the steps of a staircase.",
+        "Fourteen."
+      ],
+      "prompt": "Count them again.",
+      "options": {
+        "a": "Fourteen.",
+        "b": "Thirteen. No. Fourteen.",
+        "c": "I already counted them.",
+        "d": "Why fourteen?"
+      }
+    },
+    "q35": {
+      "short": "Grey",
+      "lines": [
+        "An empty wall. Grey."
+      ],
+      "prompt": "What kind of grey?",
+      "options": {
+        "a": "Like rain.",
+        "b": "Just grey.",
+        "c": "A little warmer on the left.",
+        "d": "I can't tell one from another."
+      }
     }
   },
   "pairs": {
     "hayvan-aci": "A helpless animal",
     "hayvan-kullanim": "An animal turned into an object",
-    "cocukluk": "Children and innocence"
+    "cocukluk": "Children and innocence",
+    "yabanci": "Someone else's trouble",
+    "kayip": "Something that is gone"
   },
   "end": {
     "again": "Sit down again"
@@ -440,6 +795,8 @@
       "aile": "family",
       "beden": "body",
       "ani": "memory",
+      "insan": "people",
+      "makine": "machine",
       "notr": "nothing at all"
     },
     "pressLine": "Say that again. Slowly.",
@@ -482,7 +839,30 @@
           "q9": "Keep it. I'd listen to it every winter.",
           "q10": "I'd hold on tight. I'd tell her we're nearly there.",
           "q11": "I couldn't wear it. Not with a name in it.",
-          "q12": "It's white. A little lonely, maybe."
+          "q12": "It's white. A little lonely, maybe.",
+          "q13": "I'd let my bus go. I'd wait with it.",
+          "q14": "I'd lose my appetite. I'd ask them to give it more room.",
+          "q15": "No. Please stop. Let them learn to fly first.",
+          "q16": "I'd free it. I'd use oil, and I'd be gentle.",
+          "q17": "I couldn't touch the keys. I'd apologise and go.",
+          "q18": "I'd take it, and I'd be grateful to every one of them.",
+          "q19": "Something that beautiful shouldn't be on a chain.",
+          "q20": "I'd mend it with her. We'd do it side by side.",
+          "q21": "I'd tell her the truth. I'd hold her while she cried.",
+          "q22": "I'd knock. I'd ask if there's anything they need.",
+          "q23": "I'd tell her it's lovely. I'd try to be home more.",
+          "q24": "I'd sit beside him. I wouldn't say anything.",
+          "q25": "I'd kneel down in the rain and help her.",
+          "q26": "I'd wave until they knew I'd seen them.",
+          "q27": "He can have my turn. I'm in no hurry.",
+          "q28": "I'd take it up without reading another word.",
+          "q29": "I'd help it up. It did say sorry.",
+          "q30": "I'd leave it. There's always room for them.",
+          "q31": "It comes with me. In my hands, not in a box.",
+          "q32": "Maybe someone was happy there. I'd like to think so.",
+          "q33": "I'd talk to her for as long as she liked.",
+          "q34": "Fourteen. I don't mind counting again.",
+          "q35": "A soft one. Like early morning."
         },
         "press": [
           "I told you what I'd do. Why are you asking again?",
@@ -511,7 +891,30 @@
           "q9": "I wouldn't press anything. I'd let it run out.",
           "q10": "I'd let her. My hand's not doing anything.",
           "q11": "Somebody named it and then wore it. That's people for you.",
-          "q12": "It's a cup."
+          "q12": "It's a cup.",
+          "q13": "Dogs wait. So do I. I'd nod to it.",
+          "q14": "I'd have the soup.",
+          "q15": "It's late in the year. That nest is empty. Go on.",
+          "q16": "I'd let it go outside. It'd be back by Tuesday.",
+          "q17": "I don't play. I'd close the lid.",
+          "q18": "I take mine twice a day. I never asked who paid for it.",
+          "q19": "I work nights. I've seen it asleep. It looks smaller.",
+          "q20": "Glue. Ten minutes. My hands can still do that much.",
+          "q21": "I'd tell her. Kids know anyway.",
+          "q22": "Babies stop. That's what they do. I'd listen a bit longer, maybe.",
+          "q23": "Fair enough. I worked nights.",
+          "q24": "I'd let him. A train's a good place for it.",
+          "q25": "My back's no good. I'd hold the umbrella.",
+          "q26": "I'd call it in. Then I'd stand there till it was over.",
+          "q27": "I'd go in. I'm old too.",
+          "q28": "I'd put it back. I didn't see anything.",
+          "q29": "I'd push it upright with my foot. Those stairs get me too.",
+          "q30": "I'd eat off it. A plate's a plate.",
+          "q31": "I kept one once. The moths got it.",
+          "q32": "The pills do that. You get used to missing things.",
+          "q33": "I'd say I've been busy. It's what he'd say.",
+          "q34": "Fourteen. I climb them every night.",
+          "q35": "Grey."
         },
         "press": [
           "Same answer. I'm tired, not stupid.",
@@ -540,7 +943,30 @@
           "q9": "Delete it. No. Wait. Can I change that?",
           "q10": "I'd look for whoever lost her. I don't want trouble.",
           "q11": "Is it warm? Then I'd wear it.",
-          "q12": "Is this a trick? It's a cup. It's empty."
+          "q12": "Is this a trick? It's a cup. It's empty.",
+          "q13": "I'd get on. I've missed enough buses.",
+          "q14": "I don't eat in places like that.",
+          "q15": "Why is it up to me? Ask someone else!",
+          "q16": "I didn't set any trap.",
+          "q17": "How much does he want for it? I could deliver it.",
+          "q18": "Four thousand? And you're asking how I feel?",
+          "q19": "Is the chain real gold?",
+          "q20": "I didn't break it. She did.",
+          "q21": "I'd say it got out. Things get out.",
+          "q22": "I'd stay out of it. You knock on a door here, they ask who you are.",
+          "q23": "I don't have a daughter. Is this about my papers?",
+          "q24": "I'd change cars. You don't look at people at night.",
+          "q25": "I'd give it back. I'm not a thief.",
+          "q26": "I'd run. No, I'd call someone first. Then I'd run.",
+          "q27": "I've been waiting three hours. It's my turn.",
+          "q28": "I deliver letters. I don't read them.",
+          "q29": "They'll say I knocked it over. I never touched it.",
+          "q30": "Who's missing? Why is everyone looking at me?",
+          "q31": "Leave it. You take what you can carry.",
+          "q32": "I know where I lived. You can check.",
+          "q33": "I'd hang up. How did she get my number?",
+          "q34": "Fourteen. Did I get it wrong?",
+          "q35": "What do you mean, what kind? Grey!"
         },
         "press": [
           "Stop it. I already told you!",

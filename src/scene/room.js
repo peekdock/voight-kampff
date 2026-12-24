@@ -120,7 +120,7 @@ export class Room {
     });
 
     // --- masa (koyu metal)
-    this.desk = new Desk(tex('desk', P.paintDesk), 4, 3, { high: quality === 'high' });
+    this.desk = new Desk(tex('desk', P.paintDesk), 4, 3, { high: quality === 'high', front: 1 }); // ön kenar hiçbir kadrajda görünmez
     named(add(flat(this.desk.mesh), 0, DESK_Y, -0.1), 'desk')
       .userData.labelAt = new THREE.Vector3(-0.3, DESK_Y, 1.0);
     add(plane(4, 0.06, litMaterial(tex('desk-edge', P.paintDeskEdge), { ambient: 0.3, transparent: false })), 0, DESK_Y - 0.03, -1.6);

@@ -1,20 +1,24 @@
-// Oyuncunun sorgusu: soru sırası, temel, okumalar ve sorgucunun kararı.
-// Karar makineden değil, sorgucudan gelir: cevapların içeriği, gerçek tepki
-// süreleri ve aynı duygusal çekirdeğe verilen cevapların tutarlılığı tartılır.
+// Oyuncunun sorgusu: sorular, temel, okumalar ve sorgucunun kararı.
+// Karar makineden değil, sorgucudan gelir. Sözün kendisi, gözün ve tenin tepkisi,
+// gerçek tepki süreleri ve aynı duyguya verilen cevapların tutarlılığı tartılır.
 import { rng as makeRng } from '../core/rng.js';
 import { Calibration } from './calibration.js';
-import { questions } from './questions.js';
-import { restSample, answerReading } from './readings.js';
+import { isCalm } from './questions.js';
+import { restSample, answerReading, bodySignal } from './readings.js';
 import { computeBaseline } from './baseline.js';
 import { crossReference } from './crossref.js';
 
+const WORDS = 0.3;                     // sözün ağırlığı; kalanı bedenindir
+const HOLLOW = 0.38;                   // iyi bir söz bundan küçük tepkiyle geldiyse ezberdir
+const HUMAN = 0.52, REPLICANT = 0.38;  // eşikler; arası belirsiz
+
 export class Interview {
-  constructor(subject, seed = Date.now() & 0xffff) {
+  constructor(subject, list, seed = Date.now() & 0xffff) {
     this.subject = subject;
     this.rng = makeRng(seed);
     this.calib = new Calibration(subject.machine ?? {}, this.rng);
     this.calib.enabled = true;
-    this.list = questions.order(this.rng);
+    this.list = list;
     this.rest = [];
     this.baseline = null;
     this.readings = [];
@@ -27,11 +31,13 @@ export class Interview {
 
   answer(q, option, rt) {
     const r = answerReading({
-      subject: this.subject, q, score: option ? option.score : null, rt,
+      subject: this.subject, q, score: option?.score ?? null, heat: option?.heat ?? 0, rt,
       calib: this.calib, rng: this.rng, baseline: this.baseline,
     });
     r.n = this.readings.length + 1;
     r.option = option?.id ?? null;
+    r.calm = isCalm(q);
+    r.body = bodySignal(r);
     this.readings.push(r);
     return r;
   }
@@ -39,18 +45,20 @@ export class Interview {
   crossref() { return crossReference(this.readings); }
 
   // Sorgucunun değerlendirmesi (oyuncuya yalnızca sonuç ve ham veri gösterilir).
+  // words, body: 0..1. Boş soruların içeriği sayılmaz, süresi sayılır.
   verdict() {
-    const R = this.readings;
-    const total = R.reduce((s, r) => s + (r.score ?? 0), 0);
-    const odd = R.filter((r) => r.none || r.rt < 1.0).length;
+    const R = this.readings.filter((r) => !r.calm);
+    const mean = (f) => R.reduce((s, r) => s + f(r), 0) / R.length;
+    const words = mean((r) => (r.score ?? 0) / 2), body = mean((r) => r.body);
+    const odd = this.readings.filter((r) => r.none || r.rt < 1.0).length;
     const inconsistent = this.crossref().filter((g) => {
       const s = g.list.map((r) => r.score ?? 0);
       return Math.max(...s) - Math.min(...s) >= 2;
     }).length;
-    const eff = total - odd * 1.5 - inconsistent * 2;
-    const max = R.length * 2;
-    const kind = eff >= max * 0.68 ? 'human' : eff <= max * 0.36 ? 'replicant' : 'unsure';
-    return { kind, total, odd, inconsistent };
+    const hollow = R.filter((r) => r.score === 2 && r.body < HOLLOW).length;
+    const eff = words * WORDS + body * (1 - WORDS) - hollow * 0.05 - odd * 0.1 - inconsistent * 0.03;
+    const kind = eff >= HUMAN ? 'human' : eff <= REPLICANT ? 'replicant' : 'unsure';
+    return { kind, eff, words, body, hollow, odd, inconsistent };
   }
 
   update(dt) { this.calib.update(dt); }

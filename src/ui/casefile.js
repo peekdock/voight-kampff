@@ -47,9 +47,11 @@ function track(el, fn) {
 
 // Sorgucu neye baktı (interview.verdict): cevapların içeriği, hızı ve tutarlılığı.
 function examinerNotes(iv, v) {
-  const n = iv.total, none = iv.readings.filter((r) => r.none).length, fast = v.odd - none, warm = v.total / (n * 2);
+  const n = iv.total, none = iv.readings.filter((r) => r.none).length, fast = v.odd - none;
+  const w = v.words, b = v.body;
+  const tone = v.hollow > 2 ? 'recited' : b >= 0.5 ? (w >= 0.55 ? 'warm' : w <= 0.4 ? 'betrayed' : 'mixed') : b < 0.42 && w <= 0.45 ? 'cold' : 'mixed';
   return [
-    t(`report.why.${warm >= 0.68 ? 'warm' : warm <= 0.36 ? 'cold' : 'mixed'}`),
+    t(`report.why.${tone}`),
     fast > 1 ? t('report.why.fast', { n: fast, total: n }) : '',
     none > 1 ? t('report.why.none', { n: none, total: n }) : '',
     v.inconsistent ? t('report.why.split') : '',

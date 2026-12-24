@@ -38,10 +38,15 @@ const VERT = VERT_WORLD
   .replace('void main(){', 'uniform mat4 textureMatrix; varying vec4 vProj;\nvoid main(){\n  vProj = textureMatrix * vec4(position, 1.0);');
 
 export class Desk {
-  constructor(map, w, h, { high = true } = {}) {
+  // front: masanın kameraya doğru uzayan ek payı (m). Doku aynı yerde kalır, bu payda aynalanarak sürer.
+  constructor(map, w, h, { high = true, front = 0 } = {}) {
     this.hide = []; // yansımada çizilmeyenler (sis perdeleri, toz)
     this.res = high ? 0.5 : 0.36;
-    const m = this.mesh = new Reflector(new THREE.PlaneGeometry(w, h), {
+    const plane = new THREE.PlaneGeometry(w, h + front).translate(0, -front / 2, 0);
+    const uv = plane.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setY(i, (uv.getY(i) * (h + front) - front) / h);
+    map.wrapT = THREE.MirroredRepeatWrapping;
+    const m = this.mesh = new Reflector(plane, {
       textureWidth: 640, textureHeight: 360, multisample: 0, clipBias: 0.002,
       shader: { uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null } }, vertexShader: VERT, fragmentShader: FRAG },
     });

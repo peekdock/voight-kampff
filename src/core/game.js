@@ -7,6 +7,7 @@ import { bus } from './events.js';
 import { sleep, guard } from './async.js';
 import { t, voiceId } from './strings.js';
 import { save } from './save.js';
+import { rng as makeRng } from './rng.js';
 import { Interview } from '../test/interview.js';
 import { questions } from '../test/questions.js';
 import { hud, screen } from '../ui/overlay.js';
@@ -170,7 +171,7 @@ export class Game {
 
       INTRO: {
         async enter({ first }, tk) {
-          G.seat(player, new Interview(player));
+          G.seat(player, new Interview(player, questions.deal(save.data.deck, makeRng(Date.now()))));
           G.counter();
           if (first) {
             screen.cinema(true);
@@ -215,6 +216,7 @@ export class Game {
       QUESTION: {
         async enter(i, tk) {
           const iv = G.iv, M = G.machine, q = iv.list[i];
+          if (i === 0) { questions.spend(save.data.deck, iv.list); save.write(); }
           G.counter();
           M.signals.release();
           M.crt.kick(0.35, 0.2);
@@ -269,7 +271,8 @@ export class Game {
           await G.subs.wait(reading.none || reading.anomaly ? 1600 : 3200, tk);
           M.signals.onBeat = null;
           G.subs.hide();
-          sfx.play(reading.score === 2 ? 'warm' : reading.none || reading.score === 0 ? 'buzz' : 'chirp');
+          // ses, sözün değil okumanın büyüklüğünü duyurur
+          sfx.play(reading.body >= 0.6 ? 'warm' : reading.none || reading.body < 0.3 ? 'buzz' : 'chirp');
           await sleep(500, tk);
 
           if (reading.none) await G.say('lines.noAnswer', { token: tk });

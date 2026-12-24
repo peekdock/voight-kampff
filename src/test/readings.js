@@ -1,4 +1,4 @@
-// Okuma üretimi (denek = oyuncu). Seçilen cevabın duygusal içeriği ve oyuncunun
+// Okuma üretimi (denek = oyuncu). Seçilen cevabın bedendeki karşılığı (heat) ve oyuncunun
 // GERÇEK tepki süresi fizyolojik bir tepkiye çevrilir, üstüne makine katmanı
 // (kalibrasyon hatası, gürültü, anomali) eklenir. Makine yorum üretmez.
 import { clamp } from '../core/rng.js';
@@ -44,31 +44,43 @@ export function applyAnomaly(raw, rng, rate) {
   return anomaly;
 }
 
-// score: 0–2 (null = cevap yok), rt: saniye
-export function answerReading({ subject, q, score, rt, calib, rng, baseline }) {
+// Tepkinin büyüklüğü 0..1: göz bebeği ve daha çok kızarma (kimse isteyerek kızaramaz).
+// Bozuk okunan kanal sayılmaz.
+export function bodySignal({ dev, none, anomaly }) {
+  if (none || !dev) return 0;
+  const eye = dev.pupil / 30, skin = dev.blush / 40;
+  return clamp(anomaly === 'pupil' ? skin : anomaly === 'blush' ? eye : eye * 0.35 + skin * 0.65, 0, 1);
+}
+
+// score: sözün kendisi 0–2 (null = cevap yok), heat: bedenin tepkisi 0–1, rt: saniye
+export function answerReading({ subject, q, score, heat, rt, calib, rng, baseline }) {
   const V = subject.vitals;
   const none = score == null;
-  // uyarılma: cevabın empatik içeriği × sorunun kışkırtıcılığı
-  let a = none ? 0.05 : (0.15 + score * 0.42) * (0.6 + q.provocation * 0.6);
+  // uyarılma: cevabın bedendeki karşılığı × sorunun kışkırtıcılığı
+  let a = none ? 0.05 : (0.08 + heat * 0.92) * (0.8 + q.provocation * 0.35);
   a = clamp(a * (1 + rng.gauss(0, 0.12)), 0, 1.3);
   // çok hızlı cevap: refleks; tepki düz kalır
-  if (!none && rt < 1.0) a *= 0.55;
+  const reflex = !none && rt < 1.0;
+  if (reflex) a *= 0.55;
+  // göz her soruya biraz açılır; ten ancak sözün arkasında bir şey varsa kızarır
+  const eye = none ? a : a * 0.75 + 0.2;
 
   const e = calib ? calib.error() : 0;
   const raw = {
-    pupil: V.pupil * (1 + a * 0.3) * (1 + e * 0.01) + rng.gauss(0, 0.03),
+    pupil: V.pupil * (1 + eye * 0.3) * (1 + e * 0.01) + rng.gauss(0, 0.03),
     blush: V.blush * (1 + a * 0.4) * (1 + e * 0.013) + rng.gauss(0, 0.2),
     pulse: V.pulse + a * 14 + e * 0.35 + rng.gauss(0, 1.2),
     resp: V.resp + a * 4 + rng.gauss(0, 0.35),
     latency: rt,
     particles: V.particles * (1 + a * 0.18 + rng.gauss(0, 0.04)),
   };
-  const onset = none ? rng.range(1.4, 2.0) : rng.range(0.28, 0.6);
+  // el kitabındaki kural: canlı göz erken davranır. Refleks cevapta söz gözü geçer.
+  const onset = none ? rng.range(1.4, 2.0) : reflex ? rng.range(0.85, 1.3) : rng.range(0.28, 0.5) + (1 - heat) * rng.range(0.05, 0.35);
 
   const anomaly = applyAnomaly(raw, rng, subject.machine?.anomalyRate ?? 0);
 
   return {
-    qid: q.id, pair: q.pair ?? null, score, rt, none, raw, onset, anomaly,
+    qid: q.id, pair: q.pair ?? null, score, heat, rt, none, raw, onset, anomaly,
     dev: deviation(raw, baseline),
   };
 }

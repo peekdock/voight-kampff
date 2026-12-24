@@ -98,7 +98,7 @@ export function examinerStates(G) {
 
     X_INTRO: {
       async enter(subject, tk) {
-        G.seat(subject, new Examination(subject));
+        G.seat(subject, new Examination(subject, save.data.examined[subject.id] ??= []));
         const name = X(`subjects.${subject.id}.name`);
         counter();
         G.stage.seatPerson(subject.id);
@@ -145,6 +145,7 @@ export function examinerStates(G) {
           }
           const q = option.q;
           const reading = iv.ask(q);
+          save.write();
           counter();
           scan(iv.asked);
           cutTo('subject');
