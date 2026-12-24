@@ -12,7 +12,7 @@
 // Her katmanın dokusu assets/images/room/<ad>.png ile değiştirilebilir.
 import * as THREE from 'three';
 import { textureOr, assets } from '../core/assets.js';
-import { litMaterial, propMaterial, fogMaterial, glowMaterial, roomUniforms } from '../fx/materials.js';
+import { litMaterial, fogMaterial, glowMaterial, roomUniforms } from '../fx/materials.js';
 import { lightUniforms } from '../fx/shaders/common.js';
 import * as P from './procedural.js';
 import { Dust, Smoke } from './particles.js';
@@ -21,11 +21,9 @@ import CITY from './window-city.json';
 import { cityMaterial } from '../fx/shaders/rain.js';
 import { bus } from '../core/events.js';
 import { Desk } from './desk.js';
-import { contactShadow, makeMug, makeAshtray, loadDeskLamp, loadLighter } from './props.js';
+import { contactShadow, makeCable, makeMug, makeAshtray, loadDeskLamp, loadLighter } from './props.js';
 
 export const DESK_Y = 0.76;
-// masa: 2,85 × 1,7 m; çevresinde zemin görünür. nearZ: denek planlarında durduğu yer (bkz. deskNear)
-export const DESK = { w: 2.85, d: 1.7, z: 0.55, nearZ: -0.75 };
 const BACK_Z = -4.2;
 const CEIL_Y = 3.2;
 
@@ -65,8 +63,8 @@ export class Room {
     }
     const ceil = add(plane(W, 7, litMaterial(tex('ceiling', P.paintCeiling), { ambient: 0.1, lamp: 0.55, transparent: false, shell: true })), 0, H, BACK_Z + 3.5);
     ceil.rotation.x = Math.PI / 2;
-    // zemin: cilalı gri döşeme; pencereyi ve armatürü hafifçe yansıtır, masanın gölgesi dokuda
-    named(add(flat(plane(W, 7, propMaterial({ map: tex('floor', () => P.paintFloor(DESK)), rough: 0.3, ambient: 0.34 }))), 0, 0, BACK_Z + 3.5), 'floor');
+    // zemin: neredeyse siyah (masanın ötesinde ve önünde görünür)
+    add(flat(plane(W, 9, new THREE.MeshBasicMaterial({ color: 0x0d0f10 }))), 0, 0, -2);
 
     // --- pencerenin dışı: sisli gece şehri (assets/images/room/window-city-sis.jpg, kare
     // atlası; tools/pencere_atlas.py üretir). Uzakta ve geniş durur; kamera kaydıkça
@@ -122,21 +120,24 @@ export class Room {
     });
 
     // --- masa (koyu metal)
-    this.desk = new Desk(tex('desk', P.paintDesk), DESK.w, DESK.d, { high: quality === 'high' });
-    named(add(flat(this.desk.mesh), 0, DESK_Y, DESK.z), 'desk')
+    this.desk = new Desk(tex('desk', P.paintDesk), 4, 3, { high: quality === 'high' });
+    named(add(flat(this.desk.mesh), 0, DESK_Y, -0.1), 'desk')
       .userData.labelAt = new THREE.Vector3(-0.3, DESK_Y, 1.0);
-    add(plane(DESK.w - 0.18, 0.06, litMaterial(tex('desk-edge', P.paintDeskEdge), { ambient: 0.3, transparent: false })), 0, DESK_Y - 0.03, DESK.z - DESK.d / 2 + 0.01);
+    add(plane(4, 0.06, litMaterial(tex('desk-edge', P.paintDeskEdge), { ambient: 0.3, transparent: false })), 0, DESK_Y - 0.03, -1.6);
 
     // eşyaların masadaki gölgesi (makineninki dahil)
     const shade = (x, z, w, d, a) => add(contactShadow(w, d, a), x, DESK_Y + 0.0015, z).renderOrder = -1;
-    shade(0, 0.36, 2.05, 0.42, 1); shade(0, 0.36, 2.3, 0.7, 0.6); shade(-1.08, 0.06, 0.84, 0.22, 1); shade(1.02, 0.09, 0.56, 0.16, 1); shade(1.02, 0.09, 0.7, 0.3, 0.6);
+    shade(0, 0.36, 2.05, 0.42, 1); shade(0, 0.36, 2.3, 0.7, 0.6); shade(-1.18, 0.04, 0.84, 0.22, 1); shade(1.06, 0.09, 0.56, 0.16, 1); shade(1.06, 0.09, 0.7, 0.3, 0.6);
+
+    // makinenin kablosu: arkasından çıkar, dosyaların yanından geçip masanın arka kenarından iner
+    named(add(makeCable([[-0.5, 0.28], [-0.66, 0.32], [-0.8, 0.26], [-0.86, 0.1], [-0.92, -0.1], [-1.06, -0.35], [-1.2, -0.75], [-1.42, -1.2], [-1.6, -1.58]]), 0, DESK_Y, 0), 'cable');
 
     // --- masanın solu: dosya yığını, test kâğıdı ve çapraz kalem
-    stand('files', P.paintFiles, 0.6, 0.26, -1.08, DESK_Y, 0.04, { ambient: 0.38, crt: 1.2 });
-    const sheet = add(flat(plane(0.3, 0.4, litMaterial(tex('sheet', P.paintSheet), { ambient: 0.4, crt: 1.4, room: 0.6, transparent: false }))), -0.8, DESK_Y + 0.002, 0.7);
+    stand('files', P.paintFiles, 0.6, 0.26, -1.18, DESK_Y, 0.02, { ambient: 0.38, crt: 1.2 });
+    const sheet = add(flat(plane(0.3, 0.4, litMaterial(tex('sheet', P.paintSheet), { ambient: 0.4, crt: 1.4, transparent: false }))), -0.82, DESK_Y + 0.002, 0.82);
     sheet.rotation.z = 0.2;
     sheet.name = 'sheet';
-    const pen = add(flat(plane(0.17, 0.022, litMaterial(tex('pen', P.paintPen), { ambient: 0.45, crt: 1.2, alphaTest: 0.02 }))), -0.78, DESK_Y + 0.005, 0.72);
+    const pen = add(flat(plane(0.17, 0.022, litMaterial(tex('pen', P.paintPen), { ambient: 0.45, crt: 1.2, alphaTest: 0.02 }))), -0.8, DESK_Y + 0.005, 0.84);
     pen.rotation.z = -0.65;
     pen.name = 'pen';
 
@@ -144,14 +145,14 @@ export class Room {
     // boyutlar soldaki test kâğıdına (0.3 × 0.4 m) göre ayarlı
     const CW = 0.42, CH = CW / 2.56;
     const GAP = 0.015; // çizimin altındaki boşluk kadar aşağı: kasa masaya değsin
-    const CAS = new THREE.Vector3(1.02, DESK_Y + CH / 2 - GAP, 0.08);
+    const CAS = new THREE.Vector3(1.06, DESK_Y + CH / 2 - GAP, 0.08);
     stand('cassette', P.paintCassettePlayer, CW, CH, CAS.x, DESK_Y - GAP, CAS.z, { ambient: 0.4, crt: 1.4 });
     this.cassetteRec = add(plane(0.04, 0.04, glowMaterial('#ff3a2a', 0)), CAS.x - CW / 2 + CW * 0.68, CAS.y + CH * (0.5 - 0.37), CAS.z + 0.003);
     // kupa ve küllük 3B; assets/images/room altına aynı adla PNG konursa o çizim kullanılır
-    if (assets.image('images/room', 'mug')) stand('mug', P.paintMug, 0.207, 0.22, 1.22, DESK_Y, 0.44, { ambient: 0.55, crt: 1.0 });
-    else { const mug = named(add(makeMug(), 1.2, DESK_Y, 0.44), 'mug'); mug.rotation.y = -0.35; }
-    shade(1.205, 0.45, 0.26, 0.24, 0.9);
-    const ASH = new THREE.Vector3(0.82, DESK_Y, 0.76), tip = new THREE.Vector3();
+    if (assets.image('images/room', 'mug')) stand('mug', P.paintMug, 0.207, 0.22, 1.36, DESK_Y, 0.44, { ambient: 0.55, crt: 1.0 });
+    else { const mug = named(add(makeMug(), 1.34, DESK_Y, 0.44), 'mug'); mug.rotation.y = -0.35; }
+    shade(1.345, 0.45, 0.26, 0.24, 0.9);
+    const ASH = new THREE.Vector3(0.92, DESK_Y, 0.95), tip = new THREE.Vector3();
     if (assets.image('images/room', 'ashtray')) {
       const AW = 0.3, AH = 0.15;
       stand('ashtray', P.paintAshtray, AW, AH, ASH.x, DESK_Y - 0.002, ASH.z, { ambient: 0.4, crt: 1.2 });
@@ -179,22 +180,17 @@ export class Room {
 
   // Masa lambası ve çakmak arkadan yüklenir; lamba gelince kısa bir titremeyle yanar.
   async loadProps(shade) {
-    const LAMP = { x: -1.27, z: -0.14 }; // dosyaların arkasında
     const [lamp, lighter] = await Promise.all([
-      loadDeskLamp({ pos: new THREE.Vector3(LAMP.x, DESK_Y + 0.004, LAMP.z), turn: -2.0, scale: 1.2 }),
-      loadLighter({ pos: new THREE.Vector3(1.08, DESK_Y + 0.0285 * 1.75, 0.7), turn: -0.45, scale: 1.75 }),
+      loadDeskLamp({ pos: new THREE.Vector3(-1.74, DESK_Y + 0.004, -0.12), turn: -2.0, scale: 1.2 }),
+      loadLighter({ pos: new THREE.Vector3(1.2, DESK_Y + 0.0285 * 1.75, 0.86), turn: -0.45, scale: 1.75 }),
     ]);
     lamp.group.name = 'desk-lamp'; lighter.name = 'lighter';
     this.group.add(lamp.group, lamp.halo, lighter);
-    shade(LAMP.x, LAMP.z, 0.2, 0.18, 0.8); shade(1.08, 0.7, 0.13, 0.08, 0.9);
+    shade(-1.74, -0.12, 0.2, 0.18, 0.8); shade(1.2, 0.86, 0.13, 0.08, 0.9);
     lightUniforms.uTaskPos.value.copy(lamp.center);
-    lightUniforms.uTaskDir.value.set(-1.0, DESK_Y, 0.22).sub(lamp.center).normalize();
+    lightUniforms.uTaskDir.value.set(-0.98, DESK_Y, 0.5).sub(lamp.center).normalize();
     this.deskLamp = lamp; this.taskT = 0;
   }
-
-  // Denek planlarında kamera makinenin arkasına geçer; masa karşıdaki kişiye doğru kayar ki
-  // beli masanın ardında kalsın. Eşyalar o planlarda kameranın arkasındadır, kayma görünmez.
-  deskNear(on) { this.desk.mesh.position.z = on ? DESK.nearZ : DESK.z; }
 
   update(dt, t, { recording = false } = {}) {
     const motion = this.reduce ? 0.35 : 1;

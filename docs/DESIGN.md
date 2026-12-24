@@ -80,11 +80,9 @@ Konsept şemasına göre, masaya karşıdan ve göz hizasından bakan simetrik o
     Hareketi azalt açıkken geçmez.
 - **Duvarlar:** krem, yuvarlak köşeli paneller; köşelere doğru kararır (`roomAO()`). Arkada geniş pencere
   (camında TYRELL CORP., dışarıda yağmurlu gece şehri ve süzülen araçlar), sağda ızgara, sağ üstte kamera.
-- **Zemin:** cilalı gri plakalar; pencereyi hafifçe yansıtır, masanın gölgesi dokuya işlidir (`paintFloor()`).
-- **Masa** (`src/scene/desk.js`): 2,85 × 1,7 m, köşeleri yuvarlak, yarı parlak koyu metal; çevresinde zemin
-  görünür. Odayı gerçekten yansıtır (sahne küçük bir dokuya ikinci kez çizilir; düşük kalitede daha küçük).
-  Denek planlarında kişiye doğru kayar ki beli masanın ardında kalsın (`room.deskNear()`). Solda masa lambası, dosyalar, test kâğıdı ve kalem;
-  ortada makine; sağda kaset, kupa, küllük, çakmak. Lamba, kupa, küllük ve çakmak 3B (`src/scene/props.js`).
+- **Masa** (`src/scene/desk.js`): 4 × 3 m, yarı parlak koyu metal; odayı gerçekten yansıtır (sahne küçük bir dokuya
+  ikinci kez çizilir; düşük kalitede daha küçük). Büyüklüğü bilerek böyle: küçüğü denendi, beğenilmedi. Solda masa lambası, dosyalar, test kâğıdı ve kalem;
+  ortada makine ve arka kenara giden kablosu (`makeCable()`); sağda kaset, kupa, küllük, çakmak. Lamba, kupa, küllük ve çakmak 3B (`src/scene/props.js`).
 - Shader'larda `pow()` tabanı eksiye düşmemeli: kenar yumuşatmada (MSAA) uv 0'ın altına inebilir, çıkan
   tek NaN piksel bloom ile bütün ekranı karartır.
 - **Hava:** camda yağmur (`src/fx/shaders/rain.js`), seyrek şimşek ve gök gürültüsü (`room.weather()`).

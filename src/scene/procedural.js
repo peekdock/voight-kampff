@@ -243,36 +243,9 @@ export function paintLamp() {
 
 // ---------------------------------------------------------------- masa
 
-// Zemin: büyük dökme gri plakalar, ince derzler (7.2 × 7 m, tepeden; üst kenar arka duvar).
-// Masanın yumuşak gölgesi ve duvar diplerindeki kararma dokuya işlidir.
-export function paintFloor(desk) {
-  const W = 1024, H = 1024, c = mk(W, H), x = c.getContext('2d'), R = seeded(17);
-  const X = (m) => ((m + 3.6) / 7.2) * W, Z = (m) => ((m + 4.2) / 7) * H;
-  x.fillStyle = '#6d695f'; x.fillRect(0, 0, W, H);
-  const n = 6, sw = W / n, sh = H / n;
-  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
-    const v = 172 + (R() - 0.5) * 12;
-    x.fillStyle = `rgb(${v},${v - 3},${v - 12})`; x.fillRect(i * sw + 1.5, j * sh + 1.5, sw - 3, sh - 3);
-  }
-  grime(x, W, H, 40, 'rgba(60,56,46,A)', 150, 0.12, 21);
-  grime(x, W, H, 26, 'rgba(220,214,198,A)', 120, 0.07, 22);
-  // duvar dipleri
-  for (const [a, b] of [[[0, 0], [150, 0]], [[W, 0], [W - 150, 0]], [[0, 0], [0, 120]]]) {
-    x.fillStyle = lg(x, ...a, ...b, [[0, 'rgba(14,13,11,0.6)'], [1, 'rgba(14,13,11,0)']]); x.fillRect(0, 0, W, H);
-  }
-  // masanın gölgesi: şekil tuvalin dışında, yalnızca bulanık gölgesi içeride
-  x.save(); x.shadowColor = 'rgba(6,6,6,0.92)'; x.shadowBlur = (54 * c.width) / W; x.shadowOffsetX = c.width * 2;
-  x.fillStyle = '#000';
-  const x0 = X(-desk.w / 2), z0 = Z(desk.z - desk.d / 2);
-  x.fillRect(x0 - W * 2, z0, X(desk.w / 2) - x0, H - z0 + 200);
-  x.restore();
-  grain(x, W, H, 7, 8);
-  return c;
-}
-
-// Masa üstü: koyu kömür metal, çizikler (2,85 × 1,7 m, tepeden).
+// Masa üstü: koyu kömür metal, aşınmış kenarlar, çizikler (4 × 3 m, tepeden).
 export function paintDesk() {
-  const W = 1024, H = 612, c = mk(W, H), x = c.getContext('2d');
+  const W = 1024, H = 768, c = mk(W, H), x = c.getContext('2d');
   x.fillStyle = lg(x, 0, 0, 0, H, [[0, '#2a3131'], [0.5, '#262d2d'], [1, '#1e2424']]);
   x.fillRect(0, 0, W, H);
   const R = seeded(21);
@@ -281,6 +254,9 @@ export function paintDesk() {
     x.strokeStyle = `rgba(${R() < 0.5 ? '190,205,200' : '0,0,0'},${0.03 + R() * 0.05})`; x.lineWidth = 1;
     x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke();
   }
+  // kenar şeridi ve aşınma
+  x.strokeStyle = 'rgba(160,175,170,0.12)'; x.lineWidth = 6; x.strokeRect(6, 6, W - 12, H - 12);
+  x.fillStyle = 'rgba(0,0,0,0.35)'; x.fillRect(W * 0.5 - 1, 0, 2, H);
   // kupa ve kül izleri
   x.strokeStyle = 'rgba(120,100,70,0.12)'; x.lineWidth = 4;
   x.beginPath(); x.ellipse(W * 0.84, H * 0.52, 26, 26, 0, 0.3, Math.PI * 1.8); x.stroke();

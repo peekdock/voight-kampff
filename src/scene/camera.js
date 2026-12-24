@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { damp } from '../core/rng.js';
 
 export const SHOTS = {
-  wide: { pos: [0, 1.68, 2.6], look: [0, 1.56, -3.0], w: 6.9, h: 3.7, mw: 3.1, push: 0.04 },
+  wide: { pos: [0, 1.55, 2.6], look: [0, 1.62, -3.0], w: 6.9, h: 3.7, mw: 3.1, push: 0.04 },
   machine: { pos: [0, 1.29, 2.5], look: [0, 1.21, 0.35], w: 1.68, h: 1.07, mw: 0.98, my: 0.24, push: 0.035 },
   crt: { pos: [0, 1.144, 1.35], look: [0, 1.144, 0.36], w: 0.5, h: 0.3, mw: 0.44, push: 0.05 },
   // karşı plan: makinenin öbür yanındaki denek (sorgucu modu)

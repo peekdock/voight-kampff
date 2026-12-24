@@ -8,7 +8,6 @@ import { RENKLER, RENK_NAME } from '../machine/kasalar/mevcut.js';
 import { makeIris, makeSclera } from '../machine/eye.js';
 import { BODY } from '../machine/layout.js';
 import * as THREE from 'three';
-import { DESK } from '../scene/room.js';
 import { t } from '../core/strings.js';
 import player from '../../data/subjects/player.json';
 
@@ -20,7 +19,6 @@ const JOBS = [
   ['oda', 'wall', () => withScale(S, P.paintWall)],
   ['oda', 'side-wall', () => withScale(S, P.paintSideWall)],
   ['oda', 'ceiling', () => withScale(S, P.paintCeiling)],
-  ['oda', 'floor', () => withScale(S, () => P.paintFloor(DESK))],
   ['oda', 'lamp', () => withScale(S, P.paintLamp)],
   ['oda', 'glass', () => withScale(S, P.paintGlass)],
   ['oda', 'vent', () => withScale(S, P.paintVent)],

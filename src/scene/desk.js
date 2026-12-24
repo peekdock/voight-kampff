@@ -31,38 +31,22 @@ const FRAG = /* glsl */ `
       r += min(texture2D(tDiffuse, uv + o, 1.2).rgb, vec3(3.0)) * w; sum += w; a += 2.3999632;
     }
     r /= sum;
-    // kenar: yuvarlatılmış metal pah, tepedeki ve penceredeki ışığı ince bir çizgi gibi yakalar
-    vec2 q = abs(vUv - 0.5) * 2.0 * HALF - (HALF - ROUND);
-    float e = ROUND - length(max(q, 0.0)) - min(max(q.x, q.y), 0.0);
-    float bevel = 1.0 - smoothstep(0.007, 0.011, e), groove = smoothstep(0.009, 0.012, e) * (1.0 - smoothstep(0.014, 0.02, e));
-    vec2 o = q.x > q.y ? vec2(sign(vUv.x - 0.5), 0.0) : vec2(0.0, sign(0.5 - vUv.y)); // pahın baktığı yön (x, z)
-    vec3 trim = vec3(0.3, 0.29, 0.27) * (vec3(0.25) + uLampColor * lamp(vWorld) * 0.9 + roomLight(vWorld, normalize(vec3(o.x * 0.75, 1.0, o.y * 0.75))));
-    gl_FragColor = vec4(mix((col + r * F * gloss * 1.15) * (1.0 - groove * 0.6), trim, bevel), 1.0);
+    gl_FragColor = vec4(col + r * F * gloss * 1.15, 1.0);
   }`;
 
 const VERT = VERT_WORLD
   .replace('void main(){', 'uniform mat4 textureMatrix; varying vec4 vProj;\nvoid main(){\n  vProj = textureMatrix * vec4(position, 1.0);');
 
-// Köşeleri yuvarlak dikdörtgen; doku koordinatları bütün levhaya yayılır.
-function slab(w, h, r) {
-  const s = new THREE.Shape(), x = w / 2, y = h / 2;
-  s.moveTo(-x + r, -y).lineTo(x - r, -y).absarc(x - r, -y + r, r, -Math.PI / 2, 0).lineTo(x, y - r).absarc(x - r, y - r, r, 0, Math.PI / 2)
-    .lineTo(-x + r, y).absarc(-x + r, y - r, r, Math.PI / 2, Math.PI).lineTo(-x, -y + r).absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5);
-  const g = new THREE.ShapeGeometry(s, 10), p = g.attributes.position, uv = g.attributes.uv;
-  for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / w + 0.5, p.getY(i) / h + 0.5);
-  return g;
-}
-
 export class Desk {
-  constructor(map, w, h, { high = true, r = 0.09 } = {}) {
+  constructor(map, w, h, { high = true } = {}) {
     this.hide = []; // yansımada çizilmeyenler (sis perdeleri, toz)
     this.res = high ? 0.5 : 0.36;
-    const m = this.mesh = new Reflector(slab(w, h, r), {
+    const m = this.mesh = new Reflector(new THREE.PlaneGeometry(w, h), {
       textureWidth: 640, textureHeight: 360, multisample: 0, clipBias: 0.002,
       shader: { uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null } }, vertexShader: VERT, fragmentShader: FRAG },
     });
     Object.assign(m.material.uniforms, { map: { value: map }, ...lightUniforms, ...crtUniforms }); // ortak ışıklar kopyalanmadan bağlanır
-    m.material.defines = { ...(high ? { TAPS: 12, SPREAD: '1.0' } : { TAPS: 6, SPREAD: '0.7' }), HALF: `vec2(${(w / 2).toFixed(3)}, ${(h / 2).toFixed(3)})`, ROUND: r.toFixed(3) };
+    m.material.defines = high ? { TAPS: 12, SPREAD: '1.0' } : { TAPS: 6, SPREAD: '0.7' };
     const rt = this.target = m.getRenderTarget();
     rt.texture.generateMipmaps = true;
     rt.texture.minFilter = THREE.LinearMipmapLinearFilter;

@@ -56,6 +56,19 @@ export function makeAshtray() {
   return { group: g, tip: b, coal };
 }
 
+// Masada yatan kablo ve altındaki ince gölge. pts: [x, z] masa üstündeki yol; son noktadan
+// masanın arkasına sarkar. Yükseklik masaya göredir (y = 0 masa yüzeyi).
+export function makeCable(pts, r = 0.0075) {
+  const g = new THREE.Group();
+  const path = pts.map(([x, z]) => new THREE.Vector3(x, r, z)), [ex, ez] = pts.at(-1);
+  const tube = (points, radius, mat) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points, false, 'centripetal'), 140, radius, 10), mat);
+  const shadow = tube(path, r * 2.1, new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.5, depthWrite: false }));
+  shadow.scale.y = 0.02; shadow.position.y = 0.001; shadow.renderOrder = -1;
+  const drop = [[0, r * 0.4, -0.02], [-0.004, -0.05, -0.045], [-0.01, -0.3, -0.05]].map(([x, y, z]) => new THREE.Vector3(ex + x, y, ez + z));
+  g.add(shadow, tube([...path, ...drop], r, propMaterial({ color: '#2b2e2f', rough: 0.38, ambient: 0.4 })));
+  return g;
+}
+
 async function gltf(id) {
   const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
     import('three/examples/jsm/loaders/GLTFLoader.js'), import('three/examples/jsm/libs/meshopt_decoder.module.js'),

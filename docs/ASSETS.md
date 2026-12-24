@@ -28,8 +28,7 @@ Boyutlar önerilen en az değerlerdir; oran korunmalı. Renk uzayı sRGB.
 | `window-city-sis` | 3072×2160 jpg | hayır | Pencereden görünen sisli gece şehri: 8×10 kare atlası (tools/pencere_atlas.py üretir) |
 | `vent` | 480×280 | evet | Sağ: havalandırma ızgarası |
 | `camera` | 660×456 | evet | Sağ üst köşe: güvenlik kamerası, aşağı ve masaya bakar (kırmızı kayıt ışığı oyunda) |
-| `floor` | 2048×2048 | hayır | Zemin: gri plakalar (7,2×7 m, tepeden; üst kenar arka duvar), masanın gölgesi işli |
-| `desk` | 2048×1224 | hayır | Masa üstü, koyu metal (2,85×1,7 m, tepeden) |
+| `desk` | 2048×1536 | hayır | Masa üstü, koyu metal (4×3 m, tepeden) |
 | `desk-edge` | 1024×64 | hayır | Masanın uzak kenarı |
 | `files` | 960×416 | evet | Masanın solu: test dosyaları ve manila klasör yığını (önden, hafif yukarıdan) |
 | `sheet` | 600×800 | hayır | Masanın sol önü: basılı test verisi sayfası (tepeden) |

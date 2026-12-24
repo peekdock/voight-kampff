@@ -240,10 +240,6 @@ export default {
     }
     screw(x, PC, 652, 474); screw(x, PC, 1396, 474); screw(x, PC, 652, 1124); screw(x, PC, 1396, 1124);
 
-    // kablo
-    x.strokeStyle = '#141412'; x.lineWidth = 16;
-    x.beginPath(); x.moveTo(40, 1236); x.bezierCurveTo(16, 1250, 4, 1268, -10, 1280); x.stroke();
-
     if (renk.wear) wear(x);
     weather(x, W, H, PC, { from: 320, dirt: !renk.clean });
   },
