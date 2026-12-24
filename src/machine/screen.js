@@ -22,7 +22,7 @@ const TAU = Math.PI * 2;
 export class CrtScreen {
   constructor(eye) {
     this.eye = eye;
-    this.canvas = mk(W, H);
+    this.canvas = mk(W, H, { live: true });
     this.x = this.canvas.getContext('2d');
     this.mode = 'off';
     this.t = 0; this.modeT = 0;

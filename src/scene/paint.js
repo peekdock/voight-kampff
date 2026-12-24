@@ -7,9 +7,13 @@ export function withScale(s, fn) {
   try { return fn(); } finally { SCALE = prev; }
 }
 
-export const mk = (w, h) => {
+// Tarayıcı ekran kartını sıfırlayınca (sekme değişimi, bellek darlığı, uyku) kartta duran
+// tuvaller silinir, sahne dokuları da boş tuvalden yeniden yüklenir. Bir kez çizilenler bu
+// yüzden ana bellekte tutulur (willReadFrequently). Her karede çizilen ekranlar live: true.
+export const mk = (w, h, { live = false } = {}) => {
   const c = document.createElement('canvas');
   c.width = Math.round(w * SCALE); c.height = Math.round(h * SCALE);
+  if (!live) c.getContext('2d', { willReadFrequently: true });
   if (SCALE !== 1) c.getContext('2d').scale(SCALE, SCALE);
   return c;
 };

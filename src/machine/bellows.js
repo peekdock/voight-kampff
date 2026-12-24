@@ -13,7 +13,7 @@ const PLATES = 9;
 export class Bellows {
   constructor(w = 640, h = 350) {
     this.W = w; this.H = h;
-    this.canvas = mk(w, h);
+    this.canvas = mk(w, h, { live: true });
     this.x = this.canvas.getContext('2d');
     this.texture = new THREE.CanvasTexture(this.canvas);
     this.texture.colorSpace = THREE.SRGBColorSpace;

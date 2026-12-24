@@ -28,7 +28,7 @@ function statusText(s) {
 
 export class LeftMonitor {
   constructor() {
-    this.canvas = mk(512, 390);
+    this.canvas = mk(512, 390, { live: true });
     this.x = this.canvas.getContext('2d');
     this.texture = tex(this.canvas);
     this.blink = 0;
@@ -91,7 +91,7 @@ export class LeftMonitor {
 
 export class RightMonitor {
   constructor() {
-    this.canvas = mk(512, 390);
+    this.canvas = mk(512, 390, { live: true });
     this.x = this.canvas.getContext('2d');
     this.texture = tex(this.canvas);
     this.blink = 0;
@@ -198,7 +198,7 @@ export class RightMonitor {
 // LED seviye çubuğu (CRT'nin üstünde).
 export class LedBar {
   constructor() {
-    this.canvas = mk(512, 32);
+    this.canvas = mk(512, 32, { live: true });
     this.x = this.canvas.getContext('2d');
     this.texture = tex(this.canvas);
     this.n = 24;
