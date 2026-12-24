@@ -1,5 +1,5 @@
-// Ana CRT'nin ekran arayüzü: göz görüntüsünü yeşil monokrom "tarama"ya çevirir ve
-// üstüne arayüz ögelerini çizer. Ekran durumları:
+// Ana CRT'nin ekran arayüzü. Göz bu tuvale çizilmez: altta kendi katmanındadır
+// (eye.js, crt.js), tuval o durumlarda saydamdır. Ekran durumları:
 //   off       kapalı
 //   idle      DENEK BEKLENİYOR (göz simgesi)
 //   scan      göz + başlık, denek kimliği, soru no, nişangâh, tarama katmanı, ilerleme, sıcaklık
@@ -12,7 +12,7 @@ import { t } from '../core/strings.js';
 import { sgn } from './gauges.js';
 import { EKRAN } from './tema.js';
 
-// yatay dikdörtgen ekran; göz tuvali de aynı boyutta (crt.js)
+// yatay dikdörtgen ekran
 export const W = 768, H = 440;
 const INK = EKRAN.ink(), DIM = EKRAN.ink(0.45), FAINT = EKRAN.ink(0.16);
 const RED = '#ff4a3a', RED_DIM = 'rgba(255,74,58,0.45)';
@@ -31,9 +31,6 @@ export class CrtScreen {
     this.id = '04-000A';
     this.temp = 36.6;
     this.signals = null;   // machine.js bağlar (duygusal tepki izi ve sıcaklık için)
-    this.source = null;    // varsa video öğesi (göz kaydı); yoksa prosedürel göz
-    // göz görüntüsünün ekrandaki kutusu (bombeli CRT kenarına yazı için yer kalsın)
-    this.eyeBox = { s: 0.78, ox: W * 0.11, oy: H * 0.11 + 10 };
   }
 
   set(mode, opts = {}) {
@@ -83,73 +80,44 @@ export class CrtScreen {
     x.fillRect(58, 48, W - 116, 1.5);
   }
 
-  // Göz görüntüsünü yeşil monokroma çevirip ekrana basar.
-  drawEye() {
-    const x = this.x;
-    const src = this.source && this.source.readyState >= 2 ? this.source : this.eye.canvas;
-    x.globalCompositeOperation = 'source-over';
-    const { s: S, ox, oy } = this.eyeBox;
-    x.drawImage(src, ox, oy, W * S, H * S);
-    x.globalCompositeOperation = 'color';
-    x.fillStyle = EKRAN.tint; x.fillRect(0, 0, W, H);
-    x.globalCompositeOperation = 'multiply';
-    x.fillStyle = EKRAN.wash; x.fillRect(0, 0, W, H);
-    x.globalCompositeOperation = 'source-over';
-    // kenarlara doğru kararma
-    const v = x.createRadialGradient(W / 2, H / 2 + 8, H * 0.22, W / 2, H / 2 + 8, H * 0.62);
-    v.addColorStop(0, 'rgba(1,8,6,0)'); v.addColorStop(1, 'rgba(1,8,6,0.9)');
-    x.fillStyle = v; x.fillRect(0, 0, W, H);
-    // yazıların okunması için üst ve alt bantları karart
-    let g = x.createLinearGradient(0, 0, 0, 130);
-    g.addColorStop(0, 'rgba(1,8,6,0.97)'); g.addColorStop(0.7, 'rgba(1,8,6,0.75)'); g.addColorStop(1, 'rgba(1,8,6,0)');
-    x.fillStyle = g; x.fillRect(0, 0, W, 130);
-    g = x.createLinearGradient(0, H - 120, 0, H);
-    g.addColorStop(0, 'rgba(1,8,6,0)'); g.addColorStop(0.4, 'rgba(1,8,6,0.8)'); g.addColorStop(1, 'rgba(1,8,6,0.97)');
-    x.fillStyle = g; x.fillRect(0, H - 120, W, 120);
-  }
-
-  // Nişangâh, halkalar, tarama katmanı.
+  // Nişangâh göze kilitlidir: iris çevresinde açı halkası, bebeğin sınırında ince ölçüm
+  // çemberi, dışarıda artı çizgileri. İrisin içi boş kalır ki göz görünsün.
   reticle() {
-    const x = this.x, e = this.eye;
-    const { s: S, ox, oy } = this.eyeBox;
-    const cx = ox + e.cx * S, cy = oy + e.cy * S, R = e.R * S, pr = e.pr * S;
-    // ızgara (tarama katmanı)
-    x.strokeStyle = EKRAN.ink(0.06); x.lineWidth = 1;
+    const x = this.x, { cx, cy, ix, iy, R, pr } = this.eye;
+    const ro = R * 1.1, top = 112, bot = H - 78;
+    x.lineCap = 'butt';
+    // halkayı üst ve alt yazı bantlarına taşırma
+    x.save();
+    x.beginPath(); x.rect(0, top, W, bot - top); x.clip();
+    x.strokeStyle = EKRAN.ink(0.34); x.lineWidth = 1.2;
+    x.beginPath(); x.arc(ix, iy, ro, 0, TAU); x.stroke();
     x.beginPath();
-    for (let gx = 40; gx < W; gx += 40) { x.moveTo(gx, 96); x.lineTo(gx, H - 70); }
-    for (let gy = 96; gy < H - 70; gy += 40) { x.moveTo(40, gy); x.lineTo(W - 40, gy); }
-    x.stroke();
-    // artı çizgileri göz bebeği merkezinden
-    x.strokeStyle = EKRAN.ink(0.5); x.lineWidth = 1.3;
-    x.beginPath(); x.moveTo(70, cy); x.lineTo(W - 70, cy); x.moveTo(cx, 112); x.lineTo(cx, H - 80); x.stroke();
-    // halkalar
-    x.strokeStyle = EKRAN.ink(0.55); x.lineWidth = 1.5;
-    x.beginPath(); x.arc(cx, cy, R * 1.02, 0, TAU); x.stroke();
-    x.setLineDash([4, 6]);
-    x.beginPath(); x.arc(cx, cy, R * 1.28, 0, TAU); x.stroke();
-    x.setLineDash([]);
-    x.strokeStyle = EKRAN.ink(0.75);
-    x.beginPath(); x.arc(cx, cy, pr * 1.35, 0, TAU); x.stroke();
-    // halka üstünde açı işaretleri
-    for (let i = 0; i < 36; i++) {
-      const a = (i / 36) * TAU, l = i % 9 === 0 ? 12 : 5;
-      x.beginPath();
-      x.moveTo(cx + Math.cos(a) * R * 1.28, cy + Math.sin(a) * R * 1.28);
-      x.lineTo(cx + Math.cos(a) * (R * 1.28 + l), cy + Math.sin(a) * (R * 1.28 + l));
-      x.stroke();
+    for (let i = 0; i < 72; i++) {
+      const a = (i / 72) * TAU, l = i % 18 === 0 ? 14 : i % 6 === 0 ? 8 : 4, c = Math.cos(a), s = Math.sin(a);
+      x.moveTo(ix + c * ro, iy + s * ro); x.lineTo(ix + c * (ro + l), iy + s * (ro + l));
     }
-    // merkez işareti
-    x.strokeStyle = INK; x.lineWidth = 2;
-    x.beginPath(); x.moveTo(cx - 9, cy); x.lineTo(cx + 9, cy); x.moveTo(cx, cy - 9); x.lineTo(cx, cy + 9); x.stroke();
+    x.stroke();
+    x.restore();
+    // artı çizgileri irisin dışında kalır
+    x.strokeStyle = EKRAN.ink(0.4); x.lineWidth = 1.2;
+    x.beginPath(); x.moveTo(70, cy); x.lineTo(ix - ro - 18, cy); x.moveTo(ix + ro + 18, cy); x.lineTo(W - 70, cy); x.stroke();
+    // göz bebeği: dört yay ve çap çentikleri, bebekle birlikte açılır
+    const rp = pr + 6, seen = Math.max(0, Math.min(1, (this.eye.open - 0.35) * 2.5)); // kapalı gözde ölçüm yok
+    x.strokeStyle = EKRAN.ink(0.85 * seen); x.lineWidth = 1.5;
+    for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + (i * Math.PI) / 2; x.beginPath(); x.arc(cx, cy, rp, a - 0.34, a + 0.34); x.stroke(); }
+    x.beginPath();
+    x.moveTo(cx - rp - 9, cy); x.lineTo(cx - rp, cy); x.moveTo(cx + rp, cy); x.lineTo(cx + rp + 9, cy);
+    x.moveTo(cx - 5, cy); x.lineTo(cx + 5, cy); x.moveTo(cx, cy - 5); x.lineTo(cx, cy + 5);
+    x.stroke();
     // odak köşeleri
-    this.corners(84, 116, W - 84, H - 84, 26, EKRAN.ink(0.8));
+    this.corners(84, 116, W - 84, H - 84, 26, EKRAN.ink(0.7));
     // tarama bandı
     if (this.mode === 'scan') {
       const sy = 120 + ((this.t * 90) % (H - 210));
       const g = x.createLinearGradient(0, sy - 30, 0, sy + 4);
-      g.addColorStop(0, EKRAN.ink(0)); g.addColorStop(1, EKRAN.ink(0.22));
+      g.addColorStop(0, EKRAN.ink(0)); g.addColorStop(1, EKRAN.ink(0.16));
       x.fillStyle = g; x.fillRect(84, sy - 30, W - 168, 34);
-      x.fillStyle = EKRAN.hi(0.5); x.fillRect(84, sy + 3, W - 168, 1.5);
+      x.fillStyle = EKRAN.hi(0.4); x.fillRect(84, sy + 3, W - 168, 1.5);
     }
   }
 
@@ -257,12 +225,13 @@ export class CrtScreen {
     const x = this.x;
     x.globalCompositeOperation = 'source-over';
     x.globalAlpha = 1;
-    x.fillStyle = '#020a08'; x.fillRect(0, 0, W, H);
+    if (this.usesEye) x.clearRect(0, 0, W, H);
+    else { x.fillStyle = '#020a08'; x.fillRect(0, 0, W, H); }
     switch (this.mode) {
       case 'idle': this.drawIdle(); break;
       case 'scan':
       case 'complete':
-        this.drawEye(); this.reticle(); this.header(); this.topRows(); this.bottomRow(); break;
+        this.reticle(); this.header(); this.topRows(); this.bottomRow(); break;
       case 'data': this.drawData(); break;
       case 'error': this.drawError(); break;
       default: break;

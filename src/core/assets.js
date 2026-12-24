@@ -4,12 +4,11 @@
 import * as THREE from 'three';
 
 const files = import.meta.glob(
-  '/assets/**/*.{png,jpg,jpeg,webp,avif,mp4,webm,mov,ogg,mp3,wav,m4a,opus,glb}',
+  '/assets/**/*.{png,jpg,jpeg,webp,avif,ogg,mp3,wav,m4a,opus,glb}',
   { query: '?url', import: 'default', eager: true },
 );
 
 const IMAGE = ['webp', 'png', 'avif', 'jpg', 'jpeg'];
-const VIDEO = ['webm', 'mp4', 'mov'];
 const AUDIO = ['ogg', 'opus', 'mp3', 'm4a', 'wav'];
 
 function find(dir, base, exts) {
@@ -22,7 +21,6 @@ function find(dir, base, exts) {
 
 export const assets = {
   image: (dir, base) => find(dir, base, IMAGE),
-  video: (dir, base) => find(dir, base, VIDEO),
   model: (dir, base) => find(dir, base, ['glb']),
   audio: (dir, base) => find(`audio/${dir}`, base, AUDIO),
   list: (prefix) => Object.keys(files).filter((k) => k.startsWith(`/assets/${prefix}`)),
@@ -44,20 +42,6 @@ export function textureOr(dir, base, makeCanvas) {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
   return tex;
-}
-
-// Döngüsel video dokusu (göz kayıtları için).
-export function videoTexture(url, { loop = true } = {}) {
-  const v = document.createElement('video');
-  v.src = url;
-  v.loop = loop;
-  v.muted = true;
-  v.playsInline = true;
-  v.crossOrigin = 'anonymous';
-  v.preload = 'auto';
-  const tex = new THREE.VideoTexture(v);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return { video: v, texture: tex };
 }
 
 if (import.meta.hot) import.meta.hot.accept(() => location.reload());

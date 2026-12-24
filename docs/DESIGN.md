@@ -104,8 +104,10 @@ Konsept şemasına göre, masaya karşıdan ve göz hizasından bakan simetrik o
 
 ## 6. CRT ekranı
 
-Göz görüntüsü yeşil monokrom bir taramaya çevrilir ve üstüne arayüz çizilir (`src/machine/screen.js`).
-Durumlar: **bekleme** (DENEK BEKLENİYOR), **tarama** (başlık, denek kimliği, soru no, nişangâh, halkalar,
+Göz gerçek bir makro çekimin katmanlarından canlı birleştirilir (`src/machine/eye.js`, `tools/goz/katman.py`): göz bebeği
+okumaya göre açılır, iris lifleri sıkışır, pencere yansıması yerinde kalır, kırpma çekimin kendi kareleridir. Her deneğin
+gözü ayrıdır (`eye`: `tone`, `contrast`, `turn`, `flip`, `skin`). Arayüz üstüne saydam çizilir (`src/machine/screen.js`).
+Durumlar: **bekleme** (DENEK BEKLENİYOR), **tarama** (başlık, denek kimliği, soru no, göze kilitli nişangâh,
 tarama bandı, ilerleme, sıcaklık), **tamamlandı**, **veri** (cevabın ham sapmaları + duygusal tepki izi),
 **hata** (kırmızı: cevapsız soruda göz takibi kayboldu, anomalide açıklanamayan okuma).
 Akış: makine açılınca bekleme → temel ölçümde tarama → her soruda tarama → okuma bitince tamamlandı ve

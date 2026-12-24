@@ -1,27 +1,25 @@
-// Ana CRT: ekran arayüzünü (screen.js) CRT shader'ı ile gösterir. Göz görüntüsü
-// prosedürel çizilir; assets/video/eyes/<denek>-loop.(webm|mp4) varsa döngüsel video,
-// <denek>-dilate varsa göz bebeği genişleme klibi kullanılır. Her iki durumda da
-// görüntü yeşil monokrom taramaya çevrilir ve arayüz üstüne çizilir.
+// Ana CRT: göz (eye.js, ekran kartında kendi dokusuna çizilir) altta, arayüz (screen.js,
+// saydam tuval) üstte; ikisini CRT shader'ı tek görüntü gibi tarar.
 import * as THREE from 'three';
 import { crtMaterial } from '../fx/shaders/crt.js';
-import { assets, videoTexture } from '../core/assets.js';
 import { Eye } from './eye.js';
 import { CrtScreen, W as SW, H as SH } from './screen.js';
 import { damp } from '../core/rng.js';
 
 export class Crt {
   constructor(w, h) {
-    this.eye = new Eye({}, { width: SW, height: SH });
+    this.eye = new Eye(SW, SH);
     this.screen = new CrtScreen(this.eye);
     this.tex = new THREE.CanvasTexture(this.screen.canvas);
     this.tex.colorSpace = THREE.SRGBColorSpace;
     this.tex.minFilter = THREE.LinearFilter;
     this.tex.generateMipmaps = false;
-    this.material = crtMaterial(this.tex, { tint: '#f2fff8', bright: 1.25 });
+    this.tex.premultiplyAlpha = true;
+    this.material = crtMaterial(this.tex, { tint: '#f2fff8', bright: 1.25, under: this.eye.texture });
     this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), this.material);
     this.power = 0; this.powerTarget = 0;
     this.glitch = 0; this.glitchT = 0;
-    this.video = null;
+    this.eyeDirty = false;
     this.measuring = false;
     this.reduce = false;
     this.nextRandomGlitch = 8;
@@ -30,34 +28,10 @@ export class Crt {
   setSubject(subject) {
     this.eye.setSubject(subject.eye ?? {});
     this.eye.snapPupil(subject.vitals.pupil);
-    this.useVideo(subject.id);
   }
 
-  useVideo(id) {
-    const loopUrl = assets.video('video/eyes', `${id}-loop`);
-    const dilateUrl = assets.video('video/eyes', `${id}-dilate`);
-    if (this.video) { this.video.loop.video.pause(); this.video = null; }
-    this.screen.source = null;
-    if (!loopUrl) return;
-    const loop = videoTexture(loopUrl);
-    const dilate = dilateUrl ? videoTexture(dilateUrl, { loop: false }) : null;
-    this.video = { loop, dilate };
-    loop.video.play().catch(() => {});
-    this.screen.source = loop.video;
-    if (dilate) dilate.video.addEventListener('ended', () => { this.screen.source = loop.video; });
-  }
-
-  // Göz bebeği tepkisi (prosedürel gözde çap, videoda genişleme klibi).
-  pupil(mm, rate) {
-    this.eye.setPupil(mm, rate);
-    const v = this.video;
-    if (v?.dilate && mm > this.eye.pupilMM * 1.03) {
-      v.dilate.video.currentTime = 0;
-      v.dilate.video.playbackRate = Math.min(2, Math.max(0.5, rate / 2));
-      v.dilate.video.play().catch(() => {});
-      this.screen.source = v.dilate.video;
-    }
-  }
+  // Göz bebeği tepkisi.
+  pupil(mm, rate) { this.eye.setPupil(mm, rate); }
 
   setPower(on) {
     this.powerTarget = on ? 1 : 0;
@@ -88,9 +62,17 @@ export class Crt {
     this.eye.update(dt, this.measuring);
     this.screen.update(dt);
     if (this.power > 0.02 && this.redraw) {
-      if (this.screen.usesEye && !this.screen.source) this.eye.render();
+      this.eyeDirty = this.screen.usesEye;
+      u.uUnder.value = this.screen.usesEye ? 1 : 0;
       this.screen.render();
       this.tex.needsUpdate = true;
     }
+  }
+
+  // Sahne çizilmeden önce çağrılır (stage.js): göz değiştiyse dokusunu yeniler.
+  renderEye(renderer) {
+    if (!this.eyeDirty) return;
+    this.eyeDirty = false;
+    this.eye.render(renderer);
   }
 }

@@ -52,10 +52,19 @@ kaset, kupa, küllük, çakmak.
 > katmanı dahil). Akış: `tasarim/OKU.md`.
 
 ### Göz — `assets/images/eye/`
+CRT'deki göz gerçek bir makro çekimden ayrılmış katmanlardır; `src/machine/eye.js` ekran kartında
+birleştirir. Göz bebeği, bakış, kırpma ve denek farkları (`eye` alanı: `tone`, `contrast`, `turn`,
+`flip`, `skin`) oyunda canlı hesaplanır. Katmanlar elle düzenlenmez, `tools/goz/katman.py` üretir.
+
 | Dosya | Boyut (px) | Alfa | Not |
 |---|---|---|---|
-| `iris` | 1024 × 1024 | **evet** | İris, merkezde daire. Göz bebeği, yansımalar ve kapaklar oyunda üstüne çizilir. |
-| `sclera` | 1440 × 1120 | hayır | Göz akı ve damarlar; göz bakışla birlikte hafifçe kayar. |
+| `ball` | 1280 × 734 | ışık dağılımı | Göz akı ve limbal halka; kapakların altı doldurulmuştur |
+| `iris` | 1536 × 256 | hayır | Açılmış iris: x = açı, y = bebek kenarından dışa |
+| `glint` | 1280 × 734 | hayır | Korneadaki pencere yansıması |
+| `lids` | 1280 × 734 | göz açıklığı | Açık göz kapakları, kirpikler, cilt |
+| `blink` | 1280 × 1468 | göz açıklığı | Kırpmanın 8 karesi (2 × 4) |
+
+Kaynak ve lisans: `assets/images/eye/KAYNAK.txt`.
 
 ### Makine yerleşimi (2048 × 1280 ölçeği, 4096'lık dosyada 2× ile çarp)
 | Alan | x | y | g | y |
@@ -76,21 +85,7 @@ Sorgucu modunun denekleri `x1`, `x2`, `x3`: `<ad>.glb` + `<ad>-{head,head-normal
 ve küçük portre `<ad>-portrait.webp`. Kaynak: Microsoft Rocketbox (MIT, `assets/models/LICENSE-rocketbox.txt`).
 Dönüştürme: `tools/insan/` (bel altı atılır, 175 mimikten 14'ü kalır; gereken paketler dosyaların başında).
 
-## 2. Göz videoları — `assets/video/eyes/`
-
-CRT'deki göz oyuncunun gözüdür. CRT shader'ı üstüne tarama çizgisi, bombe ve fosfor ekler; video temiz olmalı.
-
-| Dosya | Biçim | Çözünürlük | Süre | İçerik |
-|---|---|---|---|---|
-| `player-loop` | WebM (VP9) veya MP4 (H.264), sessiz | 1280 × 960 (4:3) | 6–12 sn, **kusursuz döngü** | Makro göz, normal bebek çapı, hafif sakkad ve 1–2 kırpma. |
-| `player-dilate` | aynı | 1280 × 960 | 2–4 sn | Bebeğin normal çaptan ~%30 genişlemesi. Son karesi döngünün ilk karesine yakın olmalı. |
-
-Video varsa prosedürel göz devre dışı kalır; genişleme klibi her göz bebeği tepkisinde,
-tepki büyüklüğüne göre 0.5×–2× hızda oynatılır.
-
----
-
-## 3. Ses — `assets/audio/`
+## 2. Ses — `assets/audio/`
 
 44.1 veya 48 kHz, tercihen **OGG Vorbis** (Safari için aynı adla MP3 de konabilir; OGG önceliklidir).
 
@@ -136,7 +131,7 @@ Seslendirme varsa altyazı süresi kayda göre uzar; altyazı her zaman görün�
 
 ---
 
-## 4. Fontlar — `assets/fonts/` (yerel, mevcut)
+## 3. Fontlar — `assets/fonts/` (yerel, mevcut)
 
 | Aile | Kullanım | Lisans |
 |---|---|---|

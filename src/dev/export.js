@@ -2,14 +2,12 @@
 // Çalıştırma: geliştirme sunucusu açıkken http://localhost:5173/?disa-aktar
 // Dosyalar 2× çözünürlükte çizilir; adları oyunun beklediği adlarla aynıdır.
 import * as P from '../scene/procedural.js';
-import { withScale, mk, seeded } from '../scene/paint.js';
+import { withScale, mk } from '../scene/paint.js';
 import { paintBody, paintKey, KASA } from '../machine/body.js';
 import { RENKLER, RENK_NAME } from '../machine/kasalar/mevcut.js';
-import { makeIris, makeSclera } from '../machine/eye.js';
 import { BODY } from '../machine/layout.js';
 import * as THREE from 'three';
 import { t } from '../core/strings.js';
-import player from '../../data/subjects/player.json';
 
 const S = 2;
 
@@ -38,8 +36,6 @@ const JOBS = [
   ...Object.keys(RENKLER).filter((k) => RENKLER[k].terminal).map((k) => ['oda', `machine-${k}`, () => withScale(S, () => paintBody(RENKLER[k]))]),
   ['oda', 'machine-key', () => withScale(4, () => paintKey(false))],
   ['oda', 'machine-key-lit', () => withScale(4, () => paintKey(true))],
-  ['goz', 'iris', () => makeIris(1024, { fleck: '#ead08a', ...player.eye }, player.eye.seed)],
-  ['goz', 'sclera', () => withScale(S, () => makeSclera(720, 560, seeded(player.eye.seed)))],
   ['_rehber', 'machine-rehber', () => withScale(S, machineGuide)],
   ['_rehber', 'oda-yerlesim', (stage) => layoutGuide(stage)],
   ['_rehber', 'renk-secenekleri', (stage) => renkSheet(stage)],

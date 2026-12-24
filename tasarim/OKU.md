@@ -9,7 +9,7 @@ Dosya adları oyunun beklediği adlarla aynıdır.
 2. `tasarim/` içinden bir dosyayı Photoshop'ta aç (ör. `oda/machine.png`), düzenle ve **aynı yere,
    aynı adla** kaydet (PNG, saydamlık açık). Rehber gerekiyorsa `_rehber/machine-rehber.png`'yi
    üste katman olarak sürükle, kaydetmeden önce gizle.
-3. Kaydettiğin anda dosya oyuna kopyalanır (`oda/` → `assets/images/room/`, `goz/` → `assets/images/eye/`)
+3. Kaydettiğin anda dosya oyuna kopyalanır (`oda/` → `assets/images/room/`)
    ve tarayıcı kendiliğinden yenilenir. Sunucu kapalıyken kaydettiysen, bir sonraki açılışta uygulanır.
 
 Yalnızca **senin değiştirdiğin** dosyalar oyuna geçer; dokunmadıkların kodla çizilmeye devam eder.
@@ -60,8 +60,6 @@ Makinenin canlı parçaları: `_rehber/machine-rehber.png`.
 | `oda/cassette.png` | 1024×400 | evet | Masanın sağı: kompakt kaset ses kaydedici (önden) |
 | `oda/mug.png` | 352×480 | evet | Masanın sağı: sade metal kupa |
 | `oda/ashtray.png` | 512×256 | evet | Masanın sağ önü: küçük yuvarlak küllük ve sigara (duman sigara ucundan çıkar) |
-| `goz/iris.png` | 1024×1024 | evet | CRT'deki gözün irisi (merkezde daire; göz bebeği oyunda çizilir) |
-| `goz/sclera.png` | 1440×1120 | hayır | Göz akı ve damarlar |
 
-Not: Göz kapakları, ekran içerikleri, yelpaze körük, LED'ler ve gösterge ışıkları her karede kodla çizilir;
+Not: CRT'deki göz (`tools/goz/katman.py`), ekran içerikleri, yelpaze körük, LED'ler ve gösterge ışıkları her karede kodla çizilir;
 bunlar dosyayla değiştirilmez.

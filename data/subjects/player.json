@@ -16,9 +16,7 @@
   },
   "eye": {
     "seed": 23,
-    "iris": ["#5a3818", "#a07436", "#8c7a44", "#636443", "#17160d"],
-    "fleck": "#ead08a",
-    "skin": ["#a8705c", "#4a2a20"],
+    "tone": 0.38, "contrast": 1.6, "turn": 0, "flip": false, "skin": 1,
     "blinkEvery": [3.5, 7.5]
   }
 }

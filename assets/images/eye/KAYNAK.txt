@@ -1,0 +1,7 @@
+CRT'deki gözün katmanları (ball, iris, glint, lids, blink) şu çekimden üretildi:
+
+"Close-up of a Human Brown Eye Flickering" - Emirhan Emiroğlu, Pexels
+https://www.pexels.com/video/close-up-of-a-human-brown-eye-flickering-32198166/
+Lisans: https://www.pexels.com/license/ (ücretsiz kullanım ve değiştirme serbest, atıf zorunlu değil)
+
+Üretim: tools/goz/katman.py

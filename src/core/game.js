@@ -219,6 +219,7 @@ export class Game {
           if (i === 0) { questions.spend(save.data.deck, iv.list); save.write(); }
           G.counter();
           M.signals.release();
+          M.crt.pupil(iv.subject.vitals.pupil, 1.6); // göz yeni soruya dinlenmiş başlar
           M.crt.kick(0.35, 0.2);
           M.crt.screen.set('scan', { phase: i + 1, progress: 0, progressDur: 14 });
           sfx.play('static', { d: 0.25 });

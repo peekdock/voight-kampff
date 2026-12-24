@@ -8,7 +8,7 @@
       "id": "x1", "number": "07", "stress": 0.08,
       "vitals": { "resp": 13.5, "pulse": 68, "blush": 23.0, "pupil": 3.5, "particles": 405 },
       "machine": { "initialDrift": 1.2, "driftRate": 0.3, "hiddenDrift": 0.5, "anomalyRate": 0.04 },
-      "eye": { "seed": 41, "iris": ["#27404a", "#5f8a94", "#8fb0ac", "#4a6a72", "#10181c"], "fleck": "#d8e6d8", "skin": ["#c08a74", "#5a3428"], "blinkEvery": [3.5, 7.0] },
+      "eye": { "seed": 41, "tone": 0.5, "contrast": 1.25, "turn": 0.31, "flip": false, "skin": 1.08, "blinkEvery": [3.5, 7.0] },
       "human": { "gain": 1.0, "onset": [0.52, 0.16], "couple": [1.0, 0.25], "latency": [1.7, 0.4] },
       "replicant": { "gain": 0.8, "onset": [0.98, 0.24], "couple": [0.6, 0.25], "latency": [1.5, 0.15] }
     },
@@ -16,7 +16,7 @@
       "id": "x2", "number": "12", "stress": 0.03,
       "vitals": { "resp": 11.5, "pulse": 58, "blush": 19.0, "pupil": 3.0, "particles": 385 },
       "machine": { "initialDrift": 1.5, "driftRate": 0.35, "hiddenDrift": 0.6, "anomalyRate": 0.06 },
-      "eye": { "seed": 67, "iris": ["#3c4034", "#74785e", "#8a8a70", "#50543f", "#14150f"], "fleck": "#c8c09a", "skin": ["#96705e", "#3e2820"], "blinkEvery": [2.2, 4.5] },
+      "eye": { "seed": 67, "tone": 0.42, "contrast": 1.5, "turn": 0.64, "flip": true, "skin": 0.94, "blinkEvery": [2.2, 4.5] },
       "human": { "gain": 0.42, "onset": [0.60, 0.18], "couple": [0.9, 0.4], "latency": [2.6, 0.5] },
       "replicant": { "gain": 0.42, "onset": [0.86, 0.18], "couple": [0.75, 0.4], "latency": [2.5, 0.3] }
     },
@@ -24,7 +24,7 @@
       "id": "x3", "number": "19", "stress": 0.45,
       "vitals": { "resp": 17.0, "pulse": 91, "blush": 27.0, "pupil": 4.0, "particles": 430 },
       "machine": { "initialDrift": 1.8, "driftRate": 0.4, "hiddenDrift": 0.7, "anomalyRate": 0.08 },
-      "eye": { "seed": 89, "iris": ["#2c1a0e", "#5c3a1c", "#74502a", "#3c2814", "#0c0805"], "fleck": "#b88a4a", "skin": ["#8a5a42", "#38201a"], "blinkEvery": [1.6, 3.6] },
+      "eye": { "seed": 89, "tone": 0.33, "contrast": 1.8, "turn": 0.12, "flip": false, "skin": 0.88, "blinkEvery": [1.6, 3.6] },
       "human": { "gain": 1.1, "onset": [0.84, 0.24], "couple": [0.95, 0.26], "latency": [0.9, 0.35] },
       "replicant": { "gain": 1.05, "onset": [0.90, 0.24], "couple": [0.52, 0.26], "latency": [0.9, 0.3] }
     }

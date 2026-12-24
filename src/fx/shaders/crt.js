@@ -1,16 +1,20 @@
 // CRT ekran shader'ı: bombe, tarama çizgileri, fosfor, renk kayması,
-// kayan parazit bandı, sinyal bozulması, açılış/kapanış çizgisi.
+// kayan parazit bandı, sinyal bozulması, açılış/kapanış çizgisi. opts.under verilirse
+// (ana ekran) map saydam arayüzdür, altında o doku (göz) görünür.
 import * as THREE from 'three';
 import { NOISE } from './common.js';
 
 export function crtMaterial(map, opts = {}) {
   const o = {
     curvature: 3.4, scan: 0.55, lines: 240, chroma: 1.2, noise: 0.04, roll: 0.07,
-    tint: '#e4f7e8', bright: 1.3, mask: 0.12, reflect: 0.06, ...opts,
+    tint: '#e4f7e8', bright: 1.3, mask: 0.12, reflect: 0.06, under: null, ...opts,
   };
   return new THREE.ShaderMaterial({
+    defines: o.under ? { UNDER: 1 } : {},
     uniforms: {
       map: { value: map },
+      tUnder: { value: o.under },
+      uUnder: { value: 0 },
       uTime: { value: 0 },
       uPower: { value: 0 },
       uGlitch: { value: 0 },
@@ -30,10 +34,16 @@ export function crtMaterial(map, opts = {}) {
     vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
     fragmentShader: /* glsl */ `
       ${NOISE}
-      uniform sampler2D map;
+      uniform sampler2D map, tUnder; uniform float uUnder;
       uniform float uTime, uPower, uGlitch, uRoll, uCurv, uScan, uLines, uChroma, uNoise, uBright, uMask, uReflect, uFlicker, uMotion;
       uniform vec3 uTint;
       varying vec2 vUv;
+
+      #ifdef UNDER
+        vec3 pic(vec2 uv){ vec4 ui = texture2D(map, uv); return ui.rgb + texture2D(tUnder, uv).rgb * uUnder * (1.0 - ui.a); }
+      #else
+        vec3 pic(vec2 uv){ return texture2D(map, uv).rgb; }
+      #endif
 
       vec2 bend(vec2 uv){
         uv = uv * 2.0 - 1.0;
@@ -66,11 +76,11 @@ export function crtMaterial(map, opts = {}) {
 
         float ca = (uChroma + uGlitch * 6.0) / 640.0;
         vec3 col;
-        col.r = texture2D(map, suv + vec2(ca, 0.0)).r;
-        col.g = texture2D(map, suv).g;
-        col.b = texture2D(map, suv - vec2(ca, 0.0)).b;
+        col.r = pic(suv + vec2(ca, 0.0)).r;
+        col.g = pic(suv).g;
+        col.b = pic(suv - vec2(ca, 0.0)).b;
         // fosfor yayılması
-        vec3 halo = texture2D(map, suv + vec2(0.0, 1.5 / uLines)).rgb + texture2D(map, suv - vec2(0.0, 1.5 / uLines)).rgb;
+        vec3 halo = pic(suv + vec2(0.0, 1.5 / uLines)) + pic(suv - vec2(0.0, 1.5 / uLines));
         col = mix(col, halo * 0.5, 0.22);
         col *= uTint;
 

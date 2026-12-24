@@ -139,5 +139,8 @@ export class Stage {
     setPointScale(this.room.smoke.points, this.rig.viewHeightPx || innerHeight, this.rig.camera.fov);
   }
 
-  render() { this.post.composer.render(); }
+  render() {
+    this.machine.crt.renderEye(this.renderer);
+    this.post.composer.render();
+  }
 }

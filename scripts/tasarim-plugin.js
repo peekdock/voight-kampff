@@ -4,13 +4,13 @@
 //    (src/dev/export.js, adres: /?disa-aktar). Düzenlenmiş dosyalar asla ezilmez; dokunulmamış
 //    olanlar tazelenir. &uzerine ile hepsinin üzerine yazılır.
 // 2) Canlı uygulama: tasarim/ içinde düzenlenip kaydedilen PNG, oyunun okuduğu klasöre
-//    otomatik kopyalanır (oda/ → assets/images/room/, goz/ → assets/images/eye/).
+//    otomatik kopyalanır (oda/ → assets/images/room/).
 //    Dışa aktarmanın yazdığı, hiç dokunulmamış dosyalar kopyalanmaz; böylece yalnızca
 //    senin değiştirdiğin dosyalar oyundaki çizimin yerine geçer.
 import fs from 'node:fs';
 import path from 'node:path';
 
-const MAP = { oda: 'assets/images/room', goz: 'assets/images/eye' };
+const MAP = { oda: 'assets/images/room' };
 // Karşılaştırma sürümleri oyuna kopyalanmaz (oyun yalnızca machine.png'yi okur).
 const SKIP = /^oda\/machine-(?!key)/;
 
