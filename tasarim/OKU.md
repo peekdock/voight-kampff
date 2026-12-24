@@ -18,6 +18,8 @@ Makinenin renk şemaları yan yana: `_rehber/renk-secenekleri.png`. Oyunda denem
 (adlar: metalKirli, beyazTemiz, siyah80). Kalıcı seçim: `src/machine/kasalar/mevcut.js` → `VARSAYILAN_RENK`.
 Her şemanın gövdesi ayrı dosya: `oda/machine-<ad>.png` (ör. `machine-siyah80.png`). Düzenleyip kaydettiğin dosya,
 o şema seçiliyken oyuna geçer (ör. `?renk=siyah80`). Ekran, lamba ve tuş yerleri için `_rehber/machine-rehber.png`.
+Kasanın ışıkta parlaması bu dosyada değildir: pahların eğimi ve parlaklık `mevcut.js` → `relief()` içinde, çizimle aynı
+ölçülerdedir. Parçaların yerini değiştirirsen orayı da değiştir.
 
 Geri almak için dosyayı `assets/images/...` klasöründen sil; oyun çizime döner.
 

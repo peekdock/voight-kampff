@@ -83,13 +83,14 @@ export class Bellows {
       x.beginPath(); x.moveTo(q0[0], q0[1]); x.lineTo(q1[0], q1[1]); x.stroke();
     }
 
-    // plakalar (alttan üste)
+    // plakalar (alttan üste); körük kapanırken incelir ki aradaki kıvrımlar görünsün
+    const thin = Math.max(0.34, Math.min(1, (open / (PLATES - 1)) * len * 0.034));
     for (let i = 0; i < PLATES; i++) {
       const a = ang(i), top = i === PLATES - 1, base = i === 0;
-      const t0 = base ? 10 : top ? 10 : 5, t1 = base ? 14 : top ? 22 : 12;
+      const t0 = base ? 10 : top ? 10 : 5 * thin, t1 = base ? 14 : top ? 14 : 12 * thin;
       const [ax, ay] = this.at(a, 34), [bx, by] = this.at(a, len);
       const nx = -Math.sin(a), ny = Math.cos(a); // plakaya dik (aşağı doğru)
-      x.fillStyle = lg(x, ax, ay - t1, ax, ay + t1, [[0, top ? '#55595b' : '#3d4143'], [0.5, '#232627'], [1, '#111213']]);
+      x.fillStyle = lg(x, ax, ay - t1, ax, ay + t1, [[0, top ? '#74797b' : '#63686a'], [0.5, '#2b2f30'], [1, '#0e0f10']]);
       x.beginPath();
       x.moveTo(ax - nx * t0, ay - ny * t0);
       x.lineTo(bx - nx * t1, by - ny * t1);
@@ -97,7 +98,7 @@ export class Bellows {
       x.lineTo(ax + nx * t0 * 0.6, ay + ny * t0 * 0.6);
       x.closePath(); x.fill();
       // üst kenar ışığı
-      x.strokeStyle = top ? 'rgba(255,255,255,0.32)' : 'rgba(255,255,255,0.16)';
+      x.strokeStyle = top ? 'rgba(225,235,245,0.6)' : 'rgba(215,228,240,0.34)';
       x.lineWidth = 1.6;
       x.beginPath(); x.moveTo(ax - nx * t0, ay - ny * t0); x.lineTo(bx - nx * t1, by - ny * t1); x.stroke();
     }

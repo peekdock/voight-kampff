@@ -22,7 +22,7 @@ export class Stage {
     this.room = new Room({ quality });
     this.scene.add(this.room.group);
 
-    this.machine = new Machine();
+    this.machine = new Machine({ quality });
     // makine masanın ortasında: ne dibimizde ne arka uçta
     // (konseptteki gibi baskın: %45 büyük)
     const MS = 1.45;

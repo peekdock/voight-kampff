@@ -5,8 +5,9 @@ import * as THREE from 'three';
 import { assets, textureOr } from '../core/assets.js';
 import { litMaterial, glowMaterial, crtUniforms } from '../fx/materials.js';
 import { crtMaterial } from '../fx/shaders/crt.js';
+import { machineMaterial } from '../fx/shaders/machine.js';
 import { BODY, rectLocal, toLocal } from './layout.js';
-import { paintBody, paintKey, KASA } from './body.js';
+import { paintBody, paintKey, reliefTexture, KASA } from './body.js';
 import { RENK_NAME } from './kasalar/mevcut.js';
 import { AMBER } from './tema.js';
 import { Crt } from './crt.js';
@@ -35,7 +36,7 @@ class Lamp {
 }
 
 export class Machine {
-  constructor() {
+  constructor({ quality = 'high' } = {}) {
     const L = this.L = KASA.L;
     this.group = new THREE.Group();
     this.signals = new Signals();
@@ -47,7 +48,12 @@ export class Machine {
     // düzenlenmiş gövde: önce seçili renk şemasının dosyası (machine-<renk>.png), yoksa machine.png
     const ownFile = assets.image('images/room', `machine-${RENK_NAME}`) ? `machine-${RENK_NAME}` : 'machine';
     const bodyTex = textureOr('images/room', ownFile, paintBody);
-    this.bodyMat = litMaterial(bodyTex, { ambient: 0.66, beam: 0.6, crt: 1.2, alphaTest: 0.02, tint: KASA.tint });
+    const t0 = performance.now();
+    this.bodyMat = machineMaterial(bodyTex, reliefTexture(quality === 'high' ? 0.625 : 0.5), {
+      screens: [L.left, L.crt, L.right], colors: ['#1f7355', '#4fd6a0', '#c9cdbd'], px: [BODY.W, BODY.H], tint: KASA.tint, crt: crtUniforms,
+    });
+    this.reliefMs = Math.round(performance.now() - t0);
+    this.bodyMat.uniforms.uKey.value.set(L.keys[2].x + L.keySize.w / 2, L.keys[2].y + L.keySize.h / 2, 0.8);
     this.body = new THREE.Mesh(new THREE.PlaneGeometry(BODY.worldW, BODY.worldH), this.bodyMat);
     this.group.add(this.body);
 
@@ -187,5 +193,6 @@ export class Machine {
     // CRT ışığı sahneye vurur; ölçüm sırasında titrer
     const flick = this.crt.measuring && !this.reduce ? 0.82 + Math.random() * 0.3 : 1;
     crtUniforms.uCrtI.value = this.crt.power * 0.95 * flick * (1 - this.crt.glitch * 0.4);
+    this.bodyMat.uniforms.uScrI.value = crtUniforms.uCrtI.value;
   }
 }

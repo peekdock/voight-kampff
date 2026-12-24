@@ -2,7 +2,8 @@
 // kayan parazit bandı, sinyal bozulması, açılış/kapanış çizgisi. opts.under verilirse
 // (ana ekran) map saydam arayüzdür, altında o doku (göz) görünür.
 import * as THREE from 'three';
-import { NOISE } from './common.js';
+import { NOISE, LIGHT, VERT_WORLD, lightUniforms } from './common.js';
+import { FRONT_ENV } from './machine.js';
 
 export function crtMaterial(map, opts = {}) {
   const o = {
@@ -12,6 +13,7 @@ export function crtMaterial(map, opts = {}) {
   return new THREE.ShaderMaterial({
     defines: o.under ? { UNDER: 1 } : {},
     uniforms: {
+      ...lightUniforms,
       map: { value: map },
       tUnder: { value: o.under },
       uUnder: { value: 0 },
@@ -31,13 +33,15 @@ export function crtMaterial(map, opts = {}) {
       uFlicker: { value: 0.03 },
       uMotion: { value: 1 },
     },
-    vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+    vertexShader: VERT_WORLD,
     fragmentShader: /* glsl */ `
       ${NOISE}
+      ${LIGHT}
+      ${FRONT_ENV}
       uniform sampler2D map, tUnder; uniform float uUnder;
       uniform float uTime, uPower, uGlitch, uRoll, uCurv, uScan, uLines, uChroma, uNoise, uBright, uMask, uReflect, uFlicker, uMotion;
       uniform vec3 uTint;
-      varying vec2 vUv;
+      varying vec2 vUv; varying vec3 vWorld;
 
       #ifdef UNDER
         vec3 pic(vec2 uv){ vec4 ui = texture2D(map, uv); return ui.rgb + texture2D(tUnder, uv).rgb * uUnder * (1.0 - ui.a); }
@@ -113,8 +117,8 @@ export function crtMaterial(map, opts = {}) {
 
         col *= inside;
         // cam yansıması (tüp kapalıyken de görünür); bombeli görüntünün dışı tam siyah
-        float refl = smoothstep(0.55, 0.0, length((vUv - vec2(0.28, 0.78)) * vec2(1.0, 1.6)));
-        col += vec3(0.55, 0.7, 0.68) * refl * uReflect * inside;
+        vec3 N = normalize(vec3((vUv - 0.5) * vec2(0.8, 0.62), 1.0)), V = normalize(cameraPosition - vWorld);
+        col += (frontEnv(vWorld, reflect(-V, N), 0.45) * 0.7 + vec3(0.1, 0.13, 0.13) * vUv.y) * uReflect * inside;
         gl_FragColor = vec4(max(col, 0.0), 1.0);
       }`,
   });

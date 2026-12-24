@@ -4,6 +4,7 @@
 import { mk, rr } from '../scene/paint.js';
 import { BODY } from './layout.js';
 import mevcut from './kasalar/mevcut.js';
+import { Kabartma } from './kasalar/kabartma.js';
 import { AMBER_LIT } from './tema.js';
 
 export const KASA = mevcut;
@@ -12,6 +13,13 @@ export function paintBody(renk) {
   const c = mk(BODY.W, BODY.H), x = c.getContext('2d');
   KASA.paint(x, BODY.W, BODY.H, renk);
   return c;
+}
+
+// Gövdenin eğim ve parlaklık haritası. scale: çizim tuvaline göre çözünürlük.
+export function reliefTexture(scale) {
+  const k = new Kabartma(BODY.W, BODY.H, scale);
+  KASA.relief(k, BODY.W);
+  return k.texture();
 }
 
 // Ön paneldeki üç tuş (biri amber yanar).

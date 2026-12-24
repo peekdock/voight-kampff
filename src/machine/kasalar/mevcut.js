@@ -243,4 +243,72 @@ export default {
     if (renk.wear) wear(x);
     weather(x, W, H, PC, { from: 320, dirt: !renk.clean });
   },
+  // Çizilen parçaların eğimi ve parlaklığı (paint ile aynı ölçüler, aynı sıra).
+  relief(k, W) {
+    const BOYA = 0.52, PLASTIK = 0.72, MAT = 0.15, METAL = 0.95;
+    // kaide
+    k.rr(28, 1138, W - 56, 24, 6, { bevel: 4, slope: 0.3, tilt: 0.8, gloss: 0.5 });
+    k.rr(28, 1158, W - 56, 100, 10, { bevel: 9, slope: 0.75, gloss: 0.5 });
+    k.slots(90, 1184, 340, 46, 16); k.slots(W - 430, 1184, 340, 46, 16);
+    for (const [px, py, w] of [[40, 540, 620], [1388, 540, 620], [628, 452, 792]]) k.shade(px, 1140, w, 10, 4, 34, 0.55);
+
+    const module = (px, py, w, h, top, r) => {
+      k.shade(px, py, w, h, r, 40, 0.4);
+      k.rr(px, py - top, w, top + r + 6, r, { bevel: 12, slope: 0.86, tilt: 0.72, gloss: BOYA });
+      k.rr(px, py, w, h, r, { bevel: 15, slope: 0.82, gloss: BOYA });
+    };
+    // Tüp çerçevesi: dışta ince pah, sonra ekrana doğru inen parlak eğim, dipte mat yuva.
+    const frame = (s, pad, r, hood) => {
+      const x0 = s.x - pad, y0 = s.y - pad, w = s.w + pad * 2, h = s.h + pad * 2;
+      if (hood) {
+        const hp = Math.round(pad * 0.4);
+        k.shade(x0 - hp, y0 - hp, w + hp * 2, h * 0.74, r + hp, 26, 0.4);
+        k.rr(x0 - hp, y0 - hp, w + hp * 2, h * 0.74, r + hp, { bevel: 13, slope: 0.84, gloss: BOYA + 0.06 });
+      } else k.shade(x0, y0, w, h, r, 14, 0.35);
+      k.rr(x0, y0, w, h, r, { bevel: 7, slope: 0.7, gloss: PLASTIK });
+      const i = pad * 0.3;
+      k.rr(x0 + i, y0 + i, w - i * 2, h - i * 2, r * 0.85, { dir: -1, bevel: pad - i - 6, slope: 0.74, gloss: PLASTIK });
+      k.rr(s.x - 10, s.y - 10, s.w + 20, s.h + 20, 18, { dir: -1, bevel: 8, slope: 0.6, gloss: MAT, ao: 0.6 });
+    };
+    const screwAt = (px, py) => { k.shade(px - 6, py - 6, 12, 12, 6, 7, 0.4); k.dome(px, py, 7, { slope: 0.75, gloss: METAL }); };
+    const socket = (px, py, w, h, r) => k.rr(px, py, w, h, r, { dir: -1, bevel: 6, slope: 0.8, gloss: 0.35, ao: 0.75 });
+
+    for (const [px, s] of [[40, L.left], [1388, L.right]]) {
+      module(px, 540, 620, 610, 30, 22);
+      frame(s, 34, 30);
+      // koyu alt bant: üstünde ince oluk
+      k.rr(px + 2, TRIM_Y, 616, 118, 20, { bevel: 12, slope: 0.72, gloss: 0.6 });
+      k.rr(px + 2, TRIM_Y - 5, 616, 6, 1, { dir: -1, bevel: 3, slope: 0.8, gloss: MAT, ao: 0.6 });
+      for (const sx of [px + 26, px + 594]) { screwAt(sx, 566); screwAt(sx, 1124); }
+    }
+    socket(L.alarm.x - 12, L.alarm.y - 9, L.alarm.w + 24, L.alarm.h + 18, 8);
+    socket(L.stressLamp.x - 22, L.stressLamp.y - 22, 44, 44, 22);
+    socket(L.calLamp.x - 17, L.calLamp.y - 17, 34, 34, 17);
+    for (const kx of [1770, 1890]) {
+      k.shade(kx - 28, 1038, 56, 56, 28, 14, 0.5);
+      k.dome(kx, 1066, 28, { slope: 0.85, gloss: 0.7, pow: 3 });
+      k.dome(kx, 1066, 18, { slope: 0.35, gloss: 0.78 });
+    }
+
+    // sensör kolu ve kamerası
+    k.rod(1900, 548, 1940, 382, 24, { gloss: METAL }); k.rod(1940, 382, 1880, 252, 24, { gloss: METAL });
+    k.dome(1940, 382, 20, { slope: 0.85, gloss: 0.6 }); k.dome(1900, 548, 20, { slope: 0.85, gloss: 0.6 });
+    k.rr(1774, 156, 182, 116, 16, { bevel: 16, slope: 0.84, gloss: BOYA });
+    k.rr(1800, 182, 64, 64, 32, { dir: -1, bevel: 8, slope: 0.8, gloss: PLASTIK });
+    k.dome(1832, 214, 26, { slope: 0.8, gloss: 0.8 });
+
+    // orta modül
+    module(628, 452, 792, 698, 28, 26);
+    k.rr(690, 418, 668, 34, 8, { bevel: 9, slope: 0.8, tilt: 0.3, gloss: 0.6 });
+    frame(L.crt, 44, 40, true);
+    socket(L.led.x - 10, L.led.y - 7, L.led.w + 20, L.led.h + 14, 5);
+    for (let r = 0; r < 7; r++) for (let q = 0; q < 3; q++) k.dome(1354 + q * 16, 584 + r * 20, 5, { slope: -0.8, gloss: MAT, ao: 0.6 });
+    for (const s of L.keys) socket(s.x - 8, s.y - 8, L.keySize.w + 16, L.keySize.h + 16, 8);
+    k.slots(760, 1006, 520, 72, 24);
+    socket(660, 1100, 60, 28, 6);
+    k.rr(1100, 1104, 50, 18, 4, { bevel: 6, slope: 0.7, gloss: 0.6 });
+    k.rr(1196, 1098, 150, 30, 3, { bevel: 4, slope: 0.6, gloss: PLASTIK });
+    for (const sx of [652, 1396]) { screwAt(sx, 474); screwAt(sx, 1124); }
+    k.finish();
+  },
 };
