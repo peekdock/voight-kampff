@@ -6,6 +6,7 @@ import { sleep, guard } from './async.js';
 import { t, voiceId } from './strings.js';
 import { save } from './save.js';
 import { Examination, subjects } from '../test/examination.js';
+import { Shift } from '../test/shift.js';
 import { questions } from '../test/questions.js';
 import { hud, screen } from '../ui/overlay.js';
 import { choices } from '../ui/choices.js';
@@ -81,8 +82,65 @@ export function examinerStates(G) {
   let lastId = null; // teşhis odasına dönünce aynı kişi seçili kalsın
 
   return {
+    // Vardiya masası: iki denek arasında haber, sıradaki dosya ve testin kuralları.
+    X_SHIFT: {
+      async enter(_, tk) {
+        G.iv = null;
+        hud.show(false);
+        screen.fade(1, 500);
+        casefile.loading();
+        G.shift = Shift.resume(save.data.shift) ?? Shift.start(save.data.nights.played + 1);
+        save.data.shift = G.shift.s;
+        save.write();
+        const people = G.stage.loadPeople(subjects.map((s) => s.id)).then(() => true);
+        await guard(Promise.race([people, sleep(15000)]), tk)
+          .catch((e) => { if (isAbort(e)) throw e; console.warn('[denekler]', e); });
+        G.stage.setView('room');
+        G.stage.unseat();
+        G.cut('wide');
+        if (G.shift.over) return G.fsm.go('X_DAWN');
+        casefile.desk(G.stage, G.shift, {
+          onNext: () => { casefile.hide(); sfx.play('cell-door', { gain: 0.8 }); G.fsm.go('X_INTRO', G.shift.subject); },
+          onMenu: () => G.fsm.go('LEAVE', { to: 'TITLE' }),
+        });
+        screen.fade(0.25, 1400);
+        sfx.play(G.shift.effect ? 'warn' : 'relays', { n: 3 });
+      },
+    },
+
+    // Karar dosyaya girer; doğru olup olmadığı şimdi söylenmez.
+    X_FILED: {
+      async enter(kind, tk) {
+        G.shift.file(kind, G.iv.readings);
+        save.write();
+        sfx.play('stamp');
+        await sleep(500, tk);
+        G.fsm.go('LEAVE', { to: G.shift.over ? 'X_DAWN' : 'X_SHIFT' });
+      },
+    },
+
+    // Sabah (ya da vardiya elden alınınca): dosyalar tek tek açılır.
+    X_DAWN: {
+      async enter(_, tk) {
+        const S = G.shift, N = save.data.nights;
+        G.iv = null;
+        hud.show(false);
+        G.stage.unseat();
+        G.cut('wide');
+        if (!S.s.counted) { S.s.counted = true; N.played++; N.best = Math.max(N.best, S.right); save.write(); }
+        const leave = (to) => { save.data.shift = null; save.write(); G.fsm.go('LEAVE', { to }); };
+        casefile.dawn(G.stage, S, { best: N.best, onNew: () => leave('X_SHIFT'), onMenu: () => leave('TITLE') });
+        screen.fade(0.2, 2200);
+        await sleep(900, tk);
+        for (let i = 0; i < S.log.length; i++) { await sleep(620, tk); sfx.play('stamp', { gain: 0.5 }); }
+        await sleep(700, tk);
+        music.sting(S.over === 'dawn' && S.right * 2 > S.log.length ? 'resolve' : 'dread');
+      },
+    },
+
     X_FILES: {
       async enter(_, tk) {
+        G.shift = null;
         G.iv = null;
         hud.show(false);
         screen.fade(1, 500);
@@ -112,7 +170,7 @@ export function examinerStates(G) {
 
     X_INTRO: {
       async enter(subject, tk) {
-        G.seat(subject, new Examination(subject, save.data.examined[subject.id] ??= []));
+        G.seat(subject, new Examination(subject, save.data.examined[subject.id] ??= [], undefined, G.shift?.rules()));
         const name = X(`subjects.${subject.id}.name`);
         counter();
         G.stage.seatPerson(subject.id);
@@ -180,7 +238,7 @@ export function examinerStates(G) {
         G.cut(seated() ? 'subject' : 'wide');
         hud.show(false);
         music.sting('decision');
-        casefile.decide(G.stage, G.iv, { onDecide: (kind) => G.fsm.go('X_OPEN', kind) });
+        casefile.decide(G.stage, G.iv, { onDecide: (kind) => G.fsm.go(G.shift ? 'X_FILED' : 'X_OPEN', kind) });
       },
     },
 

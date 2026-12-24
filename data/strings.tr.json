@@ -14,6 +14,8 @@
     "note": "Otur ve ölçül ya da sorgucunun yerine geç, kimin insan olduğuna sen karar ver. İki durumda da makine hüküm vermez.",
     "start": "Teste gir",
     "examine": "Testi sen yap",
+    "shift": "Gece vardiyası",
+    "shiftOn": "Vardiyaya dön ({n} / {total})",
     "settings": "Ayarlar",
     "hint": "Kulaklık önerilir. Ses, odaya girdiğinde açılır. Seçimler: 1–5 ya da tıkla.",
     "inspired": "Blade Runner'dan esinlenen bir empati testi",
@@ -874,6 +876,70 @@
     "score": "Doğru karar: {total} kararda {right}",
     "again": "Yeniden sorgula",
     "files": "Diğer denekler",
+    "shift": {
+      "title": "GECE VARDİYASI {n}",
+      "progress": "Denek {n} / {total}",
+      "strikes": "Şikâyet",
+      "next": "Sıradaki",
+      "call": "İçeri al",
+      "later": "Sonra devam et",
+      "start": [
+        "Bu gece listede altı isim var. Yağmur öğleden beri dinmedi.",
+        "Masada altı dosya var. Kahve çoktan soğumuş."
+      ],
+      "waiting": "İlk form yukarı gitti. Daha haber yok.",
+      "news": {
+        "human_human": [
+          "{name}: son tramvayda görülmüş, cama yaslanıp uyumuş. Şikâyet eden yok.",
+          "{name}: evine varmış. Bir komşusu doğruladı."
+        ],
+        "replicant_replicant": [
+          "{name}: aşağıda kaydı açtılar. Dediğin çıktı.",
+          "{name}: kayıt damganı doğruladı. Aşağı inerken tek kelime etmemiş."
+        ],
+        "human_replicant": [
+          "{name}: eve hiç gitmemiş. Bu akşam limanda bir bekçi bulundu. Çıkış kâğıdında senin imzan var.",
+          "{name}: buradan çıkıp bir eczaneye girmiş. İki kişi o eczaneden çıkamadı."
+        ],
+        "replicant_human": [
+          "{name}: kız kardeşi danışmada, elinde doğum kaydı var. Kayıt gerçek.",
+          "{name}: lobiden biri fotoğraf albümüyle geldi. Bütün sayfalar doğru."
+        ]
+      },
+      "effect": {
+        "nerves": "Bekleme odası duymuş. Sıradaki denek karşına korkuyla oturacak.",
+        "cut": "Amirin artık saate bakıyor. Sıradaki testte bir soru hakkın eksik."
+      },
+      "again": "Aynı yüz, aynı kâğıtlar. Aynı kişi olmayabilir.",
+      "tier": [
+        "",
+        "Gece yarısından sonra daha iyi yapılmış olanları gönderiyorlar. Soru az, fark küçük.",
+        "Makine bütün gece açık kaldı, ısındı. Bazı okumalar yanlış çıkacak."
+      ],
+      "rule": "{q} soru · üstüne gitmek için {p} hak",
+      "ruleOne": "{q} soru · üstüne gitmek için 1 hak",
+      "score": "{total} kararda {right} doğru",
+      "stamped": "Damgan: {kind}",
+      "ok": "doğru karar",
+      "no": "yanlış karar",
+      "rank": {
+        "all": "Sabah oldu. İmzanı atıp çıkıyorsun, yukarıda kimsenin söyleyecek sözü yok. Bu daha önce hiç olmamıştı.",
+        "good": "Sabah oldu. Liste bitti. Seni yine çağıracaklar.",
+        "poor": "Sabah oldu. Liste bitti. Yukarıda biri onu ikinci kez okuyor.",
+        "out": "Üçüncü şikâyet güneşten önce geldi. Rozetin masada kalıyor."
+      },
+      "free": "{n} replikant elini kolunu sallayarak çıktı.",
+      "freeOne": "Bir replikant elini kolunu sallayarak çıktı.",
+      "lost": "{n} insan buradan hiç çıkamadı.",
+      "lostOne": "Bir insan buradan hiç çıkamadı.",
+      "clean": "Bu gece kimseye haksızlık edilmedi.",
+      "best": "En iyi gecen: {n} / {total}",
+      "new": "Yeni vardiya",
+      "cardKicker": "GECE VARDİYAM · {n}",
+      "cardOut": "GÖREVDEN ALINDI",
+      "text": "Voight-Kampff makinesinin başında bir gece vardiyası tuttum: {total} kararda {right} doğru. Sen insanı replikanttan ayırabilir misin?",
+      "textOut": "Voight-Kampff gece vardiyasının ortasında görevden alındım: {total} kararda {right} doğru. Sen daha iyisini yapar mısın?"
+    },
     "subjects": {
       "x1": {
         "name": "Mara Ellin",

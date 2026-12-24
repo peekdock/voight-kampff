@@ -11,7 +11,7 @@ const WORDMARK = `${import.meta.env.BASE_URL}brand/wordmark.png`;
 
 export const gate = {
   el: $('#gate'),
-  show({ canContinue = false, onStart, onExamine, onContinue, onSettings }) {
+  show({ onStart, onExamine, onShift, shift = null, onSettings }) {
     const start = h('button', { type: 'button', class: 'ghost', text: t('title.start'), onclick: () => onStart() });
     let hero = this.el.querySelector('.gate-hero');
     if (!hero) { hero = h('div', { class: 'gate-hero' }); this.el.prepend(hero); }
@@ -25,7 +25,8 @@ export const gate = {
       h('div', { class: 'row' },
         start,
         h('button', { type: 'button', class: 'ghost', text: t('title.examine'), onclick: () => onExamine() }),
-        canContinue ? h('button', { type: 'button', class: 'ghost', text: t('title.continue'), onclick: () => onContinue() }) : null,
+        // shift: süren vardiyanın kaçıncı deneğinde kalındığı
+        h('button', { type: 'button', class: 'ghost', text: shift ? t('title.shiftOn', shift) : t('title.shift'), onclick: () => onShift() }),
         h('button', { type: 'button', class: 'ghost quiet', text: t('title.settings'), onclick: () => onSettings() })),
       h('p', { class: 'hint', text: t('title.hint') }),
       h('div', { class: 'disclaimer' },

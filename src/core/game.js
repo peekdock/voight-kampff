@@ -20,6 +20,7 @@ import { sfx } from '../audio/sfx.js';
 import { ambience } from '../audio/ambience.js';
 import { music } from '../audio/music.js';
 import { examinerStates } from './examiner.js';
+import { Shift, SIZE } from '../test/shift.js';
 import player from '../../data/subjects/player.json';
 
 // Her oyuncunun gözü kendine özgüdür: ilk oyunda seçilir, bu tarayıcıda hep aynı kalır.
@@ -163,14 +164,18 @@ export class Game {
 
       TITLE: {
         enter() {
+          G.shift = null;
           G.stage.setView('room');
           G.stage.unseat();
           G.cut('wide');
           screen.fade(0.55, 600);
+          const on = Shift.resume(save.data.shift);
           hud.show(false);
           gate.show({
             onStart: () => begin('INTRO', { first: true }),
             onExamine: () => begin('X_FILES'),
+            shift: on && !on.over ? { n: on.step + 1, total: SIZE } : null,
+            onShift: () => begin('X_SHIFT'),
             onSettings: () => settingsUI.show(),
           });
         },

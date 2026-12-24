@@ -72,12 +72,12 @@
 #examiner.single .x-tab::after { display: none; }
 
 /* ---------- karar ve rapor ---------- */
-#examiner:is(.decide, .report) .x-panel {
+#examiner:is(.decide, .report, .desk, .dawn) .x-panel {
   position: absolute; top: 0; right: 0; bottom: 0; width: min(56vw, 760px); overflow: auto; outline: none;
   padding: calc(env(safe-area-inset-top, 0px) + 58px) 40px 32px 44px; display: flex; flex-direction: column; gap: 20px;
   background: linear-gradient(90deg, rgba(3, 7, 8, .82), rgba(3, 7, 8, .95) 14%); border-left: 1px solid var(--line);
 }
-#examiner:is(.decide, .report) .x-panel > * { flex: none; }
+#examiner:is(.decide, .report, .desk, .dawn) .x-panel > * { flex: none; }
 #examiner .x-id.row { display: flex; align-items: center; gap: 16px; }
 #examiner .thumb { width: 84px; height: 84px; object-fit: cover; }
 #examiner.decide .x-id h2 { margin: 6px 0 0; }
@@ -131,6 +131,38 @@
 #examiner.report .x-actions { margin-top: auto; }
 @keyframes verdictIn { from { opacity: 0; letter-spacing: .3em; } }
 
+/* ---------- vardiya ---------- */
+#examiner:is(.desk, .dawn) .x-panel { gap: 24px; }
+#examiner:is(.desk, .dawn) .x-actions { margin-top: auto; }
+.x-pips { display: flex; align-items: center; gap: 7px; margin-top: 12px !important; }
+.x-pips i { width: 26px; height: 4px; background: rgba(160, 205, 198, .2); }
+.x-pips i.done { background: var(--teal-dim); }
+.x-pips i.now { background: var(--amber); }
+.x-pips span { margin-left: 9px; font: 400 12px/1 var(--f-mono); color: rgba(214, 230, 224, .8); }
+.x-news { border-left: 2px solid var(--line); padding-left: 18px; }
+.x-news.bad { border-color: var(--alarm); }
+.x-effect { margin-top: 10px !important; font-size: 15.5px; line-height: 1.5; color: #ffc56a; }
+.x-marks { display: flex; align-items: center; gap: 7px; margin-top: 12px !important; font: 400 12px/1 var(--f-mono); color: rgba(200, 222, 216, .72); }
+.x-marks i { width: 10px; height: 10px; border: 1px solid rgba(200, 222, 216, .45); transform: rotate(45deg); margin-left: 5px; }
+.x-marks i.on { background: var(--alarm); border-color: var(--alarm); }
+.x-marks b { font-weight: 400; margin-left: 5px; }
+.x-next { display: grid; gap: 14px; padding-top: 22px; border-top: 1px solid var(--line); }
+#examiner .x-next h2 { margin: 4px 0; font-size: clamp(24px, 2.3vw, 34px); }
+.x-twin { font: italic 400 16px/1.5 var(--f-sub); color: #ffc56a; }
+.x-tier { font-size: 15px; line-height: 1.5; color: rgba(228, 238, 233, .84); }
+.x-rule { font: 400 13px/1.5 var(--f-mono); color: var(--amber); }
+.x-raw ul { padding-left: 1.2em; margin-top: 10px !important; font: 400 14.5px/1.5 var(--f-sub); }
+#examiner.dawn .truth { margin: 10px 0 12px; font-size: clamp(30px, 3.6vw, 54px); font-weight: 200; }
+#examiner.dawn .x-hint { margin-top: 8px; font: 400 13px/1.5 var(--f-mono); color: rgba(200, 222, 216, .8); }
+#examiner.dawn :is(.x-top .truth, .x-top .x-out, .x-top .x-hint, .x-score) { animation: xIn .9s ease 5.2s both; }
+.x-log { list-style: none; margin: 0; padding: 0; }
+.x-log li { display: grid; grid-template-columns: 46px 1fr auto; gap: 14px; align-items: center; padding: 8px 0; border-top: 1px solid rgba(160, 205, 198, .12); animation: xIn .5s ease calc(1.3s + var(--i) * .62s) both; }
+#examiner .x-log .thumb { width: 46px; height: 46px; }
+.x-log b { display: block; font: 400 15px/1.35 var(--f-title); letter-spacing: .06em; }
+.x-log span { font: 400 12px/1.4 var(--f-mono); color: rgba(200, 222, 216, .75); }
+.x-log .open { text-align: right; }
+.x-log .wrong .open b, .x-log .wrong .open span { color: #ffc56a; }
+
 /* ---------- mühürlü kayıt ---------- */
 #examiner.reveal .x-panel {
   position: absolute; left: 0; right: 0; bottom: 0; max-height: 100%; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;
@@ -171,11 +203,11 @@
 
 /* büyük ekran: grafik ve yazılar paneli doldurur */
 @media (min-width: 1500px) and (min-height: 860px) {
-  #examiner:is(.decide, .report) .x-panel { width: min(52vw, 900px); padding-left: 56px; padding-right: 52px; gap: 28px; }
+  #examiner:is(.decide, .report, .desk, .dawn) .x-panel { width: min(52vw, 900px); padding-left: 56px; padding-right: 52px; gap: 28px; }
   .x-chart { font-size: 14px; }
   .x-cols b { font-size: 15px; }
   .x-cols small, .x-row .q em { font-size: 12.5px; }
-  #examiner:is(.decide, .report) .x-row:not(.x-cols) { min-height: 54px; }
+  #examiner:is(.decide, .report, .desk, .dawn) .x-row:not(.x-cols) { min-height: 54px; }
   .x-row .bar { height: 9px; }
   .x-raw { font-size: 13px; }
 }
@@ -184,7 +216,7 @@
   #examiner.single .x-head { top: calc(env(safe-area-inset-top, 0px) + 34px); }
   #examiner.list .x-panel { padding: 18px var(--gutter) calc(env(safe-area-inset-bottom, 0px) + 18px); gap: 16px; }
   #examiner .x-file { grid-template-columns: 1fr; gap: 10px; }
-  #examiner:is(.decide, .report) .x-panel { top: auto; left: 0; width: auto; height: 68vh; height: 68dvh; padding: 20px var(--gutter) calc(env(safe-area-inset-bottom, 0px) + 18px); gap: 16px; border-left: 0; border-top: 1px solid var(--line); background: rgba(3, 7, 8, .95); }
+  #examiner:is(.decide, .report, .desk, .dawn) .x-panel { top: auto; left: 0; width: auto; height: 68vh; height: 68dvh; padding: 20px var(--gutter) calc(env(safe-area-inset-bottom, 0px) + 18px); gap: 16px; border-left: 0; border-top: 1px solid var(--line); background: rgba(3, 7, 8, .95); }
   .x-row { grid-template-columns: 1fr 1fr; gap: 0 18px; padding: 7px 0 3px; }
   .x-row .q { grid-column: 1 / -1; }
   .x-row .q em { display: inline; margin-left: .8em; }

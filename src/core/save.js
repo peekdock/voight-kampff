@@ -26,6 +26,8 @@ const defaults = () => ({
   eye: 0,         // oyuncunun gözünün tohumu (game.js, ownEye)
   examiner: {},   // sorgucu modu: { x1: { played, right } }
   deck: {},       // denek modunun soru destesi: { bag: [[id ×7] …], asked: [son 14 id] }
+  shift: null,    // süren vardiya (test/shift.js); bitip rapor kapanınca silinir
+  nights: { played: 0, best: 0 }, // tamamlanan vardiyalar
   examined: {},   // sorgucu modunda deneğe son sorulanlar: { x1: [id …] }
 });
 

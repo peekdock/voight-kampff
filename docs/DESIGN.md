@@ -98,6 +98,9 @@ Konsept şemasına göre, masaya karşıdan ve göz hizasından bakan simetrik o
   Hareketi azalt açıkken ışık çakmaz, yalnızca gürler.
 - **Rapor** (`casefile.report()`): sağdaki koyu panel, sorgucu modunun karar ekranıyla aynı dil. Sırasıyla karar,
   sorgucunun nedeni (`examinerNotes()`; içerik, hız, tutarlılık), okumaların grafiği ve açılır rakam dökümü.
+- **Vardiya** (`src/test/shift.js`, `data/shift.json`): bir gecede altı denek; `X_SHIFT` (masa) → `X_INTRO`…`X_DECIDE` → `X_FILED` → `X_SHIFT` ya da `X_DAWN` (sabah raporu).
+  Soru ve baskı hakkı azalır, replikantın değerleri insana yaklaşır (`blur`), makine bozulur (`anomaly`, `drift`). Bir kararın haberi bir denek sonra gelir: serbest
+  kalan replikant sıradakini gerer (`nerves`), haksız yere replikant denen insan bir soru eksiltir (`cut`); üç şikâyette vardiya biter. Durum `save.data.shift` içindedir.
 - **Denek sesleri:** 114 cevap İngilizce kayıtlıdır (`examiner-subjects-<x>-answers-<q>`, `-press-<n>`), `tools/ses/seslendir_denek.py` üretir. Aynı kayıt insanda da
   replikantta da çalar: ses ipucu vermez. Ağız hareketi çalan sesin frekanslarından gelir (`voice.mouth()` → `Person.talk`); kayıt yoksa rastgele oynar.
 - **Paylaşım kartı** (`src/ui/sharecard.js`): iki modun sonunda "Sonucu paylaş". 1080×1350 JPEG tarayıcıda çizilir, sunucuya gitmez: oyuncunun

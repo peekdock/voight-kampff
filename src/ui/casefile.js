@@ -11,6 +11,7 @@ import { subjects } from '../test/examination.js';
 import { readingsChart, readingSections } from './readings.js';
 import { sfx } from '../audio/sfx.js';
 import { openShare } from './sharecard.js';
+import { SIZE, STRIKES, DAWN } from '../test/shift.js';
 
 const X = (k, vars) => t(`examiner.${k}`, vars);
 const S = (s, k) => X(`subjects.${s.id}.${k}`);
@@ -184,6 +185,73 @@ export const casefile = {
       h('div', { class: 'x-actions' }, btn(X('files'), onFiles, 'main'), again, share, btn(X('back'), onMenu, 'quiet')));
     open('reveal', [panel], X('openedTitle'));
     track(panel, (r) => stage.rig.setPanel({ side: 0, top: 0, bottom: Math.min(innerHeight * 0.56, r.height * 0.86) }));
+  },
+
+  // Vardiya masası: son haber, onun sonucu, sıradaki dosya ve testin kuralları.
+  desk(stage, shift, { onNext, onMenu }) {
+    const W = (k, v) => X(`shift.${k}`, v), s = shift.subject, c = shift.cfg, r = shift.rules(), n = shift.news;
+    const name = (id) => X(`subjects.${id}.name`);
+    const pick = (list) => list[(shift.s.night + shift.step) % list.length];
+    const tier = shift.step && shift.cfg.tier !== shift.tierBefore ? W(`tier.${c.tier}`) : null;
+    let sent = false;
+    const once = (f) => () => { if (!sent) { sent = true; root.classList.remove('on'); f(); } };
+    const go = btn(W('call'), once(onNext), 'main');
+    const panel = h('section', { class: 'x-panel', tabindex: '-1' },
+      h('header', { class: 'x-top' },
+        h('p', { class: 'x-kick', text: `${W('title', { n: shift.s.night })} · ${c.time}` }),
+        h('p', { class: 'x-pips', role: 'img', 'aria-label': W('progress', { n: shift.step + 1, total: SIZE }) },
+          [...Array(SIZE)].map((_, i) => h('i', { class: i < shift.step ? 'done' : i === shift.step ? 'now' : '' })),
+          h('span', { text: W('progress', { n: shift.step + 1, total: SIZE }) }))),
+      h('div', { class: `x-news ${shift.effect ? 'bad' : ''}` },
+        h('p', { class: 'x-out', text: !shift.step ? pick(W('start')) : !n ? W('waiting') : pick(W(`news.${n.kind}_${n.truth}`, { name: name(n.id) })) }),
+        shift.effect ? h('p', { class: 'x-effect', text: W(`effect.${shift.effect}`) }) : null,
+        h('p', { class: 'x-marks' }, h('span', { text: W('strikes') }), [...Array(STRIKES)].map((_, i) => h('i', { class: i < shift.strikes ? 'on' : '' })), h('b', { text: `${shift.strikes} / ${STRIKES}` }))),
+      h('div', { class: 'x-next' },
+        h('div', { class: 'x-id row' }, portrait(s, 'thumb'), h('div', {},
+          h('p', { class: 'x-kick', text: `${W('next')} · ${t('hud.subject', { n: s.number })}` }),
+          h('h2', { text: name(s.id) }),
+          h('p', { class: 'x-facts' }, h('span', { text: S(s, 'age') }), h('span', { text: S(s, 'job') })))),
+        shift.again ? h('p', { class: 'x-twin', text: W('again') }) : null,
+        h('p', { class: 'x-note', text: S(s, 'file') }),
+        tier ? h('p', { class: 'x-tier', text: tier }) : null,
+        h('p', { class: 'x-rule', text: W(r.presses > 1 ? 'rule' : 'ruleOne', { q: r.questions, p: r.presses }) })),
+      h('details', { class: 'x-raw' }, h('summary', { text: X('manual') }), h('ul', {}, X('notes').map((k) => h('li', { text: k })))),
+      h('div', { class: 'x-actions' }, go, btn(W('later'), once(onMenu), 'quiet')));
+    open('desk', [panel], W('title', { n: shift.s.night }));
+    track(panel, beside(stage));
+    go.focus({ preventScroll: true });
+  },
+
+  // Sabah raporu: gecenin dosyaları sırayla açılır.
+  dawn(stage, shift, { best, onNew, onMenu }) {
+    const W = (k, v) => X(`shift.${k}`, v), L = shift.log, n = L.length, right = shift.right, out = shift.over === 'suspended';
+    const count = (kind, truth) => L.filter((e) => e.kind === kind && e.truth === truth).length;
+    const free = count('human', 'replicant'), lost = count('replicant', 'human');
+    const rank = out ? 'out' : right === SIZE ? 'all' : right >= SIZE - 2 ? 'good' : 'poor';
+    const toll = [free ? W(free > 1 ? 'free' : 'freeOne', { n: free }) : '', lost ? W(lost > 1 ? 'lost' : 'lostOne', { n: lost }) : ''].filter(Boolean).join(' ');
+    let sent = false;
+    const once = (f) => () => { if (!sent) { sent = true; f(); } };
+    const share = btn(t('share.button'), () => openShare(stage, {
+      kind: out ? 'replicant' : 'human', verdict: `${right} / ${n}`, kicker: W('cardKicker', { n: shift.s.night }), line: toll || W('clean'),
+      subject: out ? W('cardOut') : DAWN, ask: t('share.askMine'), text: W(out ? 'textOut' : 'text', { right, total: n }), readings: L.map((e) => ({ ...e.best, none: false })), baseline: null,
+    }, root));
+    const panel = h('section', { class: `x-panel ${rank}`, tabindex: '-1' },
+      h('header', { class: 'x-top' },
+        h('p', { class: 'x-kick', text: `${W('title', { n: shift.s.night })} · ${out ? shift.cfg.time : DAWN}` }),
+        h('h2', { class: 'truth', text: W('score', { right, total: n }) }),
+        h('p', { class: 'x-out', text: W(`rank.${rank}`) }),
+        toll ? h('p', { class: 'x-hint', text: toll }) : null),
+      h('ol', { class: 'x-log' }, L.map((e, i) => {
+        const s = subjects.find((k) => k.id === e.id), ok = e.kind === e.truth;
+        return h('li', { class: ok ? 'right' : 'wrong', style: { '--i': i } }, portrait(s, 'thumb'),
+          h('div', {}, h('b', { text: S(s, 'name') }), h('span', { text: W('stamped', { kind: t(`report.stamp.${e.kind}`) }) })),
+          h('div', { class: 'open' }, h('b', { text: t(`report.stamp.${e.truth}`) }), h('span', { text: W(ok ? 'ok' : 'no') })));
+      })),
+      h('p', { class: 'x-score', text: W('best', { n: best, total: SIZE }) }),
+      h('div', { class: 'x-actions' }, btn(W('new'), once(onNew), 'main'), share, btn(X('back'), once(onMenu), 'quiet')));
+    open('dawn', [panel], W('title', { n: shift.s.night }));
+    track(panel, beside(stage));
+    panel.focus({ preventScroll: true });
   },
 
   // Kamera kadrajı burada bozulmaz (ekran henüz kararmamış olabilir); sıradaki sahne sıfırlar.

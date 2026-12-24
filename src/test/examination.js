@@ -9,10 +9,9 @@ import { applyAnomaly, deviation } from './readings.js';
 
 export const subjects = data.subjects;
 
-// Bu deneğe son oyunlarda sorulanlar desteye girmez. İlk 10 kartta (bir oyunda en çok
-// bu kadarı görülür) mutlaka bir boş soru vardır: el kitabı onu bir araç olarak anlatır.
-const SEEN = 10;
-function makeDeck(rng, asked) {
+// Bu deneğe son oyunlarda sorulanlar desteye girmez. Bir oyunda görülebilecek kartların
+// arasında mutlaka bir boş soru vardır: el kitabı onu bir araç olarak anlatır.
+function makeDeck(rng, asked, SEEN) {
   const deck = shuffle(questions.all.filter((q) => !asked.includes(q.id)), rng);
   if (!deck.slice(0, SEEN).some(isCalm)) {
     const calm = deck.find(isCalm) ?? shuffle(questions.all.filter(isCalm), rng)[0];
@@ -23,21 +22,34 @@ function makeDeck(rng, asked) {
   return deck;
 }
 
+// Vardiyanın kuralları deneğe uygulanır: replikant insana yaklaşır, makine bozulur, denek gerilir.
+function harder(s, { blur = 0, anomaly = 1, drift = 1, stress = 0 }) {
+  const mix = (a, b) => (Array.isArray(a) ? a.map((v, i) => mix(v, b[i])) : a + (b - a) * blur);
+  const M = s.machine;
+  return {
+    ...s, stress: Math.min(0.8, s.stress + stress),
+    machine: { initialDrift: M.initialDrift * drift, driftRate: M.driftRate * drift, hiddenDrift: M.hiddenDrift * drift, anomalyRate: M.anomalyRate * anomaly },
+    replicant: Object.fromEntries(Object.entries(s.replicant).map(([k, v]) => [k, mix(v, s.human[k])])),
+  };
+}
+
 export class Examination extends Interview {
   // asked: bu deneğe daha önce sorulan soruların kimlikleri, eskiden yeniye (kayıttaki dizi)
-  constructor(subject, asked = [], seed) {
-    super(subject, [], seed);
+  // rules: vardiyada testin kuralları (shift.js); boşsa tek denekli oyun
+  constructor(subject, asked = [], seed, rules = null) {
+    super(rules ? harder(subject, rules) : subject, [], seed);
     this.history = asked;
-    this.truth = this.rng.chance(0.5) ? 'human' : 'replicant';
-    this.deck = makeDeck(this.rng, asked);
+    this.truth = rules?.truth ?? (this.rng.chance(0.5) ? 'human' : 'replicant');
+    this.limit = rules?.questions ?? data.questions;
+    this.deck = makeDeck(this.rng, asked, this.limit + data.hand - 1);
     this.asked = 0;
-    this.pressesLeft = data.presses;
+    this.pressesLeft = rules?.presses ?? data.presses;
     this.pressCount = 0;
-    this.stress = subject.stress;
+    this.stress = this.subject.stress;
     this.last = null;          // son sorulan soru (üstüne gidilebilir)
   }
 
-  get total() { return data.questions; }
+  get total() { return this.limit; }
   get done() { return this.asked >= this.total; }
   get hand() { return this.done ? [] : this.deck.slice(0, data.hand); }
   get canPress() { return !!this.last && this.pressesLeft > 0; }

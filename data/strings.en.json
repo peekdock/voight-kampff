@@ -14,6 +14,8 @@
     "note": "Sit down and be measured, or take the examiner's chair and decide who is human. The machine passes no judgement either way.",
     "start": "Take the test",
     "examine": "Run the test",
+    "shift": "Night shift",
+    "shiftOn": "Back to the shift ({n} of {total})",
     "settings": "Settings",
     "hint": "Headphones recommended. Sound starts when you enter the room. Choose with 1–5 or tap.",
     "inspired": "An empathy test inspired by Blade Runner",
@@ -855,6 +857,70 @@
     "score": "Correct calls: {right} of {total}",
     "again": "Examine again",
     "files": "Other subjects",
+    "shift": {
+      "title": "NIGHT SHIFT {n}",
+      "progress": "Subject {n} of {total}",
+      "strikes": "Complaints",
+      "next": "Next",
+      "call": "Call in",
+      "later": "Leave it for now",
+      "start": [
+        "Six names on tonight's list. The rain hasn't stopped since noon.",
+        "Six files on the desk. The coffee is already cold."
+      ],
+      "waiting": "The first form went upstairs. No word yet.",
+      "news": {
+        "human_human": [
+          "{name}: seen on the last tram, asleep against the window. Nobody has complained.",
+          "{name}: got home. A neighbour confirmed it."
+        ],
+        "replicant_replicant": [
+          "{name}: downstairs opened the record. It was what you said it was.",
+          "{name}: the record matched your stamp. It didn't say a word on the way down."
+        ],
+        "human_replicant": [
+          "{name}: never went home. A dock guard was found this evening. Your signature is on the release.",
+          "{name}: walked out of here and into a pharmacy. Two people didn't walk out of it."
+        ],
+        "replicant_human": [
+          "{name}: a sister is at the front desk with a birth record. It is genuine.",
+          "{name}: someone came up from the lobby with a photo album. Every page checks out."
+        ]
+      },
+      "effect": {
+        "nerves": "The holding room has heard. The next subject will sit down frightened.",
+        "cut": "Your supervisor is watching the clock now. You lose one question in the next test."
+      },
+      "again": "The same face, the same papers. It may not be the same person.",
+      "tier": [
+        "",
+        "After midnight they send the better-made ones. Fewer questions, smaller differences.",
+        "The machine has been on all night and it is running hot. Some readings will be wrong."
+      ],
+      "rule": "{q} questions · {p} chances to press",
+      "ruleOne": "{q} questions · 1 chance to press",
+      "score": "{right} of {total} calls were right",
+      "stamped": "You stamped: {kind}",
+      "ok": "right call",
+      "no": "wrong call",
+      "rank": {
+        "all": "Morning. You sign out, and nobody upstairs has anything to say. That has never happened before.",
+        "good": "Morning. The list is empty. You'll be asked back.",
+        "poor": "Morning. The list is empty. Someone upstairs is reading it twice.",
+        "out": "The third complaint came in before the sun did. Your badge stays on the desk."
+      },
+      "free": "{n} replicants walked out.",
+      "freeOne": "One replicant walked out.",
+      "lost": "{n} humans never did.",
+      "lostOne": "One human never did.",
+      "clean": "Nobody was wronged tonight.",
+      "best": "Your best night: {n} of {total}",
+      "new": "New shift",
+      "cardKicker": "MY NIGHT SHIFT · {n}",
+      "cardOut": "SUSPENDED",
+      "text": "I worked a night shift on the Voight-Kampff machine and got {right} of {total} right. Can you tell a human from a replicant?",
+      "textOut": "I was suspended in the middle of a Voight-Kampff night shift: {right} of {total} right. Can you do better?"
+    },
     "subjects": {
       "x1": {
         "name": "Mara Ellin",
