@@ -74,7 +74,7 @@ export function cityMaterial(map, cols, rows, glassZ, high = true) {
         c += craft(uv, 0.6, 0.031, 0.3) + craft(uv, 0.5, 0.019, 4.7) * 0.6;
         // projektörün kaynağı: camın üstünde, damlalarda da parlar
         float src = max(dot(normalize(dir + vec3(d.xy * 0.5, 0.0)), -uBeamDir), 0.0);
-        c += uBeamColor * uBeamI * (pow(src, 30.0) * 0.12 + pow(src, 900.0) * 0.5 + pow(src, 14000.0) * 2.5);
+        c += uBeamColor * uBeamI * (pow(src, 30.0) * 0.28 + pow(src, 900.0) * 1.2 + pow(src, 14000.0) * 6.0);
         float rim = d.z * smoothstep(-0.2, 0.9, d.y);                       // üst kenar gökten ışık alır
         c = c * (1.0 + d.z * 0.5) + vec3(0.32, 0.4, 0.46) * rim * 0.32 - c * d.z * smoothstep(0.1, 1.0, -d.y) * 0.6;
         // şimşek: gökyüzü yukarıdan aydınlanır

@@ -100,7 +100,7 @@ export function fogMaterial({ density = 0.2, scale = 0.55, speed = 1, seed = 0, 
         float crt = uCrtI / (1.0 + dot(toCrt, toCrt) * 10.0);
         vec3 col = uFogColor * uFogAmb + uLampColor * lamp(vWorld) * uFogLamp * 0.35 + uCrtColor * crt * 0.4;
         // projektörün ve masa lambasının havadaki hüzmesi
-        vec3 shaft = uBeamColor * uBeamI * beamMask(vWorld) * 0.16 + uTaskColor * uTaskI * taskCone(vWorld) * 0.03;
+        vec3 shaft = uBeamColor * uBeamI * beamMask(vWorld) * 0.4 + uTaskColor * uTaskI * taskCone(vWorld) * 0.03;
         col += uWinColor * uWinI * 0.012 * exp(-(vWorld.z + 4.2) * 0.6);
         gl_FragColor = vec4((col * n + shaft * (0.35 + 0.65 * n)) * edge * uDensity, 1.0);
       }`,

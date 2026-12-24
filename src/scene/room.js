@@ -245,7 +245,7 @@ export class Room {
     if (this.patrol) {
       const p = this.patrol, k = (p.t += dt) / p.dur, yaw = (k * 2 - 1) * 1.3 * p.dir;
       L.uBeamDir.value.set(Math.sin(yaw), -0.1 - 0.05 * Math.sin(k * 5), Math.cos(yaw)).normalize();
-      this.beam = Math.min(1, k / 0.14, (1 - k) / 0.14) * 2.3 * dim;
+      this.beam = Math.min(1, k / 0.14, (1 - k) / 0.14) * 0.85 * dim;
       if (k >= 1) { this.patrol = null; this.beam = 0; this.patrolAt = 22 + Math.random() * 26; }
     }
     L.uBeamI.value = this.beam;
