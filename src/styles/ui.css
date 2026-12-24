@@ -139,6 +139,25 @@ html.sub-large #subtitles.intercom #sub-line { font-size: clamp(17px, 2vw, 23px)
 .ghost.quiet { border-color: transparent; background: none; color: #a9c9c3; }
 .ghost.small { padding: 11px 20px; font-size: 13px; }
 #gate .hint { margin: 0; font: 400 14px/1.45 var(--f-sub); color: #a9c9c3; text-wrap: balance; }
+/* kısa ve yatay ekran (itch.io penceresi, yan tutulan telefon): üç mod ilk ekrana sığsın */
+@media (max-height: 520px) and (min-width: 520px) {
+  #gate .gate-hero { gap: 9px; padding: 12px var(--gutter) 78px; }
+  #gate .logo-eye { width: 46px; }
+  #gate .t-kicker, #gate .hint { display: none; }
+  #gate h1 { margin: 0; }
+  #gate h1 .wordmark { width: min(50vw, 420px); }
+  #gate .inspired { margin: 0; }
+  #gate .note { font-size: 14px; line-height: 1.4; }
+  #gate .modes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 760px; margin-top: 2px; }
+  .mode { min-height: 66px; padding: 8px 12px; gap: 2px; }
+  .mode b { font-size: 16px; }
+  .mode span { font-size: 12.5px; line-height: 1.2; }
+  .ghost.small { padding: 7px 16px; font-size: 12px; }
+  #gate .disclaimer { bottom: 8px; font-size: 10.5px; line-height: 1.35; }
+  #gate .disclaimer p { margin: 0 0 3px; }
+  #gate .disclaimer a { font-size: 12px; }
+  #gate .disclaimer .credit { display: none; }
+}
 
 /* ---------- ayarlar ---------- */
 #settings {
