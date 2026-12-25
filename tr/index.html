@@ -119,13 +119,11 @@
   <!-- giriş ekranı: üst kısım JS ile yeniden kurulur (src/ui/gate.js); rehber statik -->
   <div id="gate">
     <div class="gate-hero">
-      <img class="logo-eye" src="/brand/eye.png" alt="" width="640" height="352">
-      <p class="t-kicker">Empati ölçüm birimi · Kasım 2019</p>
-      <h1><img class="wordmark" src="/brand/wordmark.png" alt="Voight-Kampff Testi" width="1400" height="117"></h1>
-      <p class="inspired">Blade Runner'dan esinlenen bir empati testi</p>
-      <p class="note">Otur ve ölçül ya da sorgucunun yerine geç, kimin insan olduğuna sen karar ver. İki durumda da makine hüküm vermez.</p>
-      <div class="modes"><button type="button" class="mode main" disabled><b>Teste gir</b><span>Denek sensin. Yedi soru.</span></button><button type="button" class="mode" disabled><b>Testi sen yap</b><span>Sen sorarsın, kararı sen verirsin.</span></button><button type="button" class="mode" disabled><b>Gece vardiyası</b><span>Altı denek. Üçüncü hatada iş biter.</span></button></div>
-      <p class="hint">Kulaklık önerilir. Ses, odaya girdiğinde açılır. Seçimler: 1–5 ya da tıkla.</p>
+      <div class="modes"><button type="button" class="mode on" disabled><span class="label"><b>Teste gir</b><span>Denek sensin. Yedi soru.</span></span></button><button type="button" class="mode" disabled><span class="label"><b>Testi sen yap</b><span>Sen sorarsın, kararı sen verirsin.</span></span></button><button type="button" class="mode" disabled><span class="label"><b>Gece vardiyası</b><span>Altı denek. Üçüncü hatada iş biter.</span></span></button></div>
+      <div class="brand">
+        <h1><img class="wordmark" src="/brand/wordmark.png" alt="Voight-Kampff Testi" width="1400" height="117"></h1>
+        <p class="inspired">Blade Runner'dan esinlenen bir empati testi</p>
+      </div>
     </div>
 
     <section id="guide" aria-labelledby="guide-title">

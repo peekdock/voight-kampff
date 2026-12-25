@@ -9,9 +9,7 @@
     "testShort": "VK"
   },
   "title": {
-    "kicker": "Empati ölçüm birimi · {era}",
     "heading": "Voight-Kampff Testi",
-    "note": "Otur ve ölçül ya da sorgucunun yerine geç, kimin insan olduğuna sen karar ver. İki durumda da makine hüküm vermez.",
     "start": "Teste gir",
     "startNote": "Denek sensin. Yedi soru.",
     "examine": "Testi sen yap",
@@ -20,13 +18,13 @@
     "shiftNote": "Altı denek. Üçüncü hatada iş biter.",
     "shiftOn": "Vardiyaya dön ({n} / {total})",
     "settings": "Ayarlar",
-    "hint": "Kulaklık önerilir. Ses, odaya girdiğinde açılır. Seçimler: 1–5 ya da tıkla.",
     "inspired": "Blade Runner'dan esinlenen bir empati testi",
     "disclaimer": "Fan project inspired by Blade Runner (1982) and Philip K. Dick's novel. Not affiliated with or endorsed by Alcon Entertainment, Warner Bros. or the Philip K. Dick estate.",
     "about": "Hakkında",
     "aboutHref": "/hakkinda/",
     "otherLang": "English",
-    "guideLink": "Nasıl oynanır"
+    "guideLink": "Nasıl oynanır",
+    "support": "Bağış yap"
   },
   "hud": {
     "rec": "KAYIT",

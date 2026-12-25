@@ -34,6 +34,7 @@ export class CameraRig {
     this.tmpPos = new THREE.Vector3();
     this.tmpLook = new THREE.Vector3();
     addEventListener('pointermove', (e) => {
+      this.moved = true;
       this.pointer.set((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
     }, { passive: true });
     addEventListener('deviceorientation', (e) => {

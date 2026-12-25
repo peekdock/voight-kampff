@@ -8,6 +8,7 @@ import { createPost } from '../fx/post.js';
 import { crtUniforms } from '../fx/materials.js';
 import { setPointScale } from './particles.js';
 import { retry } from '../core/async.js';
+import { MenuView } from './menu.js';
 
 export class Stage {
   constructor(canvas, { quality = 'high', reduceMotion = false } = {}) {
@@ -42,6 +43,8 @@ export class Stage {
 
     this.post = createPost(this.renderer, this.scene, this.rig.camera, { quality });
     this.film = this.post.film.uniforms;
+    this.menu = new MenuView(this);
+    this.post.composer.insertPass(this.menu.pass, 1); // yalnızca menüde açık, sahne geçişinin yerine
     this.setReduceMotion(reduceMotion);
 
     this.glass = this.room.group.getObjectByName('glass');
@@ -87,8 +90,12 @@ export class Stage {
     await this.renderer.compileAsync(this.lineup.scene, this.lineup.camera).catch(() => {});
   }
 
-  // 'room' ya da 'lineup'
+  // 'room', 'lineup' ya da 'menu'
   setView(name) {
+    const M = name === 'menu';
+    if (!M) this.menu.exit();
+    this.post.view.enabled = !M; this.menu.pass.enabled = M;
+    if (M) { this.view = 'menu'; this.unseat(); this.menu.enter(); return; }
     const L = name === 'lineup' && this.lineup;
     this.view = L ? 'lineup' : 'room';
     this.rig.setPanel(null);
@@ -133,11 +140,21 @@ export class Stage {
     this.rig.resize(w, h);
     this.lineup?.resize(w, h);
     this.room.desk.resize(w * pr, h * pr);
+    this.menu.resize(w, h, pr);
   }
 
   update(dt, t, ctx = {}) {
     this.film.uTime.value = t;
     if (this.view === 'lineup') { this.lineup.update(dt, this.reduce); this.room.weather(dt, this.reduce); return; }
+    if (this.view === 'menu') {
+      this.glass.material.opacity = 0; // camdaki yazı kafaların arkasında yarım kalırdı
+      this.room.dim = 1;
+      this.rig.update(dt);
+      this.room.update(dt, t, ctx);
+      this.machine.update(dt, t);
+      this.menu.update(dt);
+      return;
+    }
     const near = this.rig.name === 'subject' || this.rig.name === 'face';
     if (this.seated) {
       this.seated.reduce = this.reduce;

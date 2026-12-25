@@ -128,6 +128,7 @@ export class Eye {
     this.gx = 0; this.gy = 0; this.gxT = 0; this.gyT = 0; this.sacAt = 0;
     this.open = 1; this.blinkAt = 2.5; this.blinkT = -1;
     this.focus = 1; this.blur = 1; this.reduce = false;
+    this.roam = 1; this.look = null; // ana menü: daha çok gezinir, fareyi izler
     this.time = 0;
     this.setSubject({});
     this.place();
@@ -152,9 +153,14 @@ export class Eye {
     const t = this.time;
     if (t > this.sacAt) {
       // ölçümde göz sabitlenir, yalnızca çok küçük kaymalar kalır
-      const amp = measuring ? 0.006 : 0.024;
+      const amp = (measuring ? 0.006 : 0.024) * this.roam;
       this.gxT = (R() - 0.5) * 2 * amp; this.gyT = (R() - 0.5) * amp * 0.8;
       this.sacAt = t + (measuring ? 0.35 : 0.6) + R() * 2.4;
+    }
+    if (this.look) {
+      // küçük sıçramalarla izler: hedef yeterince kayınca yeni yere atlar
+      const x = (this.p.flip ? -1 : 1) * this.look.x, y = this.look.y;
+      if (Math.hypot(x - this.gxT, y - this.gyT) > 0.012) { this.gxT = x; this.gyT = y; this.sacAt = t + 1.2 + R() * 2; }
     }
     const ks = 1 - Math.exp(-(this.reduce ? 8 : 34) * dt); // sakkad: birkaç karede biter
     this.gx += (this.gxT - this.gx) * ks; this.gy += (this.gyT - this.gy) * ks;

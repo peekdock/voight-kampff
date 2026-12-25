@@ -53,6 +53,11 @@ Oyuncunun dinlenim değerleri (`vitals`), makine güvenilmezliği (`machine`) ve
 
 ## 3. Durum makinesi
 
+Ana menü (TITLE) canlıdır: `src/scene/menu.js` aynı odayı üç kamerayla üç eğik panele çizer (makinenin
+ekranındaki göz, masadaki denek, makinenin arkasında altı denek). Düğmeler (`src/ui/gate.js`) panellerin
+üstünde durur; sınırların yeri `MenuView.onLayout` ile gelir. İlk panel hep biraz büyüktür; üstüne gelinen
+panel yalnızca aydınlanır, denekler oyuncuya döner. Dikey ekranda paneller alt alta dizilir. Seçince panel ekrana açılır, görüntü kararır.
+
 ```
 TITLE → INTRO (sorgucu oturtur, makineyi açar, kaydı başlatır)
       → BASELINE (sessiz temel ölçüm: körük çeker, dinlenim örnekleri)

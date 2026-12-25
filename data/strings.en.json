@@ -9,9 +9,7 @@
     "testShort": "VK"
   },
   "title": {
-    "kicker": "Empathy measurement unit · {era}",
     "heading": "Voight-Kampff Test",
-    "note": "Sit down and be measured, or take the examiner's chair and decide who is human. The machine passes no judgement either way.",
     "start": "Take the test",
     "startNote": "You are the subject. Seven questions.",
     "examine": "Run the test",
@@ -20,13 +18,13 @@
     "shiftNote": "Six subjects. Three mistakes end it.",
     "shiftOn": "Back to the shift ({n} of {total})",
     "settings": "Settings",
-    "hint": "Headphones recommended. Sound starts when you enter the room. Choose with 1–5 or tap.",
     "inspired": "An empathy test inspired by Blade Runner",
     "disclaimer": "Fan project inspired by Blade Runner (1982) and Philip K. Dick's novel. Not affiliated with or endorsed by Alcon Entertainment, Warner Bros. or the Philip K. Dick estate.",
     "about": "About",
     "aboutHref": "/about/",
     "otherLang": "Türkçe",
-    "guideLink": "How to play"
+    "guideLink": "How to play",
+    "support": "Donate"
   },
   "hud": {
     "rec": "REC",

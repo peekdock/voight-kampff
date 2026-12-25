@@ -108,6 +108,7 @@ export class Person {
     this.t = R() * 50; this.blinkAt = 1 + R() * 3; this.blinkT = -1;
     this.moveAt = 0; this.talkT = 0; this.visT = 0; this.vis = {};
     this.tense = 0; this.tenseT = 0;
+    this.stare = false;
     this.attention = 1;        // 1: kameraya bakar, 0: başka yere
     this.glow = 0; this.glowT = 0;
   }
@@ -143,7 +144,7 @@ export class Person {
     // bakış ve baş: aralıklarla yeni hedef
     this.moveAt -= dt;
     if (this.moveAt <= 0) {
-      const away = R() < (this.attention ? 0.18 + nerv * 0.3 : 0.8);
+      const away = !this.stare && R() < (this.attention ? 0.18 + nerv * 0.3 : 0.8); // stare: gözünü ayırmaz (ana menü)
       const yaw = away ? (R() - 0.5) * 0.9 : (R() - 0.5) * 0.08, pitch = away ? 0.05 + R() * 0.25 : (R() - 0.5) * 0.05;
       this.eyeT.set(yaw * 0.55, pitch * 0.6);
       this.headT.set(yaw * 0.5 + (R() - 0.5) * 0.05, pitch * 0.5, (R() - 0.5) * 0.09);

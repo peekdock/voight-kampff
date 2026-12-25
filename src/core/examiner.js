@@ -168,7 +168,7 @@ export function examinerStates(G) {
         screen.fade(0, 1400);
         sfx.play('relays', { n: 3 });
       },
-      exit(next) { casefile.hide(); G.stage.setView('room'); if (next === 'TITLE') screen.fade(0.55, 600); },
+      exit() { casefile.hide(); G.stage.setView('room'); },
     },
 
     X_INTRO: {

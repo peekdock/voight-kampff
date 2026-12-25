@@ -152,12 +152,15 @@ export class Game {
   states() {
     const G = this;
     // giriş ekranından çıkış: ses kullanıcının dokunuşuyla açılır
-    const begin = (state, payload) => {
+    const begin = (panel, state, payload) => {
       audio.start(save.settings);
       ambience.start();
       if (!G.scored) { G.scored = true; music.start(); }
       gate.hide();
-      G.fsm.go(state, payload);
+      // seçilen panel ekrana açılırken görüntü kararır, sonra asıl sahneye geçilir
+      G.stage.menu.pick(panel);
+      screen.fade(1, 650);
+      setTimeout(() => { G.stage.setView('room'); G.fsm.go(state, payload); }, 700);
     };
     return {
       ...examinerStates(G),
@@ -165,17 +168,21 @@ export class Game {
       TITLE: {
         enter() {
           G.shift = null;
-          G.stage.setView('room');
-          G.stage.unseat();
+          G.iv = null;
+          G.machine.setSubject({ ...player, eye: ownEye() });
+          G.machine.signals.setBaseline(null);
           G.cut('wide');
-          screen.fade(0.55, 600);
+          screen.fade(1, 0);
+          G.stage.setView('menu');
+          setTimeout(() => { if (G.fsm.current === 'TITLE' && G.stage.menu.picked < 0) screen.fade(0, 1100); }, 150);
           const on = Shift.resume(save.data.shift);
           hud.show(false);
           gate.show({
-            onStart: () => begin('INTRO', { first: true }),
-            onExamine: () => begin('X_FILES'),
+            menu: G.stage.menu,
+            onStart: () => begin(0, 'INTRO', { first: true }),
+            onExamine: () => begin(1, 'X_FILES'),
             shift: on && !on.over ? { n: on.step + 1, total: SIZE } : null,
-            onShift: () => begin('X_SHIFT'),
+            onShift: () => begin(2, 'X_SHIFT'),
             onSettings: () => settingsUI.show(),
           });
         },
@@ -188,8 +195,8 @@ export class Game {
           G.counter();
           if (first) {
             screen.cinema(true);
-            screen.fade(1, 900);
-            await sleep(1000, tk);
+            screen.fade(1, 0);
+            await sleep(300, tk);
             music.sting('title');
             await screen.card({ kicker: t('intro.card1'), title: t('intro.card2') }, 3400, tk);
             screen.fade(0, 3600);
