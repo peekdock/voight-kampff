@@ -1,4 +1,4 @@
-"""Sorgucu modundaki üç deneğin cevaplarını seslendirir (VoxCPM2, Desktop\\voice-loop).
+"""Sorgucu modundaki deneklerin cevaplarını seslendirir (VoxCPM2, Desktop\\voice-loop).
 
 data/strings.en.json → examiner.subjects.<x>.answers ve .press satırlarını
 tools/ses/referans-<x>.wav sesiyle okur, assets/audio/voice/en/<kimlik>.mp3 yazar
@@ -77,7 +77,7 @@ def bosluk(y, sr):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--denek", default="x1,x2,x3")
+    p.add_argument("--denek", default="x1,x2,x3,x4,x5,x6")
     p.add_argument("--sadece", default="")
     p.add_argument("--tohum", type=int, default=5)
     p.add_argument("--cfg", type=float, default=2.0)

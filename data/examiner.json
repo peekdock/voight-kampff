@@ -1,5 +1,5 @@
 {
-  "comment": "Sorgucu modu: oyuncu sorar, denek cevaplar. Deneğin insan mı replikant mı olduğu her oyunda yeniden belirlenir; sözleri aynı kalır, yalnızca bedeni değişir. onset: göz bebeği gecikmesi (sn) [ortalama, sapma]; couple: kızarmanın göz bebeğini izleme oranı [ortalama, sapma]; gain: tepkinin büyüklüğü; latency: cevaptan önceki duraksama (sn).",
+  "comment": "Sorgucu modu: oyuncu sorar, denek cevaplar. Deneğin insan mı replikant mı olduğu her oyunda yeniden belirlenir; sözleri aynı kalır, yalnızca bedeni değişir. onset: göz bebeği gecikmesi (sn) [ortalama, sapma]; couple: kızarmanın göz bebeğini izleme oranı [ortalama, sapma]; gain: tepkinin büyüklüğü; latency: cevaptan önceki duraksama (sn); lag: üstüne gidilince eklenen gecikme (sn). numb: bu konularda tepki söner (gain) ve replikant insana benzer (blur). nerves: gerginliğin okumaları ne kadar oynattığı (varsayılan 0.6); settle: boş sorunun düşürdüğü gerginlik (varsayılan 0.3).",
   "questions": 7,
   "hand": 4,
   "presses": 3,
@@ -27,6 +27,31 @@
       "eye": { "seed": 89, "tone": 0.33, "contrast": 1.8, "turn": 0.12, "flip": false, "skin": 0.88, "blinkEvery": [1.6, 3.6] },
       "human": { "gain": 1.1, "onset": [0.84, 0.24], "couple": [0.95, 0.26], "latency": [0.9, 0.35] },
       "replicant": { "gain": 1.05, "onset": [0.90, 0.24], "couple": [0.52, 0.26], "latency": [0.9, 0.3] }
+    },
+    {
+      "id": "x4", "number": "23", "stress": 0.05,
+      "vitals": { "resp": 12.0, "pulse": 62, "blush": 21.0, "pupil": 3.4, "particles": 395 },
+      "machine": { "initialDrift": 1.4, "driftRate": 0.3, "hiddenDrift": 0.6, "anomalyRate": 0.05 },
+      "eye": { "seed": 113, "tone": 0.24, "contrast": 1.4, "turn": 0.47, "flip": true, "skin": 0.8, "blinkEvery": [4.0, 8.0] },
+      "human": { "gain": 0.75, "onset": [0.50, 0.14], "couple": [0.95, 0.28], "latency": [1.2, 0.2], "lag": 0 },
+      "replicant": { "gain": 0.75, "onset": [0.64, 0.18], "couple": [0.78, 0.28], "latency": [1.2, 0.12], "lag": 0.55 }
+    },
+    {
+      "id": "x5", "number": "31", "stress": 0.05,
+      "vitals": { "resp": 11.0, "pulse": 60, "blush": 24.0, "pupil": 3.1, "particles": 390 },
+      "machine": { "initialDrift": 1.5, "driftRate": 0.35, "hiddenDrift": 0.6, "anomalyRate": 0.06 },
+      "eye": { "seed": 131, "tone": 0.46, "contrast": 1.7, "turn": 0.83, "flip": false, "skin": 1.02, "blinkEvery": [3.0, 6.0] },
+      "numb": { "themes": ["hayvan", "ani"], "gain": 0.2, "blur": 1 },
+      "human": { "gain": 0.95, "onset": [0.56, 0.17], "couple": [0.98, 0.26], "latency": [2.1, 0.4] },
+      "replicant": { "gain": 0.8, "onset": [0.94, 0.22], "couple": [0.6, 0.26], "latency": [2.0, 0.2] }
+    },
+    {
+      "id": "x6", "number": "36", "stress": 0.6, "nerves": 4.0, "settle": 0.6,
+      "vitals": { "resp": 16.0, "pulse": 86, "blush": 25.0, "pupil": 3.9, "particles": 420 },
+      "machine": { "initialDrift": 1.6, "driftRate": 0.35, "hiddenDrift": 0.6, "anomalyRate": 0.06 },
+      "eye": { "seed": 157, "tone": 0.2, "contrast": 1.65, "turn": 0.21, "flip": true, "skin": 0.72, "blinkEvery": [1.6, 3.6] },
+      "human": { "gain": 1.0, "onset": [0.60, 0.17], "couple": [0.98, 0.22], "latency": [1.4, 0.35] },
+      "replicant": { "gain": 0.95, "onset": [0.94, 0.20], "couple": [0.6, 0.22], "latency": [1.4, 0.25] }
     }
   ]
 }

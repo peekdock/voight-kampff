@@ -31,7 +31,7 @@ function open(cls, kids, label) {
   root.className = cls;
   root.setAttribute('role', 'dialog');
   root.setAttribute('aria-label', label);
-  root.replaceChildren(...kids);
+  root.replaceChildren(...kids.filter(Boolean));
   root.hidden = false;
   void root.offsetWidth; // başlangıç hâli işlensin, geçiş oradan başlasın
   root.classList.add('on');
@@ -63,14 +63,17 @@ function examinerNotes(iv, v) {
 export const casefile = {
   loading() { open('wait', [h('p', { class: 'x-wait', text: X('loading') })], X('filesTitle')); },
 
-  // Teşhis odası. Seçim ışığı taşır; "İçeri al" deneği odaya çağırır.
+  // Teşhis odası. Duvarın önünde üç kişi durur, ötekiler sağdaki düğmeyle gelir (telefonda altı portre birden).
+  // Seçim ışığı taşır; "İçeri al" deneği odaya çağırır.
   list(stage, { onOpen, onBack, first = 0 }) {
     const L = stage.view === 'lineup' ? stage.lineup : null;
-    let sel = -1, manual = false, gone = false;
+    let sel = -1, manual = false, gone = false, group = Math.floor(first / 3);
     const tabs = subjects.map((s, i) => h('button', {
       type: 'button', class: 'x-tab', onclick: () => pick(i),
-      onpointerenter: () => { if (L) L.hover = i; }, onpointerleave: () => { if (L) L.hover = -1; },
+      onpointerenter: () => { if (L) L.hover = i % 3; }, onpointerleave: () => { if (L) L.hover = -1; },
     }, portrait(s, 'face'), h('span', { class: 'no', text: s.number }), h('span', { class: 'nm', text: S(s, 'name') })));
+    const groups = Math.ceil(subjects.length / 3), of = (g) => subjects.slice(g * 3, g * 3 + 3);
+    const more = h('button', { type: 'button', class: 'x-more', onclick: () => pick(((group + 1) % groups) * 3) });
     const body = h('div', { class: 'x-file' });
     const call = btn(X('open'), () => { if (!gone) { gone = true; root.classList.remove('on'); onOpen(subjects[sel], sel); } }, 'main');
     const book = btn(X('manual'), () => { manual = !manual; draw(); });
@@ -97,14 +100,21 @@ export const casefile = {
       if (gone || (i === sel && !manual)) return;
       if (i !== sel && !quiet) sfx.play('relay');
       sel = i; manual = false;
-      if (L) L.sel = i;
+      if (L) {
+        L.sel = i % 3; L.hover = -1;
+        const g = Math.floor(i / 3);
+        if (g !== group) { group = g; stage.showLineup(of(g).map((s) => s.id)).catch((e) => console.warn('[denekler]', e)); }
+        const next = of((g + 1) % groups);
+        more.replaceChildren(...next.map((s) => portrait(s, 'face')), h('span', { text: X('filesMore', { n: next.length }) }));
+        tabs.forEach((b, k) => b.classList.toggle('other', Math.floor(k / 3) !== g));
+      }
       tabs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
       draw();
     }
 
     open(`list${L ? '' : ' flat'}`, [
       h('header', { class: 'x-head' }, h('h1', { text: X('filesTitle') }), h('p', { text: X('filesHint') })),
-      h('div', { class: 'x-tabs' }, tabs), panel,
+      h('div', { class: 'x-tabs', style: { '--n': subjects.length } }, tabs), L && groups > 1 ? more : null, panel,
     ], X('filesTitle'));
     pick(first, true);
 
@@ -112,7 +122,7 @@ export const casefile = {
       root.style.setProperty('--panel', `${r.height}px`);
       if (L) { L.panel = r.height / innerHeight; L.frame(); root.classList.toggle('single', L.single); root.style.setProperty('--gap', `${L.gapPx}px`); }
     });
-    // ok tuşları, 1–3 ve parmakla kaydırma
+    // ok tuşları, 1–6 ve parmakla kaydırma
     const key = (e) => { if (e.code === 'ArrowLeft') pick(sel - 1); else if (e.code === 'ArrowRight') pick(sel + 1); };
     let x0 = null;
     const down = (e) => { x0 = e.clientX; };

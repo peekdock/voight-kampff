@@ -7,6 +7,7 @@ import { BODY, rectLocal } from '../machine/layout.js';
 import { createPost } from '../fx/post.js';
 import { crtUniforms } from '../fx/materials.js';
 import { setPointScale } from './particles.js';
+import { retry } from '../core/async.js';
 
 export class Stage {
   constructor(canvas, { quality = 'high', reduceMotion = false } = {}) {
@@ -44,7 +45,7 @@ export class Stage {
     this.setReduceMotion(reduceMotion);
 
     this.glass = this.room.group.getObjectByName('glass');
-    this.people = null; this.lineup = null; this.seated = null;
+    this.people = {}; this.lineup = null; this.seated = null;
     this.insets = { top: 0, bottom: 0 };
     this.resize();
     addEventListener('resize', () => this.resize());
@@ -58,17 +59,32 @@ export class Stage {
     this.film.uMotion.value = on ? 0 : 1;
   }
 
-  // Sorgucu modunun insanları ve teşhis odası ilk gerektiğinde yüklenir.
-  loadPeople(ids) {
-    this.peopleJob ??= Promise.all([import('./people.js'), import('./lineup.js'), import('./interview-light.js')]).then(async ([P, L, I]) => {
-      this.people = await P.loadPeople(ids);
-      this.lineup = new L.Lineup(ids.map((id) => this.people[id]));
+  // Sorgucu modunun insanları ve teşhis odası ilk gerektiğinde yüklenir; yalnızca istenen kişiler iner.
+  async loadPeople(ids) {
+    this.peopleJob ??= retry(() => Promise.all([import('./people.js'), import('./lineup.js'), import('./interview-light.js')])).then(([P, L, I]) => {
+      this.lineup = new L.Lineup();
       this.lineup.resize(innerWidth, innerHeight);
-      this.lineup.enter();
       this.seatLight = new I.SeatLight(this.scene);
-      await this.renderer.compileAsync(this.lineup.scene, this.lineup.camera).catch(() => {});
+      return P;
     }).catch((e) => { this.peopleJob = null; throw e; });
-    return this.peopleJob;
+    const P = await this.peopleJob;
+    await Promise.all(ids.map(async (id) => {
+      const p = await P.loadPerson(id);
+      if (this.people[id]) return;
+      // dokular ekran kartına birer birer gider: kişi ilk göründüğünde takılma olmaz
+      for (const tx of p.textures) { this.renderer.initTexture(tx); await new Promise((r) => setTimeout(r, 0)); }
+      this.people[id] = p;
+    }));
+  }
+
+  // Teşhis odasındaki üç kişiyi değiştirir: lambalar söner, yenileri gelince yeniden yanar.
+  async showLineup(ids) {
+    const want = (this.lineupWant = ids.join());
+    if (this.lineup?.people.length) this.lineup.out = true;
+    await Promise.all([this.loadPeople(ids), this.view === 'lineup' && new Promise((r) => setTimeout(r, 380))]);
+    if (this.lineupWant !== want) return; // bu arada başka grup istendi
+    this.lineup.show(ids.map((id) => this.people[id]));
+    await this.renderer.compileAsync(this.lineup.scene, this.lineup.camera).catch(() => {});
   }
 
   // 'room' ya da 'lineup'
@@ -83,7 +99,7 @@ export class Stage {
 
   // Deneği masanın karşısına oturtur.
   seatPerson(id) {
-    const p = this.people?.[id];
+    const p = this.people[id];
     if (!p) return null;
     this.unseat();
     this.seated = p;

@@ -40,6 +40,18 @@
 #examiner .x-tab[aria-pressed="true"]::after { transform: none; }
 #examiner .x-tab:focus-visible { outline: none; }
 #examiner .x-tab:focus-visible .nm { outline: 1px solid var(--amber); outline-offset: 5px; }
+#examiner.list:not(.single, .flat) .x-tab.other { display: none; }
+/* sıradaki üç kişi: portreleriyle birlikte sağ kenarda */
+#examiner .x-more {
+  position: absolute; z-index: 1; right: max(18px, env(safe-area-inset-right, 0px)); top: calc((100% - var(--panel, 40vh)) * .54); transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px; cursor: pointer;
+  color: #eef5f2; background: rgba(19, 30, 32, .92); border: 1px solid #5d7f80; border-radius: 3px; transition: background .2s, border-color .2s;
+}
+#examiner .x-more .face { width: clamp(30px, 6vh, 52px); aspect-ratio: 1; object-fit: cover; }
+#examiner .x-more span { font: 500 12px/1.3 var(--f-mono); white-space: nowrap; }
+#examiner .x-more span::after { content: ' ›'; color: #feb106; }
+#examiner .x-more:hover, #examiner .x-more:focus-visible { background: #1d2c2e; border-color: #feb106; outline: none; }
+#examiner:is(.single, .flat) .x-more { display: none; }
 #examiner.list .x-panel {
   position: absolute; left: 0; right: 0; bottom: 0; min-height: 236px; max-height: 72vh; overflow: auto;
   padding: 26px max(var(--gutter), calc(50vw - 520px)) calc(env(safe-area-inset-bottom, 0px) + 26px);
@@ -59,16 +71,18 @@
 #examiner .x-file.manual li { break-inside: avoid; margin-bottom: 8px; }
 /* 3B açılmadıysa insanların yerini portreler alır */
 #examiner.flat { background: #030606; }
+#examiner.flat .x-tabs { grid-template-columns: repeat(var(--n), minmax(0, 16vw)); }
+#examiner.flat .x-tab .nm { font-size: clamp(10px, 1.5vw, 15px); letter-spacing: .02em; text-align: center; }
 #examiner.flat .x-tab { flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; }
-#examiner.flat .x-tab .face { display: block; width: min(26vw, 30vh); aspect-ratio: 1; object-fit: cover; opacity: .45; transition: opacity .3s; }
+#examiner.flat .x-tab .face { display: block; width: min(14vw, 30vh); aspect-ratio: 1; object-fit: cover; opacity: .45; transition: opacity .3s; }
 #examiner.flat .x-tab[aria-pressed="true"] .face { opacity: 1; }
-/* telefon: sahnede tek kişi, altında üç küçük portre */
-#examiner.single .x-tabs { top: auto; grid-template-columns: repeat(3, minmax(0, 104px)); gap: 10px; padding-bottom: 12px; }
+/* telefon: sahnede tek kişi, altında altı küçük portre; ad panelde yazar */
+#examiner.single .x-tabs { top: auto; grid-template-columns: repeat(var(--n), minmax(0, 64px)); gap: 6px; padding: 0 10px 12px; }
 #examiner.single .x-tab { flex-direction: column; align-items: center; gap: 5px; padding: 0 0 7px; }
-#examiner.single .x-tab .face { display: block; width: 58px; height: 58px; object-fit: cover; border: 1px solid rgba(160, 205, 198, .3); opacity: .62; }
+#examiner.single .x-tab .face { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid rgba(160, 205, 198, .3); opacity: .62; }
 #examiner.single .x-tab[aria-pressed="true"] .face { opacity: 1; border-color: var(--amber); }
 #examiner.single .x-tab .no { display: none; }
-#examiner.single .x-tab .nm { font-size: 12px; letter-spacing: .02em; white-space: nowrap; }
+#examiner.single .x-tab .nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #examiner.single .x-tab::after { display: none; }
 
 /* ---------- karar ve rapor ---------- */
@@ -229,4 +243,23 @@
   .x-raw { overflow-x: auto; }
   .x-btn { padding: 14px; letter-spacing: .08em; }
   .x-btn.big { font-size: 15px; flex: 1 1 130px; }
+}
+
+/* alçak ve yatay pencere (itch.io'nun gömülü oyunu 640×360): teşhis odası sıkışmasın */
+@media (max-height: 520px) and (min-width: 520px) {
+  #examiner.list .x-head { top: 10px; }
+  #examiner.list .x-head p { display: none; }
+  #examiner.list .x-panel { min-height: 0; padding: 12px var(--gutter); gap: 10px; }
+  #examiner.list .x-file { grid-template-columns: 5fr 8fr; gap: 0 24px; }
+  #examiner.list .x-id h2 { margin: 2px 0; font-size: 22px; }
+  #examiner.list .x-note { font-size: 13px; line-height: 1.4; }
+  #examiner.list .x-facts { font-size: 11px; }
+  #examiner.list .x-id .x-kick, #examiner.list .x-rec { display: none; }
+  #examiner.list .x-file.manual { max-height: 40vh; overflow: auto; }
+  #examiner.list .x-btn { padding: 10px 14px; font-size: 12px; }
+  #examiner .x-tab { gap: 6px; padding-bottom: 7px; }
+  #examiner .x-tab .nm { font-size: 11px; letter-spacing: .02em; white-space: nowrap; }
+  #examiner .x-tab .no { font-size: 10px; line-height: 1.4; }
+  #examiner .x-more { top: 8px; transform: none; padding: 7px 10px; }
+  #examiner .x-more .face { display: none; }
 }

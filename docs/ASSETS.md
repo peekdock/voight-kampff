@@ -81,7 +81,7 @@ Koordinatların kaynağı: `src/machine/layout.js`.
 
 ### İnsanlar — `assets/models/` ve `assets/images/people/`
 
-Sorgucu modunun denekleri `x1`, `x2`, `x3`: `<ad>.glb` + `<ad>-{head,head-normal,body,body-normal,opacity}.webp`
+Sorgucu modunun denekleri `x1`–`x6`: `<ad>.glb` + `<ad>-{head,head-normal,body,body-normal,opacity}.webp` (`x5` ve `x6`'da opacity yok)
 ve küçük portre `<ad>-portrait.webp`. Kaynak: Microsoft Rocketbox (MIT, `assets/models/LICENSE-rocketbox.txt`).
 Dönüştürme: `tools/insan/` (bel altı atılır, 175 mimikten 14'ü kalır; gereken paketler dosyaların başında).
 

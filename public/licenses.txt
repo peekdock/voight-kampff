@@ -7,7 +7,8 @@ and come with their own licences.
 ------------------------------------------------------------------------
 1. Character models: Microsoft Rocketbox Avatar Library
    https://github.com/microsoft/Microsoft-Rocketbox
-   Female_Adult_12, Female_Adult_14 and Gardener_Male_01, cut at the waist,
+   Female_Adult_12, Female_Adult_14, Gardener_Male_01, Business_Female_01,
+   Business_Male_04 and Male_Adult_18, cut at the waist,
    compressed, and with fewer facial shapes.
 ------------------------------------------------------------------------
 

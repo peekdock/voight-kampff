@@ -33,4 +33,10 @@ export function guard(promise, token) {
   });
 }
 
+// İnerken bağlantı koparsa kısa aralarla yeniden dener.
+export const retry = (job, waits = [400, 1500]) => job().catch((e) => {
+  if (!waits.length) throw e;
+  return sleep(waits[0]).then(() => retry(job, waits.slice(1)));
+});
+
 export const isAbort = (e) => e === ABORT;

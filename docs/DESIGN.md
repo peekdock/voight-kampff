@@ -101,7 +101,7 @@ Konsept şemasına göre, masaya karşıdan ve göz hizasından bakan simetrik o
 - **Vardiya** (`src/test/shift.js`, `data/shift.json`): bir gecede altı denek; `X_SHIFT` (masa) → `X_INTRO`…`X_DECIDE` → `X_FILED` → `X_SHIFT` ya da `X_DAWN` (sabah raporu).
   Soru ve baskı hakkı azalır, replikantın değerleri insana yaklaşır (`blur`), makine bozulur (`anomaly`, `drift`). Bir kararın haberi bir denek sonra gelir: serbest
   kalan replikant sıradakini gerer (`nerves`), haksız yere replikant denen insan bir soru eksiltir (`cut`); üç şikâyette vardiya biter. Durum `save.data.shift` içindedir.
-- **Denek sesleri:** 114 cevap İngilizce kayıtlıdır (`examiner-subjects-<x>-answers-<q>`, `-press-<n>`), `tools/ses/seslendir_denek.py` üretir. Aynı kayıt insanda da
+- **Denek sesleri:** 228 cevap İngilizce kayıtlıdır (`examiner-subjects-<x>-answers-<q>`, `-press-<n>`), `tools/ses/seslendir_denek.py` üretir. Aynı kayıt insanda da
   replikantta da çalar: ses ipucu vermez. Ağız hareketi çalan sesin frekanslarından gelir (`voice.mouth()` → `Person.talk`); kayıt yoksa rastgele oynar.
 - **Paylaşım kartı** (`src/ui/sharecard.js`): iki modun sonunda "Sonucu paylaş". 1080×1350 JPEG tarayıcıda çizilir, sunucuya gitmez: oyuncunun
   (ya da deneğin) gözü, karar, sorgucunun cümlesi, okumaların izi ve adres. Gözün rengi sonucu söyler: insan yeşil, replikant amber, belirsiz gri.
@@ -128,13 +128,16 @@ Giriş ekranındaki "Testi sen yap": oyuncu sorar, denek cevaplar. Akış `src/c
 `src/test/examination.js`, denekler `data/examiner.json`, metinler `strings → examiner.*`, ekranlar `src/ui/casefile.js` + `src/styles/examiner.css`.
 
 ```
-TITLE → X_FILES (teşhis odası, 3 kişi) → X_INTRO → X_ASK (7 soru, eldeki 4 karttan; 3 kez üstüne gitme hakkı)
+TITLE → X_FILES (teşhis odası, 3 + 3 kişi) → X_INTRO → X_ASK (7 soru, eldeki 4 karttan; 3 kez üstüne gitme hakkı)
       → X_DECIDE (grafik + insan/replikant) → X_OPEN (mühürlü kayıt) → LEAVE → denekler / yeniden / menü
 ```
 
 - **İnsanlar 3B ve canlıdır** (`src/scene/people.js`): nefes, göz kırpma, bakış, konuşma kodla üretilir.
-  Modeller ilk sorgucu oyununda iner (~2 MB); inmezse `*-portrait.webp` portreleriyle devam edilir.
+  Her kişi gerektiğinde iner (~0,6 MB; `stage.loadPeople(ids)`); inmezse `*-portrait.webp` portreleriyle devam edilir.
   Hareketler ipucu vermez: insan ve replikant aynı davranır. Göz parıltısı yalnızca mühürlü kayıtta görünür.
+- **Her deneğin kendi zorluğu vardır** (`data/examiner.json`, dosya notu ipucunu verir): x1 fazla iyi sözler, x2 ilaç yüzünden zayıf okuma,
+  x3 korku yüzünden düzensiz zamanlama, x4 hazır cevaplar (replikantsa göz ancak üstüne gidilince geç kalır, `lag`), x5 hayvan ve anı
+  sorularına tepkisiz (`numb`), x6 gergin: okumalar zıplar, boş soru yatıştırır (`nerves`, `settle`).
 - `src/scene/lineup.js` teşhis odasının kendi sahnesidir. Test odasında denek masanın arkasında oturur;
   ışıkları `src/scene/interview-light.js` (yalnızca insana vurur, oda ışıksız shader kullanır).
 - Kadraj panele göre ayarlanır: `lineup.panel` ve `rig.setPanel({ side, top, bottom })`.

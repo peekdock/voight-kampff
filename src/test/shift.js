@@ -9,14 +9,12 @@ import { shuffle } from './questions.js';
 export const SIZE = cfg.steps.length, STRIKES = cfg.strikes, DAWN = cfg.dawn;
 const wrong = (e) => e.kind !== e.truth;
 
-// Üç yüz iki kez gelir, aynı yüz üst üste gelmez. Gecede 2–4 replikant vardır; sayısı belli olmaz.
+// Gecede altı ayrı yüz. 2–4'ü replikanttır; sayısı belli olmaz.
 function queue(rng) {
-  const ids = subjects.map((s) => s.id), a = shuffle(ids, rng);
-  let b = shuffle(ids, rng);
-  while (b[0] === a[a.length - 1]) b = shuffle(ids, rng);
+  const ids = shuffle(subjects.map((s) => s.id), rng).slice(0, SIZE);
   const made = 2 + Math.floor(rng.next() * 3);
   const truth = shuffle([...Array(SIZE)].map((_, i) => (i < made ? 'replicant' : 'human')), rng);
-  return [...a, ...b].map((id, i) => ({ id, truth: truth[i] }));
+  return ids.map((id, i) => ({ id, truth: truth[i] }));
 }
 
 export class Shift {
@@ -37,7 +35,7 @@ export class Shift {
   get over() { return this.s.over; }            // null | 'dawn' | 'suspended'
   get next() { return this.over ? null : this.s.queue[this.step]; }
   get subject() { return subjects.find((x) => x.id === this.next.id); }
-  // aynı yüz bu gece daha önce geldi mi
+  // aynı yüz bu gece daha önce geldi mi (yalnızca eski kayıtlarda: üç deneğin iki kez geldiği vardiyalar)
   get again() { return this.log.some((e) => e.id === this.next.id); }
   // haberi gelmiş son karar (en son verilen kararın haberi daha yoldadır)
   get news() { return this.log[this.step - 2] ?? null; }

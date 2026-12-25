@@ -11,7 +11,9 @@ export const subjects = data.subjects;
 
 // Bu deneğe son oyunlarda sorulanlar desteye girmez. Bir oyunda görülebilecek kartların
 // arasında mutlaka bir boş soru vardır: el kitabı onu bir araç olarak anlatır.
-function makeDeck(rng, asked, SEEN) {
+// early: gergin denekte boş soru ilk eldedir; onunla başlamak oyuncunun seçimidir.
+function makeDeck(rng, asked, SEEN, early) {
+  if (early) SEEN = data.hand;
   const deck = shuffle(questions.all.filter((q) => !asked.includes(q.id)), rng);
   if (!deck.slice(0, SEEN).some(isCalm)) {
     const calm = deck.find(isCalm) ?? shuffle(questions.all.filter(isCalm), rng)[0];
@@ -22,14 +24,16 @@ function makeDeck(rng, asked, SEEN) {
   return deck;
 }
 
+const mix = (a, b, k) => (Array.isArray(a) ? a.map((v, i) => mix(v, b[i], k)) : a + (b - a) * k);
+const toward = (a, b, k) => Object.fromEntries(Object.entries(a).map(([n, v]) => [n, mix(v, b[n], k)]));
+
 // Vardiyanın kuralları deneğe uygulanır: replikant insana yaklaşır, makine bozulur, denek gerilir.
 function harder(s, { blur = 0, anomaly = 1, drift = 1, stress = 0 }) {
-  const mix = (a, b) => (Array.isArray(a) ? a.map((v, i) => mix(v, b[i])) : a + (b - a) * blur);
   const M = s.machine;
   return {
     ...s, stress: Math.min(0.8, s.stress + stress),
     machine: { initialDrift: M.initialDrift * drift, driftRate: M.driftRate * drift, hiddenDrift: M.hiddenDrift * drift, anomalyRate: M.anomalyRate * anomaly },
-    replicant: Object.fromEntries(Object.entries(s.replicant).map(([k, v]) => [k, mix(v, s.human[k])])),
+    replicant: toward(s.replicant, s.human, blur),
   };
 }
 
@@ -41,7 +45,7 @@ export class Examination extends Interview {
     this.history = asked;
     this.truth = rules?.truth ?? (this.rng.chance(0.5) ? 'human' : 'replicant');
     this.limit = rules?.questions ?? data.questions;
-    this.deck = makeDeck(this.rng, asked, this.limit + data.hand - 1);
+    this.deck = makeDeck(this.rng, asked, this.limit + data.hand - 1, this.subject.nerves);
     this.asked = 0;
     this.pressesLeft = rules?.presses ?? data.presses;
     this.pressCount = 0;
@@ -62,7 +66,7 @@ export class Examination extends Interview {
     this.history.splice(0, this.history.length - data.questions * 3); // son üç oyun
     const r = this.respond(q, false);
     // boş soru deneği sakinleştirir, yüklü soru gerer
-    this.stress = clamp(this.stress + (q.provocation < 0.3 ? -0.3 : q.provocation * 0.06), 0, 1);
+    this.stress = clamp(this.stress + (q.provocation < 0.3 ? -(this.subject.settle ?? 0.3) : q.provocation * 0.06), 0, 1);
     return r;
   }
 
@@ -75,13 +79,16 @@ export class Examination extends Interview {
   }
 
   respond(q, pressed) {
-    const { rng } = this, V = this.subject.vitals, P = this.subject[this.truth];
-    const e = this.calib.error(), noise = 1 + this.stress * 0.6;
+    const { rng } = this, V = this.subject.vitals, S = this.subject;
+    // numb: bu konular deneği etkilemez; tepki söner, insanla replikant birbirine benzer
+    const numb = S.numb?.themes.includes(q.theme) ? S.numb : null;
+    const P = numb ? { ...toward(S[this.truth], S.human, numb.blur), gain: numb.gain } : S[this.truth];
+    const e = this.calib.error(), noise = 1 + this.stress * (S.nerves ?? 0.6);
     let a = (0.25 + q.provocation) * P.gain * (1 + rng.gauss(0, 0.14)) + this.stress * 0.12 + (pressed ? 0.15 : 0);
     a = clamp(a, 0.02, 1.4);
     const couple = clamp(rng.gauss(P.couple[0], P.couple[1] * noise), 0, 1.7);
     // üstüne gidilince hazır cevap biter: replikantın gözü daha da gecikir
-    const lag = pressed && this.truth === 'replicant' ? 0.22 : 0;
+    const lag = pressed ? P.lag ?? (this.truth === 'replicant' ? 0.22 : 0) : 0;
     const onset = clamp(rng.gauss(P.onset[0] + lag, P.onset[1] * noise), 0.22, 2.2);
     const rt = clamp(rng.gauss(P.latency[0] * (pressed ? 0.7 : 1), P.latency[1]), 0.5, 5);
     const raw = {

@@ -1,10 +1,11 @@
-// Teşhis odası: üç denek boy çizgili duvarın önünde, tepelerinde birer lamba.
+// Teşhis odası: denekler üçer üçer boy çizgili duvarın önünde, tepelerinde birer lamba.
 // Seçilenin lambası yanar, ötekiler loşta kalır. Geniş ekranda üçü birden,
 // dikey telefonda yalnızca seçilen görünür (kamera ona kayar).
 import * as THREE from 'three';
 import { mk } from './paint.js';
 import { damp, rng as makeRng } from '../core/rng.js';
 
+export const PER = 3; // aynı anda duvarın önünde duranlar
 const GAP = 0.76, WALL_Z = -0.8, EYE = 1.6, WAIST = 1.07;
 
 // Boyası solmuş duvar + 10 cm'de bir boy çizgisi
@@ -42,11 +43,12 @@ const CONE = {
 };
 
 export class Lineup {
-  constructor(people) {
+  constructor() {
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x020404);
     this.camera = new THREE.PerspectiveCamera(30, 1, 0.1, 30);
-    this.people = people;
+    this.people = [];
+    this.out = false; // grup değişiyor: bütün lambalar söner
     this.sel = 0; this.hover = -1;
     this.called = false; // biri içeri alındı: ötekilerin lambası söner
     this.pan = 0; this.on = 0;
@@ -59,8 +61,8 @@ export class Lineup {
     this.scene.add(wall);
     this.scene.add(new THREE.HemisphereLight(0x8fb5c4, 0x0c1210, 0.5));
 
-    this.spots = people.map((p, i) => {
-      const x = (i - (people.length - 1) / 2) * GAP;
+    this.spots = [...Array(PER)].map((_, i) => {
+      const x = (i - (PER - 1) / 2) * GAP;
       const s = new THREE.SpotLight(0xffe3b8, 0, 5, 0.34, 0.75, 1.6);
       s.position.set(x + 0.12, 2.6, 1.05); s.target.position.set(x, 1.4, -0.05);
       const rim = new THREE.PointLight(0x5fc4c9, 0, 0.9, 1.6);
@@ -79,6 +81,12 @@ export class Lineup {
     });
   }
 
+  show(people) {
+    for (const p of this.people) if (p.group.parent === this.scene) p.group.removeFromParent();
+    this.people = people;
+    this.enter();
+  }
+
   // Denekleri duvarın önüne dizer (odadan geri de buraya gelirler).
   enter() {
     this.people.forEach((p, i) => {
@@ -87,7 +95,7 @@ export class Lineup {
       p.glowT = p.glow = 0; p.hush();
       this.scene.add(p.group);
     });
-    this.pan = this.targetPan(); this.on = 0; this.hover = -1; this.called = false;
+    this.pan = this.targetPan(); this.on = 0; this.hover = -1; this.called = this.out = false;
   }
 
   get single() { return this.camera.aspect < 0.95; }
@@ -122,12 +130,14 @@ export class Lineup {
       l.flick += (1 - l.flick) * Math.min(1, dt * 12);
       // lambalar sırayla yanar
       const start = Math.min(1, Math.max(0, this.on * 3 - i * 0.8));
-      l.k = damp(l.k, (sel ? 1 : this.called ? 0 : i === this.hover ? 0.5 : 0.26) * start, 6, dt);
+      l.k = damp(l.k, this.out ? 0 : (sel ? 1 : this.called ? 0 : i === this.hover ? 0.5 : 0.26) * start, this.out ? 14 : 6, dt);
+      l.o = damp(l.o ?? 0, this.out ? 0 : start, 9, dt);
       const k = l.k * l.flick;
-      l.s.intensity = 17 * k; l.rim.intensity = 0.22 * start + 0.3 * k;
+      l.s.intensity = 17 * k; l.rim.intensity = 0.22 * l.o + 0.3 * k;
       l.bulb.material.color.setRGB(1, 0.86, 0.66).multiplyScalar(0.12 + k * 1.9);
       l.cone.material.uniforms.uI.value = k;
       const p = this.people[i];
+      if (!p) return;
       p.attention = sel ? 1 : 0; p.reduce = reduce;
       p.update(dt);
     });

@@ -1,7 +1,7 @@
 // Sorgucu modu: roller değişir, oyuncu sorar. Teşhis odasında denek seç → oturt → temel ölçüm
 // → 7 soru (elindeki 4 karttan seç, istersen son cevabın üstüne git) → karar → mühürlü kayıt.
-// Makine yine hüküm vermez. Oyuncunun kendi satırları seslendirilmez,
-// deneğin cevapları seslendirilir (tools/ses/seslendir_denek.py).
+// Makine yine hüküm vermez. Oyuncunun satırları da deneğin cevapları da seslidir
+// (tools/ses/seslendir.py, seslendir_denek.py).
 import { sleep, guard } from './async.js';
 import { t, voiceId } from './strings.js';
 import { save } from './save.js';
@@ -94,7 +94,8 @@ export function examinerStates(G) {
         G.shift = Shift.resume(save.data.shift) ?? Shift.start(save.data.nights.played + 1);
         save.data.shift = G.shift.s;
         save.write();
-        const people = G.stage.loadPeople(subjects.map((s) => s.id)).then(() => true);
+        const coming = G.shift.s.queue.slice(G.shift.step, G.shift.step + 2).map((q) => q.id);
+        const people = G.stage.loadPeople(coming.slice(0, 1)).then(() => { G.stage.loadPeople(coming).catch(() => {}); });
         await guard(Promise.race([people, sleep(15000)]), tk)
           .catch((e) => { if (isAbort(e)) throw e; console.warn('[denekler]', e); });
         G.stage.setView('room');
@@ -147,12 +148,12 @@ export function examinerStates(G) {
         hud.show(false);
         screen.fade(1, 500);
         casefile.loading();
-        // insanlar ilk seferde iner (~2 MB); olmazsa portrelerle devam edilir
-        const people = G.stage.loadPeople(subjects.map((s) => s.id)).then(() => true);
+        // önce son seçilenin yanındakiler iner (~2 MB), ötekiler arkadan gelir; olmazsa portrelerle devam edilir
+        const first = Math.max(0, subjects.findIndex((s) => s.id === lastId)), at = first - (first % 3), ids = subjects.map((s) => s.id);
+        const people = G.stage.showLineup(ids.slice(at, at + 3)).then(() => { G.stage.loadPeople(ids).catch(() => {}); return true; });
         const ok = await guard(Promise.race([people, sleep(15000).then(() => false)]), tk)
           .catch((e) => { if (isAbort(e)) throw e; console.warn('[denekler]', e); return false; });
         if (ok) G.stage.setView('lineup');
-        const first = Math.max(0, subjects.findIndex((s) => s.id === lastId));
         casefile.list(G.stage, {
           first,
           onBack: () => G.fsm.go('TITLE'),
@@ -175,10 +176,12 @@ export function examinerStates(G) {
         G.seat(subject, new Examination(subject, save.data.examined[subject.id] ??= [], undefined, G.shift?.rules()));
         const name = X(`subjects.${subject.id}.name`);
         counter();
+        screen.fade(1, 500);
+        // denek daha inmediyse kısa bir süre beklenir; gelmezse makine planıyla devam edilir
+        const come = G.stage.loadPeople([subject.id]).catch((e) => console.warn('[denekler]', e));
+        await Promise.all([guard(Promise.race([come, sleep(10000)]), tk), sleep(600, tk)]);
         G.stage.seatPerson(subject.id);
         cutTo('subject');
-        screen.fade(1, 500);
-        await sleep(600, tk);
         sfx.play('steps', { gain: 0.8 });
         await screen.card({ kicker: t('hud.subject', { n: subject.number }), title: name }, 1800, tk);
         sfx.play('chair');

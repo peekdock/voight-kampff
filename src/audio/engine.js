@@ -1,6 +1,7 @@
 // Web Audio motoru: veri yolları (müzik, efekt, ortam, ses), yankı, gecikme,
 // dosya önbelleği. Bağlam yalnızca kullanıcı "Başla"ya bastığında kurulur.
 import { assets } from '../core/assets.js';
+import { retry } from '../core/async.js';
 
 function impulse(ctx, sec, decay) {
   const L = Math.floor(ctx.sampleRate * sec), b = ctx.createBuffer(2, L, ctx.sampleRate);
@@ -96,7 +97,7 @@ export class AudioEngine {
     const url = assets.audio(dir, name);
     if (!url || !this.ctx) return null;
     if (this.cache.has(url)) return this.cache.get(url);
-    const p = fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then((ab) => this.ctx.decodeAudioData(ab))
+    const p = retry(() => fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }), [300]).then((ab) => this.ctx.decodeAudioData(ab))
       .catch(() => { this.cache.delete(url); return null; }); // bağlantı koptuysa sonraki sefer yeniden denensin
     this.cache.set(url, p);
     return p;

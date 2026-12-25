@@ -1,11 +1,11 @@
-"""Sorgucu modundaki üç denek için aday sesler tasarlar (VoxCPM2, Desktop\\voice-loop).
+"""Sorgucu modundaki denekler için aday sesler tasarlar (VoxCPM2, Desktop\\voice-loop).
 
 Sesler yalnızca yazılı tarifle tasarlanır, gerçek bir kişinin sesi klonlanmaz.
 Adaylar tasarim/ses-adaylari/denekler/ altına yazılır; seçilen dosya
-tools/ses/referans-<x1|x2|x3>.wav olur ve seslendir_denek.py bütün cevapları onunla üretir.
+tools/ses/referans-<x1…x6>.wav olur ve seslendir_denek.py bütün cevapları onunla üretir.
 
   $env:PYTHONUTF8=1
-  & "$env:USERPROFILE\\Desktop\\voice-loop\\freya-env\\Scripts\\python.exe" tools\\ses\\aday_denek.py [x1 x2 x3]
+  & "$env:USERPROFILE\\Desktop\\voice-loop\\freya-env\\Scripts\\python.exe" tools\\ses\\aday_denek.py [x4 x5 x6]
 """
 
 import sys
@@ -40,6 +40,21 @@ DENEK = {
            "Is this a trick? It's a cup. It's empty.", {
         "A-gergin": "A young woman in her mid twenties with a tense, nervous, breathy voice, speaking quickly, frightened and defensive",
         "B-diken": "A twenty-six year old woman, street-smart courier with a slightly husky voice, on edge, anxious and impatient, words tumbling out",
+    }),
+    "x4": ("I'd stop, check the time, and walk back. In that order. White. Undamaged. Worth very little. "
+           "It has no value. I'd keep it.", {
+        "A-olculu": "A woman in her late thirties with a low, cool, precise voice, measured and formal, every word chosen, calm and professional",
+        "B-kuru": "A thirty-eight year old woman, an insurance investigator with a clear, firm alto voice, dry and matter-of-fact, controlled, no warmth on show",
+    }),
+    "x5": ("It's only walking. I'd let it walk. I'd tell her a joke. I know four. "
+           "The smell goes in the ninth year. I tell people it never does.", {
+        "A-yumusak-bas": "A man in his early fifties with a deep, warm, smooth baritone voice, quiet and unhurried, an undertaker, kind and composed",
+        "B-kadife": "An older man, fifty years old, with a low, rounded, gentle voice, slow and courteous, a faint dry humour, at peace",
+    }),
+    "x6": ("What was the name? I'd pick it up. You have to use both hands. "
+           "Like a pigeon. Not the neck. The back.", {
+        "A-cekingen": "A shy young man in his early twenties with a soft, light, hesitant voice, quiet and careful, a little nervous, sincere",
+        "B-alcak": "A twenty-two year old man with a gentle, low-key voice, speaking softly and simply, uneasy with strangers, tender when he talks about animals",
     }),
 }
 

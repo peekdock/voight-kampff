@@ -9,6 +9,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { assets } from '../core/assets.js';
 import { glowMaterial } from '../fx/materials.js';
 import { damp, clamp } from '../core/rng.js';
+import { retry } from '../core/async.js';
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const texLoader = new THREE.TextureLoader();
@@ -19,11 +20,15 @@ const MANNER = {
   x1: { face: { smile: 0.22, browUp: 0.12 }, blink: [3.2, 6.5], restless: 0.25, breath: 0.24 },
   x2: { face: { frown: 0.25, squint: 0.3, browDown: 0.15 }, lids: 0.16, blink: [2.2, 5], restless: 0.15, breath: 0.2 },
   x3: { face: { browUp: 0.55, frown: 0.2, wide: 0.25 }, blink: [1.2, 3], restless: 0.9, breath: 0.42 },
+  x4: { face: { press: 0.2, browDown: 0.08 }, blink: [4, 8], restless: 0.08, breath: 0.2 },
+  x5: { face: { browDown: 0.12, smile: 0.1, squint: 0.12 }, lids: 0.06, blink: [3, 6], restless: 0.12, breath: 0.18 },
+  x6: { face: { browUp: 0.4, wide: 0.12 }, blink: [1.6, 3.6], restless: 0.7, breath: 0.36 },
 };
 
 function texture(id, part, srgb = true) {
   const url = assets.image('images/people', `${id}-${part}`);
-  return texLoader.loadAsync(url).then((tx) => {
+  if (!url) return null; // saçı ya da kirpiği ayrı ağ olmayan modelde opacity dokusu yoktur
+  return retry(() => texLoader.loadAsync(url)).then((tx) => {
     // FBX'ten gelen UV'ler alttan başlar: TextureLoader'ın varsayılan çevirmesi doğru
     if (srgb) tx.colorSpace = THREE.SRGBColorSpace;
     tx.anisotropy = 4;
@@ -37,7 +42,7 @@ const v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
 export class Person {
   static async load(id) {
     const [gltf, head, headN, body, bodyN, hair] = await Promise.all([
-      loader.loadAsync(assets.model('models', id)),
+      retry(() => loader.loadAsync(assets.model('models', id))),
       texture(id, 'head'), texture(id, 'head-normal', false),
       texture(id, 'body'), texture(id, 'body-normal', false), texture(id, 'opacity'),
     ]);
@@ -46,6 +51,7 @@ export class Person {
 
   constructor(id, scene, tx) {
     this.id = id;
+    this.textures = Object.values(tx).filter(Boolean);
     this.manner = MANNER[id];
     this.group = new THREE.Group();   // yerleştirilen kap; içi metre ölçeğinde
     this.model = scene;
@@ -210,10 +216,9 @@ export class Person {
   }
 }
 
-let all = null;
-// Üç denek bir kez yüklenir. Döner: { x1, x2, x3 }
-export function loadPeople(ids) {
-  all ??= Promise.all(ids.map((id) => Person.load(id))).then((ps) => Object.fromEntries(ps.map((p) => [p.id, p])));
-  all.catch(() => { all = null; }); // ağ hatasında yeniden denenebilsin
-  return all;
+const jobs = {};
+// Her denek bir kez, gerektiğinde iner (~0,6 MB).
+export function loadPerson(id) {
+  if (!jobs[id]) { jobs[id] = Person.load(id); jobs[id].catch(() => { delete jobs[id]; }); } // ağ hatasında yeniden denenebilsin
+  return jobs[id];
 }
